@@ -1,9 +1,10 @@
 // Holds the state, routes on the URL hash, and draws one view at a time.
 import { dateKey, completed, nextSession, planWeek, TOTAL_SESSIONS } from './schedule.js';
 import { load, save, KEY } from './store.js';
-import { levelOf, loadLevel, UNITS } from './course.js';
+import { levelOf, loadLevel, unitOf, UNITS } from './course.js';
 import { recallFor } from './quiz.js';
-import { h, icon, toast, reducedMotion } from './ui.js';
+import { h, toast, reducedMotion } from './ui.js';
+import { hueOf, navIcon } from './tiles.js';
 import { welcomeView } from './views/welcome.js';
 import { todayView } from './views/today.js';
 import { courseView } from './views/course.js';
@@ -51,7 +52,7 @@ let shownRoute = null;
 let shownDay = dateKey();
 let drawCount = 0;
 
-nav.append(...NAV.map(([route, label]) => h('a', { class: 'tab', href: `#${route}`, 'data-route': route }, icon(route), h('span', {}, label))));
+nav.append(...NAV.map(([route, label]) => h('a', { class: 'tab', href: `#${route}`, 'data-route': route }, navIcon(route), h('span', {}, label))));
 
 const go = (hash) => {
   if (location.hash === hash) draw(true);
@@ -114,6 +115,8 @@ function paint(route, isNewPage) {
   cleanup = page.cleanup ?? null;
 
   document.documentElement.dataset.route = route.name;
+  // The whole screen takes the colour of the unit it is about, or of the unit you are on.
+  document.documentElement.dataset.hue = page.hue ?? hueOf(unitOf(nextSession(state.log, state.start) ?? TOTAL_SESSIONS).n);
   document.title = `${page.title} · Tekun`;
   for (const tab of nav.querySelectorAll('.tab')) {
     if (tab.dataset.route === route.name) tab.setAttribute('aria-current', 'page');

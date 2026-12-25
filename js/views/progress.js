@@ -1,25 +1,45 @@
 // Weeks, skills, session log, settings and backup.
-import { h, button, linkButton, choices, confirmButton, download, formatDate, plural, toast } from '../ui.js';
+import { h, button, linkButton, choices, confirmButton, download, formatDate, plural, toast, svg } from '../ui.js';
 import { completed, history, setGoal, weekStart, TOTAL_SESSIONS } from '../schedule.js';
-import { getSession } from '../course.js';
+import { getSession, UNITS } from '../course.js';
 import { LEVEL_NAMES } from '../placement.js';
 import { defaultState, exportJSON, importJSON } from '../store.js';
+import { build } from '../blocks.js';
+import { kubi } from '../kubi.js';
+import { hueOf } from '../tiles.js';
 import { calendarButton, field, planForm, skillBars } from './parts.js';
 
+/** Twelve weeks as stacks of blocks: one block per day practised, with a line at the goal. */
 function chart(ctx) {
   const weeks = history(ctx.state.log, ctx.state.goalHistory, ctx.today);
-  return h('ol', { class: 'chart', 'aria-label': 'Days practised in the last 12 weeks' }, weeks.map((w) => {
-    const bar = h('span', { class: 'col-fill' });
-    bar.style.setProperty('--v', w.practiced / 7);
+  const bars = h('ol', { class: 'chart', 'aria-label': 'Days practised in the last 12 weeks' }, weeks.map((w, i) => {
     // Weeks before the first visit had no goal to meet.
     const planned = !ctx.state.since || w.weekStart >= weekStart(ctx.state.since);
-    const goal = planned && h('span', { class: 'col-goal' });
-    if (goal) goal.style.setProperty('--v', w.goal / 7);
     const label = `Week of ${formatDate(w.weekStart, 'date')}: ${plural(w.practiced, 'day')}${planned ? `, goal ${w.goal}` : ''}`;
-    return h('li', { class: w.met ? 'met' : '', title: label },
-      h('span', { class: 'col', 'aria-hidden': 'true' }, bar, goal),
+    const item = h('li', { class: w.met ? 'met' : '', title: label },
+      [0, 1, 2, 3, 4, 5, 6].map((day) => h('span', {
+        class: ['slot', day < w.practiced && 'on', planned && day === w.goal - 1 && 'goal'].filter(Boolean).join(' '),
+        'aria-hidden': 'true',
+      })),
       h('span', { class: 'sr-only' }, label));
+    item.style.setProperty('--i', i);
+    return item;
   }));
+  return h('div', {}, bars,
+    h('p', { class: 'chart-axis', 'aria-hidden': 'true' }, h('span', {}, formatDate(weeks[0].weekStart, 'date')), h('span', {}, 'This week')));
+}
+
+/** The units with at least one block, drawn as they stand. */
+function structures(done) {
+  const started = UNITS.map((unit) => ({ unit, built: unit.sessions.filter((n) => done.has(n)).length })).filter((u) => u.built);
+  if (!started.length) return null;
+  return h('section', {},
+    h('h2', {}, 'What you have built'),
+    h('ul', { class: 'built' }, started.map(({ unit, built }) => h('li', { 'data-hue': hueOf(unit.n) },
+      h('a', { href: `#course/${unit.n}` },
+        svg('svg', { viewBox: '10 0 180 146', 'aria-hidden': 'true' }, build(unit.n, built)),
+        h('span', {}, unit.title),
+        h('span', { class: 'hint num' }, `${built} of 4`))))));
 }
 
 export function restorePicker(ctx, variant = 'quiet') {
@@ -58,12 +78,15 @@ export function progressView(ctx) {
   return {
     title: 'Progress',
     el: h('div', { class: 'page narrow' },
-      h('h1', {}, 'Progress'),
-      h('p', { class: 'muted num' }, `${done.size} of ${TOTAL_SESSIONS} sessions, ${minutes < 60 ? plural(minutes, 'minute') : plural(Math.round(minutes / 60), 'hour')} of practice`),
-      h('section', { class: 'card' }, h('h2', {}, 'Last 12 weeks'), chart(ctx),
-        h('p', { class: 'hint' }, 'A green week met its goal. The line marks the goal.')),
+      h('header', { class: 'page-head' },
+        kubi({ cls: 'kubi-small', prop: 'flag' }),
+        h('h1', {}, 'Progress'),
+        h('p', { class: 'muted num' }, `${done.size} of ${TOTAL_SESSIONS} sessions, ${minutes < 60 ? plural(minutes, 'minute') : plural(Math.round(minutes / 60), 'hour')} of practice`)),
+      structures(done),
+      h('section', {}, h('h2', {}, 'Last 12 weeks'), chart(ctx),
+        h('p', { class: 'hint' }, 'Each block is a day practised. The outlined block is your goal, and a green week met it.')),
 
-      state.placement && h('section', { class: 'card' },
+      state.placement && h('section', {},
         h('h2', {}, 'Pre-test'),
         h('p', {}, `${LEVEL_NAMES[state.placement.level]}, taken ${formatDate(state.placement.date)}`),
         skillBars(state.placement.skills)),
@@ -77,7 +100,7 @@ export function progressView(ctx) {
           h('span', { class: 'hint num' }, [`${e.minutes} min`, e.quiz && `quiz ${e.quiz.right}/${e.quiz.total}`, !e.counted && 'repeat'].filter(Boolean).join(', ')),
           e.note && h('p', { class: 'note' }, e.note))))),
 
-      h('section', { class: 'card' },
+      h('section', {},
         h('h2', {}, 'Your plan'),
         planForm(plan, savePlan),
         h('p', {}, calendarButton(() => plan, today)),

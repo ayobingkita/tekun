@@ -1,5 +1,5 @@
 // Offline support: cache the whole app once, serve it from cache, swap caches when VERSION changes.
-const VERSION = 'tekun-04804f6063';
+const VERSION = 'tekun-afeb9d6852';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,9 @@ const ASSETS = [
   './css/app.css',
   './js/app.js',
   './js/blocks.js',
+  './js/kubi.js',
+  './js/scenes.js',
+  './js/tiles.js',
   './js/calendar.js',
   './js/course.js',
   './js/data/level1.js',
@@ -32,7 +35,8 @@ const ASSETS = [
   './js/views/welcome.js',
   './js/views/work.js',
   './fonts/gabarito.woff2',
-  './fonts/atkinson.woff2',
+  './fonts/figtree-latin.woff2',
+  './fonts/figtree-latin-ext.woff2',
   './icons/favicon.svg',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',

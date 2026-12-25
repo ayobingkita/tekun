@@ -1,4 +1,5 @@
 // The toy-block structures: one per unit, four pieces each, one piece per finished session.
+// Colour classes b, y, g and r are four shades of the unit's own colour.
 import { svg, reducedMotion } from './ui.js';
 
 const R = (x, y, w, height, c) => ['rect', { x, y, width: w, height, rx: 3, class: `c-${c}` }];
@@ -14,7 +15,7 @@ const SHAPES = [
   [[100, 62], [R(44, 105, 14, 35, 'b'), R(142, 105, 14, 35, 'b')], [R(32, 90, 136, 15, 'y')], [R(68, 40, 64, 42, 'g'), R(92, 82, 16, 8, 'g')], [C(154, 62, 12, 'r'), R(151, 72, 6, 18, 'r')]], // 4 desk
   [[100, 84], [P('M36 140c16-24 36-28 64-24 28-2 48 8 64 24z', 'g')], [P('M80 117l6-57h28l6 57z', 'y')], [R(82, 40, 36, 20, 'b')], [P('M76 40l24-22 24 22z', 'r')]], // 5 lighthouse
   [[100, 104], [R(40, 72, 32, 68, 'b')], [R(128, 72, 32, 68, 'b')], [P('M72 140V92h56v48h-12v-16a16 16 0 0 0-32 0v16z', 'y')], [R(40, 58, 11, 14, 'r'), R(61, 58, 11, 14, 'r'), R(128, 58, 11, 14, 'r'), R(149, 58, 11, 14, 'r')]], // 6 gate
-  [[140, 74], [C(62, 130, 10, 'g'), C(90, 130, 10, 'g'), C(126, 130, 10, 'g'), C(154, 130, 10, 'g')], [R(46, 94, 58, 28, 'b')], [R(108, 90, 60, 32, 'r'), R(122, 60, 36, 30, 'r')], [R(54, 70, 42, 24, 'y')]], // 7 train
+  [[140, 74], [R(54, 126, 108, 8, 'r'), C(62, 130, 10, 'g'), C(90, 130, 10, 'g'), C(126, 130, 10, 'g'), C(154, 130, 10, 'g')], [R(46, 94, 58, 28, 'b')], [R(108, 90, 60, 32, 'r'), R(122, 60, 36, 30, 'r')], [R(54, 70, 42, 24, 'y')]], // 7 train
   [[100, 54], [R(72, 118, 20, 22, 'b'), R(108, 118, 20, 22, 'b')], [R(64, 72, 72, 46, 'y')], [R(72, 36, 56, 36, 'g')], [R(97, 20, 6, 16, 'r'), C(100, 16, 8, 'r')]], // 8 robot
   [[130, 92], [R(30, 118, 40, 22, 'b')], [R(70, 96, 40, 44, 'y')], [R(110, 74, 40, 66, 'g')], [R(150, 52, 30, 88, 'r')]], // 9 stairs
   [[100, 114], [P('M62 140l24-44v44zM138 140l-24-44v44z', 'r')], [R(84, 66, 32, 62, 'b')], [C(100, 88, 10, 'y')], [P('M84 66l16-44 16 44z', 'g')]], // 10 rocket
@@ -30,45 +31,71 @@ const SHAPES = [
 
 const piece = (shapes, cls) => svg('g', { class: cls }, shapes.map(([tag, props]) => svg(tag, props)));
 
-function eyes([x, y], blink) {
+function eyes([x, y]) {
   const eye = (cx) => [
     svg('circle', { cx, cy: y, r: 7, class: 'eye-white' }),
     svg('circle', { cx: cx + 1.5, cy: y + 1.5, r: 3.2, class: 'eye-dot' }),
   ];
-  return svg('g', { class: blink ? 'eyes blink' : 'eyes' }, eye(x - 9), eye(x + 9));
-}
-
-/** A block falls, squashes, bounces once and settles. */
-function drop(el, delay) {
-  if (reducedMotion() || !el.animate) return;
-  el.animate([
-    { transform: 'translateY(-110px) scale(0.96, 1.06)', opacity: 0, offset: 0, easing: 'cubic-bezier(0.55, 0, 0.9, 0.6)' },
-    { opacity: 1, offset: 0.15 },
-    { transform: 'translateY(0) scale(1.1, 0.8)', offset: 0.55, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
-    { transform: 'translateY(-7px) scale(0.97, 1.05)', offset: 0.76, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
-    { transform: 'none', opacity: 1, offset: 1 },
-  ], { duration: 640, delay, fill: 'backwards' });
+  return svg('g', { class: 'eyes' }, eye(x - 9), eye(x + 9));
 }
 
 /**
- * The structure for a unit with `built` of 4 pieces in place; the rest are dashed outlines.
- * With `dropLast` the newest piece falls into place.
+ * A block lands, squashes, bounces once and settles. It falls from above, or with `from`
+ * ([x, y] in the structure's space) it leaves Kubi's head there and arcs into its slot.
  */
-export function structure(unit, built, { dropLast = false, label, small = false } = {}) {
-  const [face, ...pieces] = SHAPES[unit - 1];
-  const root = svg('svg', {
-    viewBox: '0 0 200 150',
-    class: `blocks${small ? ' blocks-small' : ''}`,
-    role: label ? 'img' : null,
-    'aria-label': label ?? null,
-    'aria-hidden': label ? null : 'true',
-  }, svg('path', { d: 'M8 141h184', class: 'ground' }));
-  pieces.forEach((shapes, i) => {
-    const el = piece(shapes, i < built ? 'piece' : 'piece ghost');
-    root.append(el);
-    if (dropLast && i === built - 1) drop(el, 250);
+function drop(el, delay, from) {
+  if (reducedMotion() || !el.animate) return;
+  const land = [
+    { transform: 'translate(0, 0) scale(1.14, 0.76)', offset: 0.62, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+    { transform: 'translate(0, -12px) scale(0.95, 1.07)', offset: 0.8, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' },
+    { transform: 'none', opacity: 1, offset: 1 },
+  ];
+  const start = (keyframes) => {
+    el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: delay });
+    el.animate([...keyframes, ...land], { duration: 760, delay });
+  };
+  if (!from) {
+    start([{ transform: 'translate(0, -120px) scale(0.94, 1.08)', opacity: 0, offset: 0, easing: 'cubic-bezier(0.55, 0, 0.9, 0.6)' }, { opacity: 1, offset: 0.15 }]);
+    return;
+  }
+  // The piece can only be measured once it is on the page.
+  requestAnimationFrame(() => {
+    if (!el.isConnected) return;
+    const box = el.getBBox();
+    const size = Math.min(1, 66 / box.width, 33 / box.height);
+    const x = from[0] - (box.x + box.width / 2);
+    const y = from[1] - (box.y + box.height) + (box.height * size) / 2;
+    start([
+      { transform: `translate(${x}px, ${y}px) scale(${size})`, opacity: 1, offset: 0, easing: 'cubic-bezier(0.33, 0, 0.67, 1)' },
+      { transform: `translate(${x * 0.5}px, ${y - 45}px) scale(${(size + 1) / 2})`, offset: 0.36, easing: 'cubic-bezier(0.55, 0, 0.9, 0.6)' },
+    ]);
   });
-  // The face appears once the piece it sits on is in place, and wakes up when the unit is complete.
-  if (built >= 4) root.append(eyes(face, true));
-  return root;
+}
+
+/**
+ * The structure for a unit, drawn in a 200 by 150 space: `built` of 4 pieces are solid, the rest are dashed.
+ * With `dropLast` the newest piece falls into place after `delay` ms. A finished structure gets eyes.
+ */
+export function build(unit, built, { dropLast = false, delay = 250, from } = {}) {
+  const [face, ...pieces] = SHAPES[unit - 1];
+  const nodes = pieces.map((shapes, i) => {
+    const el = piece(shapes, i < built ? 'piece' : 'piece ghost');
+    if (dropLast && i === built - 1) drop(el, delay, from);
+    return el;
+  });
+  if (built >= 4) nodes.push(eyes(face));
+  return svg('g', { class: 'blocks' }, nodes);
+}
+
+/** The piece Kubi carries: the same shapes as the one about to drop, fitted above its head. */
+export function held(unit, index) {
+  const shapes = piece(SHAPES[unit - 1][index + 1], 'piece');
+  const art = svg('svg', { x: 20, y: -10, width: 80, height: 40, viewBox: '0 0 200 150', class: 'k-held blocks' }, shapes);
+  // The shapes can only be measured once they are on the page.
+  requestAnimationFrame(() => {
+    if (!art.isConnected) return;
+    const box = shapes.getBBox();
+    if (box.width) art.setAttribute('viewBox', `${box.x - 2} ${box.y - 2} ${box.width + 4} ${box.height + 4}`);
+  });
+  return art;
 }

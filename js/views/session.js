@@ -2,8 +2,11 @@
 import { h, icon, button, linkButton, choices, copyButton, newId, formatDate, toast } from '../ui.js';
 import { completed, doneMinutes, nextPlannedDay, splitMinutes, suggestAdvance, STEPS, STEP_NAMES } from '../schedule.js';
 import { getSession, unitOf } from '../course.js';
+import { held } from '../blocks.js';
 import { recallFor, recordAnswer, shuffledOrder } from '../quiz.js';
 import { assign } from '../homework.js';
+import { kubi, react } from '../kubi.js';
+import { hueOf } from '../tiles.js';
 import { diagram, field } from './parts.js';
 import { homeworkEditor } from './work.js';
 
@@ -47,6 +50,7 @@ function question(q, chosen, onpick) {
       onclick: () => {
         reveal(i);
         onpick(i);
+        react(i === 0 ? 'cheer' : 'think');
       },
     }, h('span', {}, options[i])));
   }
@@ -225,7 +229,7 @@ export function sessionView(ctx) {
     drawMove();
 
     return h('div', { class: 'wrap-up' },
-      h('h2', {}, 'Lay your block'),
+      h('div', { class: 'page-head' }, kubi({ mood: 'carry', held: held(unit.n, Math.min(3, unit.sessions.filter((x) => x !== n && completed(state.log).has(x)).length)) }), h('h2', {}, 'Lay your block')),
       answered > 0 && h('p', { class: 'num' }, `Quiz: ${right} of ${session.q.length}`),
       field('How was it', choices('How was it', [['easy', 'Easy'], ['right', 'About right'], ['hard', 'Hard']], rating, (v) => {
         rating = v;
@@ -279,11 +283,13 @@ export function sessionView(ctx) {
 
   return {
     title: session.t,
-    el: h('div', { class: 'page narrow session' },
+    hue: hueOf(unit.n),
+    el: h('div', { class: 'page narrow session', 'data-hue': hueOf(unit.n) },
       h('div', { class: 'session-head' },
-        linkButton('Close', '#today', { variant: 'text', iconName: 'cross', before: true }),
-        h('p', { class: 'hint' }, `${unit.title}, session ${n}`)),
-      h('h1', {}, session.t),
+        linkButton('Close', '#today', { variant: 'text', iconName: 'cross', before: true })),
+      h('div', { class: 'session-title' },
+        h('div', {}, h('h1', {}, session.t), h('p', { class: 'unit-line' }, `${unit.title}, session ${n}`)),
+        kubi({ cls: 'kubi-small' })),
       stepper,
       panel,
       actions),

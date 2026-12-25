@@ -38,7 +38,7 @@ test('manifest paths are relative so the site works in a subfolder', () => {
 
 test('a first visit stays under 150 KB compressed', () => {
   // What loads before the first screen: page, styles, scripts, fonts and the small icon.
-  const first = ['index.html', 'css/app.css', ...scripts.filter((p) => !LAZY.includes(p)), 'fonts/gabarito.woff2', 'fonts/atkinson.woff2', 'icons/favicon.svg'];
+  const first = ['index.html', 'css/app.css', ...scripts.filter((p) => !LAZY.includes(p)), 'fonts/gabarito.woff2', 'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2', 'icons/favicon.svg'];
   const bytes = first.reduce((sum, p) => sum + (p.endsWith('.woff2') ? read(p).length : gzipSync(read(p)).length), 0);
   assert.ok(bytes < 150_000, `${bytes} bytes`);
 });
@@ -64,5 +64,18 @@ test('text is readable in both themes', () => {
     }
     // Control borders need 3:1 against what surrounds them.
     assert.ok(contrast(t['line-strong'], t.card) >= 3, `${name}: control border ${contrast(t['line-strong'], t.card).toFixed(2)}`);
+  }
+});
+
+test('every unit colour is readable in both themes', () => {
+  const hues = ['blue', 'coral', 'green', 'pink', 'teal', 'orange'];
+  for (const hue of hues) {
+    const lightHue = tokens(css.match(new RegExp(`\\[data-hue='${hue}'\\] \\{([^}]*--hue:[^}]*)\\}`))[1]);
+    const darkHue = { ...lightHue, ...tokens(css.match(new RegExp(`:root\\[data-theme='dark'\\]\\[data-hue='${hue}'\\] \\{([^}]*)\\}`))[1]) };
+    for (const [name, t, h] of [['light', light, lightHue], ['dark', dark, darkHue]]) {
+      for (const [label, fg, bg] of [['hue-ink on page', h['hue-ink'], t.page], ['hue-ink on pale', h['hue-ink'], h['hue-pale']], ['ink on pale', t.ink, h['hue-pale']]]) {
+        assert.ok(contrast(fg, bg) >= 4.5, `${name} ${hue}: ${label} is ${contrast(fg, bg).toFixed(2)}`);
+      }
+    }
   }
 });

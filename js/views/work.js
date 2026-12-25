@@ -28,7 +28,10 @@ export function homeworkEditor(ctx, n, session) {
       h('input', {
         type: 'checkbox',
         checked: item().checks[i],
-        onchange: (e) => update({ checks: item().checks.map((v, k) => (k === i ? e.target.checked : v)) }),
+        onchange: (e) => {
+          update({ checks: item().checks.map((v, k) => (k === i ? e.target.checked : v)) });
+          if (e.target.checked) document.dispatchEvent(new CustomEvent('kubi', { detail: 'nod' }));
+        },
       }),
       h('span', {}, text))))),
     h('details', { class: 'model' }, h('summary', {}, 'Show a model answer'), h('p', { class: 'pre' }, session.hw.model)),

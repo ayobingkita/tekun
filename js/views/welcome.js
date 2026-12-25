@@ -4,7 +4,10 @@ import POOL from '../data/pretest.js';
 import { LEVEL_NAMES, LEVELS, START, nextLevel, placeLevel, pickSet, skillScores } from '../placement.js';
 import { shuffledOrder } from '../quiz.js';
 import { firstGoals } from '../schedule.js';
-import { structure } from '../blocks.js';
+import { kubi, react } from '../kubi.js';
+import { arcTiles, tile } from '../tiles.js';
+import { UNITS } from '../course.js';
+import { rest } from '../scenes.js';
 import { calendarButton, field, planForm, skillBars } from './parts.js';
 import { restorePicker } from './progress.js';
 
@@ -44,19 +47,30 @@ export function welcomeView(ctx) {
   }
 
   const listChoice = (name, options, value, onpick) =>
-    choices(name, options.map(([v, title, hint]) => [v, [h('strong', {}, title), hint && h('span', { class: 'hint' }, hint)]]), value, onpick, { keyPrefix: name, cls: 'cards-choice' });
+    choices(name, options.map(([v, title, hint]) => [v, [h('strong', {}, title), hint && h('span', { class: 'hint' }, hint)]]), value, (v) => {
+      onpick(v);
+      react('nod');
+    }, { keyPrefix: name, cls: 'cards-choice' });
+
+  /** Every unit, so a first visit shows what the course holds. */
+  const inside = () => h('section', { class: 'inside' },
+    h('h2', {}, 'What is inside'),
+    LEVELS.map((l) => h('section', {},
+      h('h3', { class: 'group-title' }, LEVEL_NAMES[l]),
+      h('ul', { class: 'rows' }, UNITS.filter((u) => u.level === l).map((unit) => h('li', {},
+        h('div', { class: 'row-link' },
+          tile(unit.n),
+          h('span', { class: 'what' }, h('strong', {}, unit.title), h('span', { class: 'hint' }, unit.line)))))))));
 
   function intro() {
-    let next;
-    const art = structure(1, 4, { label: 'A small house built from four toy blocks' });
-    const go = () => ask(1);
-    next = button('Start', { iconName: 'arrow', onclick: go });
+    const art = rest(h('div', { class: 'arc' }, arcTiles(1), kubi()));
     show(h('div', { class: 'intro' }, art,
       h('h1', {}, 'Learn AI, one block at a time'),
       h('p', { class: 'lead' }, '72 short sessions, from your first prompt to a working project you can show. You choose the days.'),
-      h('div', { class: 'row center' }, next),
+      h('div', { class: 'row center' }, button('Start', { iconName: 'arrow', onclick: () => ask(1) })),
       h('p', { class: 'hint' }, 'Two minutes to set up. No account needed.'),
-      h('p', {}, restorePicker(ctx, 'text'))), false);
+      h('p', {}, restorePicker(ctx, 'text')),
+      inside()), false);
   }
 
   function ask(n) {
@@ -72,7 +86,7 @@ export function welcomeView(ctx) {
     const ready = () => { forward.disabled = !value(); };
     ready();
     show(h('div', {},
-      h('p', { class: 'hint num' }, `${n} of 3`),
+      h('div', { class: 'q-kubi' }, h('p', { class: 'hint num' }, `${n} of 3`), kubi({ cls: 'kubi-small' })),
       h('h1', {}, title),
       control,
       h('div', { class: 'actions' },
@@ -94,6 +108,7 @@ export function welcomeView(ctx) {
     const answer = (right) => {
       test.answered.push({ skill: item.skill, right, level: test.level });
       test.index += 1;
+      setTimeout(() => react('nod'), 60);
       if (test.index < items.length) return askTest();
       test.results[test.level] = test.answered.filter((a) => a.level === test.level && a.right).length;
       const following = nextLevel(test.results, answers.self);
@@ -105,7 +120,7 @@ export function welcomeView(ctx) {
       return result();
     };
     show(h('div', {},
-      h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. Guessing is not needed.`),
+      h('div', { class: 'q-kubi' }, h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. Guessing is not needed.`), kubi({ cls: 'kubi-small' })),
       h('h1', { class: 'q-title' }, item.q),
       h('div', { class: 'options' }, shuffledOrder(3).map((i) =>
         h('button', { type: 'button', class: 'option', onclick: () => answer(i === 0) }, h('span', {}, item.options[i])))),
@@ -120,7 +135,9 @@ export function welcomeView(ctx) {
     const note = h('p', { class: 'lead' });
     const describe = (l) => { note.textContent = `You start at session ${START[l]}, ${LEVEL_NAMES[l]}.`; };
     describe(level);
-    show(h('div', {},
+    setTimeout(() => react('cheer'), 300);
+    show(h('div', { class: 'result' },
+      kubi(),
       h('h1', {}, `Your level: ${LEVEL_NAMES[level]}`),
       note,
       skillBars(placement.skills),

@@ -1,6 +1,8 @@
 // Open and finished homework, and links to the things you made.
 import { h, icon, button, extLink, confirmButton, newId, toast } from '../ui.js';
-import { getSession } from '../course.js';
+import { getSession, unitOf } from '../course.js';
+import { kubi } from '../kubi.js';
+import { hueOf, tile } from '../tiles.js';
 import { openItems, hwKey } from '../homework.js';
 import { safeUrl } from '../store.js';
 import { dueLabel } from './parts.js';
@@ -10,14 +12,17 @@ function entry(ctx, n, item) {
   const session = getSession(n);
   const body = h('div', { class: 'entry-body' });
   const box = h('details', {
-    class: 'entry card',
+    class: 'entry',
+    'data-hue': hueOf(unitOf(n).n),
     open: ctx.route.n === n,
     ontoggle: () => {
       if (box.open && !body.firstChild) fill();
     },
   },
   h('summary', {},
-    h('span', { class: 'what' }, h('strong', {}, session.t), h('span', { class: !item.done && item.due && item.due <= ctx.today ? 'hint alert' : 'hint' }, dueLabel(item, ctx.today)))),
+    tile(unitOf(n).n, 'tile-small'),
+    h('span', { class: 'what' }, h('strong', {}, session.t), h('span', { class: !item.done && item.due && item.due <= ctx.today ? 'hint alert' : 'hint' }, dueLabel(item, ctx.today))),
+    h('span', { class: 'chevron', 'aria-hidden': 'true' }, icon('arrow'))),
   body);
 
   function fill() {
@@ -45,7 +50,7 @@ function projects(ctx) {
   return h('section', {},
     h('h2', {}, 'Projects'),
     h('p', { class: 'muted' }, 'Every fourth session makes something. Keep the links here for your CV.'),
-    state.projects.length > 0 && h('ul', { class: 'projects' }, state.projects.map((p) => h('li', { class: 'card' },
+    state.projects.length > 0 && h('ul', { class: 'projects' }, state.projects.map((p) => h('li', {},
       extLink(p.url, {}, h('span', {}, p.title), icon('external')),
       confirmButton('Remove', 'Tap again to remove', () => {
         state.projects = state.projects.filter((x) => x.id !== p.id);
@@ -80,10 +85,11 @@ export function homeworkView(ctx) {
   return {
     title: 'Homework',
     el: h('div', { class: 'page narrow' },
-      h('h1', {}, 'Homework'),
-      open.length
-        ? open.map((item) => entry(ctx, item.session, item))
-        : h('p', { class: 'muted' }, 'Nothing open. Homework appears here when you finish a session.'),
+      h('header', { class: 'page-head' },
+        kubi({ mood: open.length ? 'idle' : 'nap', cls: open.length ? 'kubi-small' : undefined, prop: 'pencil' }),
+        h('h1', {}, 'Homework'),
+        !open.length && h('p', { class: 'muted' }, 'Nothing open. Homework appears here when you finish a session.')),
+      open.length > 0 && h('section', {}, open.map((item) => entry(ctx, item.session, item))),
       done.length > 0 && h('details', { class: 'finished', open: done.some((d) => d.session === ctx.route.n) },
         h('summary', {}, `Finished (${done.length})`),
         done.map((item) => entry(ctx, item.session, item))),

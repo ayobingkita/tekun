@@ -3,6 +3,7 @@ import { h, icon, choices, button, download, formatDate, toast } from '../ui.js'
 import { MINUTES } from '../store.js';
 import { makeICS, validTime } from '../calendar.js';
 import { SKILLS, SKILL_NAMES } from '../placement.js';
+import { hueOf } from '../tiles.js';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -54,31 +55,56 @@ export const calendarButton = (getPlan, today, variant = 'quiet') =>
   });
 
 export function skillBars(skills) {
-  return h('ul', { class: 'skills' }, SKILLS.map((skill) => {
+  return h('ul', { class: 'skills' }, SKILLS.map((skill, i) => {
     const [right, total] = skills[skill];
     const share = total ? right / total : 0;
     const fill = h('span', { class: 'bar-fill' });
     fill.style.setProperty('--v', share);
-    return h('li', {},
+    return h('li', { 'data-hue': hueOf(i + 1) },
       h('span', {}, SKILL_NAMES[skill]),
       h('span', { class: 'bar' }, fill),
       h('span', { class: 'num' }, total ? `${right}/${total}` : 'not asked'));
   }));
 }
 
-/** The small drawing that goes with a lesson: ['flow'|'cycle'|'stack'|'vs', ...labels]. */
+/** The drawing that goes with a lesson, built up one step at a time: ['flow'|'cycle'|'stack'|'vs', ...labels]. */
 export function diagram([kind, ...items]) {
+  let parts;
+  let stage;
   if (kind === 'vs') {
-    const column = (title, list) => h('div', {}, h('p', { class: 'vs-title' }, title), h('ul', {}, list.split('|').map((t) => h('li', {}, t))));
-    return h('figure', { class: 'pic pic-vs' }, column(items[0], items[1]), column(items[2], items[3]));
+    const column = (title, list) => h('div', { class: 'vs-col' }, h('p', { class: 'vs-title' }, title), h('ul', {}, list.split('|').map((t) => h('li', {}, t))));
+    parts = [column(items[0], items[1]), column(items[2], items[3])];
+    stage = h('div', { class: 'vs-grid' }, parts);
+  } else {
+    parts = items.map((text, i) => {
+      const li = h('li', {}, text);
+      li.style.setProperty('--i', i);
+      return li;
+    });
+    stage = h('ol', {}, parts);
   }
-  const list = h('ol', {}, items.map((text, i) => {
-    const li = h('li', {}, text);
-    li.style.setProperty('--i', i);
-    return li;
-  }));
-  return h('figure', { class: `pic pic-${kind}` }, list,
-    kind === 'cycle' && h('figcaption', {}, icon('again'), 'then round again'));
+
+  let at = 0;
+  const count = h('span', {});
+  const arrow = (name, label, move) => h('button', { type: 'button', class: 'round', 'aria-label': label, onclick: () => show(at + move) }, icon(name));
+  const back = arrow('back', 'Previous step', -1);
+  const next = arrow('arrow', 'Next step', 1);
+
+  function show(step) {
+    at = Math.max(0, Math.min(parts.length - 1, step));
+    parts.forEach((part, i) => {
+      part.classList.toggle('on', i <= at);
+      part.classList.toggle('at', i === at);
+    });
+    back.disabled = at === 0;
+    next.disabled = at === parts.length - 1;
+    count.textContent = `Step ${at + 1} of ${parts.length}${kind === 'cycle' && next.disabled ? ', then round again' : ''}`;
+  }
+  show(0);
+
+  return h('figure', { class: `pic pic-${kind}` },
+    h('div', { class: 'pic-stage', 'aria-live': 'polite' }, stage),
+    h('figcaption', {}, count, h('span', { class: 'round-group' }, back, next)));
 }
 
 export const dueLabel = (item, today) => {

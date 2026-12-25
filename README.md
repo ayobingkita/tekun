@@ -52,4 +52,4 @@ node tools/check-links.mjs
 
 ## Fonts
 
-Gabarito and Atkinson Hyperlegible Next, both under the SIL Open Font License (see `fonts/`).
+Gabarito and Figtree, both under the SIL Open Font License (see `fonts/`).
