@@ -1,0 +1,7 @@
+{
+  "name": "tekun",
+  "private": true,
+  "type": "module",
+  "description": "AI course and progress tracker. No build step, no runtime dependencies.",
+  "scripts": { "test": "node --test" }
+}
