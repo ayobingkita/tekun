@@ -44,9 +44,8 @@ function hero(ctx, flash) {
     art,
     h('h1', {}, session.t),
     h('p', {}, session.goal),
-    h('ol', { class: flash?.counted ? 'steps-preview still' : 'steps-preview', 'aria-label': 'Steps in this session' }, STEPS.map((s, i) => {
+    h('ol', { class: 'steps-preview', 'aria-label': 'Steps in this session' }, STEPS.map((s, i) => {
       const brick = h('span', { class: 'brick', 'aria-hidden': 'true' }, icon(draft?.done[s] ? 'check' : `step-${s}`));
-      brick.style.setProperty('--i', i);
       return h('li', { class: draft?.done[s] ? 'done' : '' }, brick, h('span', {}, STEP_NAMES[s]), h('span', { class: 'num' }, `${parts[s]} min`));
     })),
     linkButton(`${label} session`, `#session/${next}`, { variant: doneToday ? 'quiet' : 'primary', 'data-key': 'start' }),

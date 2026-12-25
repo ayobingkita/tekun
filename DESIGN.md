@@ -20,7 +20,7 @@ An original yellow block with big eyes, arms and feet (`js/kubi.js`). Yellow bel
 | Session finished | carries the block in, drops it, celebrates |
 | Nothing to do | naps, and wakes when tapped |
 
-## Colour
+## Colors
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -32,13 +32,18 @@ Six unit colours, repeating across the 18 units: blue #2457F5, coral #FF6B4A, gr
 
 Unfinished pieces are pale with a dashed edge in the same hue. Never grey them out.
 
-## Type
+## Typography
 
 Gabarito for headings, large and usually centred. Figtree for reading, 17px base. Sentence case. Tabular numerals wherever numbers change.
 
-## Shape and space
+## Components
 
-White page, thin dividers and open space rather than stacked cards. Lists are rows with a unit tile. Buttons and answers have a solid bottom edge and push down when pressed. Targets at least 44px. Icons are two-tone SVG, never emoji.
+- Navigation: a bottom bar below 900px, a 224px rail on the left from 900px. Today uses two columns from 1100px.
+- Rows: thin dividers and open space rather than stacked cards. Course rows carry a unit tile; Toolbox groups carry one icon on the heading, not one per row.
+- Buttons and answers: a solid bottom edge, pushing down when pressed. Targets at least 44px.
+- Headings: nothing sits above them. Counts, unit names and status go underneath.
+- Icons: two-tone SVG, never emoji.
+- Scenes: two hills, the ground and the story. No sun or cloud filler.
 
 ## Motion
 

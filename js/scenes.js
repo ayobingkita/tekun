@@ -122,8 +122,6 @@ export function scene(unit, built, { celebrate = false, label } = {}) {
     ? act('walk', { t: 1000, e: 'linear' }, hero)
     : hero;
   const art = svg('svg', { viewBox: '0 0 360 220', role: label ? 'img' : null, 'aria-label': label ?? null, 'aria-hidden': label ? null : 'true' },
-    c(322, 40, 22, 'sun'),
-    r(146, 22, 60, 16, 'cloud', 8), c(165, 24, 12, 'cloud'), c(185, 22, 8, 'cloud'), r(18, 34, 46, 12, 'cloud', 6), c(36, 35, 9, 'cloud'),
     p('M-200 196v-40q130-30 250-4t220-34q50-18 290 8v70z', 'hill'),
     p('M-200 196v-4q110 6 200-22 70-46 160-18t200-30q60-20 200-4v78z', 'hill'),
     p('M-200 196h760', 'ground'),

@@ -86,8 +86,9 @@ export function welcomeView(ctx) {
     const ready = () => { forward.disabled = !value(); };
     ready();
     show(h('div', {},
-      h('div', { class: 'q-kubi' }, h('p', { class: 'hint num' }, `${n} of 3`), kubi({ cls: 'kubi-small' })),
-      h('h1', {}, title),
+      h('div', { class: 'q-kubi' },
+        h('div', {}, h('h1', {}, title), h('p', { class: 'hint num' }, `${n} of 3`)),
+        kubi({ cls: 'kubi-small' })),
       control,
       h('div', { class: 'actions' },
         button('Back', { variant: 'quiet', onclick: () => (n === 1 ? intro() : ask(n - 1)) }),
@@ -120,8 +121,9 @@ export function welcomeView(ctx) {
       return result();
     };
     show(h('div', {},
-      h('div', { class: 'q-kubi' }, h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. Guessing is not needed.`), kubi({ cls: 'kubi-small' })),
-      h('h1', { class: 'q-title' }, item.q),
+      h('div', { class: 'q-kubi' },
+        h('div', {}, h('h1', { class: 'q-title' }, item.q), h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. Guessing is not needed.`)),
+        kubi({ cls: 'kubi-small' })),
       h('div', { class: 'options' }, shuffledOrder(3).map((i) =>
         h('button', { type: 'button', class: 'option', onclick: () => answer(i === 0) }, h('span', {}, item.options[i])))),
       h('div', { class: 'actions' },

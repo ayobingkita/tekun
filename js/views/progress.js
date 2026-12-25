@@ -9,21 +9,18 @@ import { kubi } from '../kubi.js';
 import { hueOf } from '../tiles.js';
 import { calendarButton, field, planForm, skillBars } from './parts.js';
 
-/** Twelve weeks as stacks of blocks: one block per day practised, with a line at the goal. */
+/** Twelve weeks as stacks of blocks: filled for each day practised, outlined for what the goal still asked. */
 function chart(ctx) {
   const weeks = history(ctx.state.log, ctx.state.goalHistory, ctx.today);
-  const bars = h('ol', { class: 'chart', 'aria-label': 'Days practised in the last 12 weeks' }, weeks.map((w, i) => {
+  const bars = h('ol', { class: 'chart', 'aria-label': 'Days practised in the last 12 weeks' }, weeks.map((w) => {
     // Weeks before the first visit had no goal to meet.
     const planned = !ctx.state.since || w.weekStart >= weekStart(ctx.state.since);
     const label = `Week of ${formatDate(w.weekStart, 'date')}: ${plural(w.practiced, 'day')}${planned ? `, goal ${w.goal}` : ''}`;
-    const item = h('li', { class: w.met ? 'met' : '', title: label },
-      [0, 1, 2, 3, 4, 5, 6].map((day) => h('span', {
-        class: ['slot', day < w.practiced && 'on', planned && day === w.goal - 1 && 'goal'].filter(Boolean).join(' '),
-        'aria-hidden': 'true',
-      })),
+    // Weeks before the first visit have nothing to show.
+    const total = planned ? Math.max(w.goal, w.practiced) : w.practiced;
+    return h('li', { class: [w.met && 'met', !total && 'blank'].filter(Boolean).join(' '), title: label },
+      Array.from({ length: total }, (_, day) => h('span', { class: day < w.practiced ? 'slot on' : 'slot', 'aria-hidden': 'true' })),
       h('span', { class: 'sr-only' }, label));
-    item.style.setProperty('--i', i);
-    return item;
   }));
   return h('div', {}, bars,
     h('p', { class: 'chart-axis', 'aria-hidden': 'true' }, h('span', {}, formatDate(weeks[0].weekStart, 'date')), h('span', {}, 'This week')));
@@ -84,7 +81,7 @@ export function progressView(ctx) {
         h('p', { class: 'muted num' }, `${done.size} of ${TOTAL_SESSIONS} sessions, ${minutes < 60 ? plural(minutes, 'minute') : plural(Math.round(minutes / 60), 'hour')} of practice`)),
       structures(done),
       h('section', {}, h('h2', {}, 'Last 12 weeks'), chart(ctx),
-        h('p', { class: 'hint' }, 'Each block is a day practised. The outlined block is your goal, and a green week met it.')),
+        h('p', { class: 'hint' }, 'Each block is a day practised. Outlined blocks were left to reach that week’s goal, and green weeks met it.')),
 
       state.placement && h('section', {},
         h('h2', {}, 'Pre-test'),
