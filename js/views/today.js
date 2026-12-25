@@ -1,15 +1,11 @@
-// The dashboard: what to do now, this week, and anything due.
+// The dashboard: what to do now, something to try, this week, and anything due.
 import { h, icon, linkButton, formatDate, plural } from '../ui.js';
-import { completed, nextPlannedDay, nextSession, planWeek, streak, weekStart, daysPracticed, goalFor, splitMinutes, STEPS, STEP_NAMES } from '../schedule.js';
+import { completed, nextPlannedDay, nextSession, planWeek, streak, weekStart, daysPracticed, goalFor, STEP_NAMES, STEPS } from '../schedule.js';
 import { getSession, unitOf } from '../course.js';
 import { openItems } from '../homework.js';
-import { kubi } from '../kubi.js';
-import { arcTiles, hueOf, tile } from '../tiles.js';
-import { rest, scene } from '../scenes.js';
-import { dueLabel } from './parts.js';
-
-/** The arc of unit tiles with Kubi in front. Kubi naps once today's learning is done. */
-const arc = (unit, mood) => rest(h('div', { class: 'arc' }, arcTiles(unit), kubi({ mood })));
+import { dropScene } from '../scenes.js';
+import { hueOf, unitIcon } from '../tiles.js';
+import { demoSlot, dueLabel } from './parts.js';
 
 function hero(ctx, flash) {
   const { state, today } = ctx;
@@ -17,39 +13,36 @@ function hero(ctx, flash) {
   const next = nextSession(state.log, state.start);
   const doneToday = state.log.some((e) => e.date === today);
   // Right after finishing, show the unit that just gained a block.
-  const unit = flash ? unitOf(flash.session) : unitOf(next ?? 72);
-  const built = unit.sessions.filter((n) => done.has(n)).length;
-  const art = flash?.counted
-    ? scene(unit.n, built, { celebrate: true, label: `${unit.title}: ${built} of 4 blocks built` })
-    : arc(unit.n, doneToday ? 'nap' : 'idle');
+  const finished = flash?.counted ? unitOf(flash.session) : null;
+  const built = finished?.sessions.filter((n) => done.has(n)).length;
+  const moment = finished && dropScene(finished.n, built, { label: `${finished.title}: ${built} of 4 blocks built` });
 
   if (!next) {
-    return h('section', { class: 'today-main' }, art,
+    return h('section', { class: 'today-main' }, moment,
       h('h1', {}, 'You built the whole course'),
       h('p', {}, 'Every block is in place. Keep your eval, your projects and your next user.'),
-      linkButton('See your projects', '#homework'));
+      linkButton('See your projects', '#homework'),
+      demoSlot(18));
   }
 
   const session = getSession(next);
-  const nextUnit = unitOf(next);
+  const unit = unitOf(next);
   const draft = state.draft?.session === next ? state.draft : null;
-  const parts = splitMinutes(state.minutes);
   const planned = nextPlannedDay(state.weekdays, today, doneToday);
   const label = draft && draft.step > 0 ? 'Continue' : doneToday ? 'Do one more' : 'Start';
-  const where = flash ? `${built === 4 ? 'Unit finished' : 'Block added'}. Next in ${nextUnit.title}`
+  const where = finished ? `${built === 4 ? 'Unit finished' : 'Block added'}. Next in ${unit.title}`
     : doneToday ? `Done for today. Next: ${formatDate(planned)}`
-      : `${nextUnit.title}, session ${next} of 72`;
+      : `${unit.title}, session ${next} of 72`;
+  const doing = draft && draft.step > 0 ? `You are on: ${STEP_NAMES[STEPS[Math.min(draft.step, STEPS.length - 1)]].toLowerCase()}.` : 'A short lesson, a quiz and one real task.';
 
-  return h('section', { class: 'today-main', 'data-hue': hueOf(nextUnit.n) },
-    art,
+  return h('section', { class: 'today-main', 'data-hue': hueOf(unit.n) },
+    moment,
+    h('p', { class: 'unit-line' }, where),
     h('h1', {}, session.t),
     h('p', {}, session.goal),
-    h('ol', { class: 'steps-preview', 'aria-label': 'Steps in this session' }, STEPS.map((s, i) => {
-      const brick = h('span', { class: 'brick', 'aria-hidden': 'true' }, icon(draft?.done[s] ? 'check' : `step-${s}`));
-      return h('li', { class: draft?.done[s] ? 'done' : '' }, brick, h('span', {}, STEP_NAMES[s]), h('span', { class: 'num' }, `${parts[s]} min`));
-    })),
-    linkButton(`${label} session`, `#session/${next}`, { variant: doneToday ? 'quiet' : 'primary', 'data-key': 'start' }),
-    h('p', { class: 'where' }, where));
+    h('p', { class: 'hint num' }, `About ${state.minutes} minutes. ${doing}`),
+    h('p', {}, linkButton(`${label} session`, `#session/${next}`, { variant: doneToday ? 'quiet' : 'primary', 'data-key': 'start' })),
+    demoSlot(unit.n));
 }
 
 function week(ctx) {
@@ -85,7 +78,7 @@ function due(ctx) {
     h('h2', {}, 'Homework'),
     h('ul', { class: 'rows' }, items.map((item) => h('li', {},
       h('a', { class: 'row-link', href: `#homework/${item.session}` },
-        tile(unitOf(item.session).n, 'tile-small'),
+        unitIcon(unitOf(item.session).n),
         h('span', { class: 'what' },
           h('strong', {}, getSession(item.session)?.t ?? `Session ${item.session}`),
           h('span', { class: item.due && item.due <= ctx.today ? 'hint alert' : 'hint' }, dueLabel(item, ctx.today))))))));

@@ -11,7 +11,7 @@ const walk = (dir) => readdirSync(new URL(dir, root), { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
 const scripts = walk('js');
 const assets = assetList().filter((p) => p !== './').map((p) => p.slice(2));
-const LAZY = ['js/labs.js', 'js/data/level1.js', 'js/data/level2.js', 'js/data/level3.js'];
+const LAZY = ['js/demos.js', 'js/labs.js', 'js/data/level1.js', 'js/data/level2.js', 'js/data/level3.js'];
 
 test('every script parses', () => {
   for (const path of [...scripts, 'sw.js']) execFileSync(process.execPath, ['--check', fileURLToPath(new URL(path, root))]);
@@ -37,8 +37,8 @@ test('manifest paths are relative so the site works in a subfolder', () => {
 });
 
 test('a first visit stays under 150 KB compressed', () => {
-  // What loads before the first screen: page, styles, scripts, fonts and the small icon.
-  const first = ['index.html', 'css/app.css', ...scripts.filter((p) => !LAZY.includes(p)), 'fonts/gabarito.woff2', 'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2', 'icons/favicon.svg'];
+  // What the first screen loads: page, styles, scripts, its demo, fonts and the small icon.
+  const first = ['index.html', 'css/app.css', ...scripts.filter((p) => !LAZY.includes(p)), 'js/demos.js', 'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2', 'icons/favicon.svg'];
   const bytes = first.reduce((sum, p) => sum + (p.endsWith('.woff2') ? read(p).length : gzipSync(read(p)).length), 0);
   assert.ok(bytes < 150_000, `${bytes} bytes`);
 });
@@ -67,15 +67,21 @@ test('text is readable in both themes', () => {
   }
 });
 
-test('every unit colour is readable in both themes', () => {
-  const hues = ['blue', 'coral', 'green', 'pink', 'teal', 'orange'];
-  for (const hue of hues) {
+test('every level colour is readable in both themes', () => {
+  for (const hue of ['blue', 'green', 'coral']) {
     const lightHue = tokens(css.match(new RegExp(`\\[data-hue='${hue}'\\] \\{([^}]*--hue:[^}]*)\\}`))[1]);
     const darkHue = { ...lightHue, ...tokens(css.match(new RegExp(`:root\\[data-theme='dark'\\]\\[data-hue='${hue}'\\] \\{([^}]*)\\}`))[1]) };
     for (const [name, t, h] of [['light', light, lightHue], ['dark', dark, darkHue]]) {
-      for (const [label, fg, bg] of [['hue-ink on page', h['hue-ink'], t.page], ['hue-ink on pale', h['hue-ink'], h['hue-pale']], ['ink on pale', t.ink, h['hue-pale']]]) {
+      for (const [label, fg, bg] of [['hue-ink on page', h['hue-ink'], t.page], ['hue-ink on card', h['hue-ink'], t.card], ['white on the demo stage', '#ffffff', h.stage], ['ink on pale', t.ink, h['hue-pale']]]) {
         assert.ok(contrast(fg, bg) >= 4.5, `${name} ${hue}: ${label} is ${contrast(fg, bg).toFixed(2)}`);
       }
     }
   }
+});
+
+test('every unit has its own demo', async () => {
+  globalThis.document = { addEventListener() {} }; // enough for the modules to load without a browser
+  const { DEMOS } = await import('../js/demos.js');
+  const { UNITS } = await import('../js/course.js');
+  assert.equal(new Set(DEMOS).size, UNITS.length);
 });

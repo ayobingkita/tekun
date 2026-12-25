@@ -3,18 +3,17 @@ import { h, extLink, icon, formatDate } from '../ui.js';
 import TOOLBOX from '../data/toolbox.js';
 import { MODELS, CHECKED } from '../facts.js';
 import { kubi } from '../kubi.js';
-import { hueOf } from '../tiles.js';
 
 export function toolboxView() {
   return {
     title: 'Toolbox',
     el: h('div', { class: 'page narrow' },
       h('header', { class: 'page-head' },
-        kubi({ cls: 'kubi-small', prop: 'case' }),
         h('h1', {}, 'Toolbox'),
         h('p', { class: 'muted' }, `Checked on ${formatDate(CHECKED, 'long')}. Free plans and prices change, so confirm on the site.`)),
-      TOOLBOX.map(([group, rows], i) => h('section', { 'data-hue': hueOf(i + 1) },
-        h('h2', { class: 'tool-group' }, h('span', { class: 'tile tile-small letter', 'aria-hidden': 'true' }, icon(`tool-${i}`)), group),
+      TOOLBOX.map(([group, rows], i) => h('section', {},
+        h('h2', {}, group),
+        i === 0 && h('div', { class: 'perch on-title' }, kubi({ cls: 'kubi-small' })),
         h('ul', { class: 'rows' }, rows.map(([name, url, use, cost]) => h('li', {},
           extLink(url, { class: 'row-link' },
             h('span', { class: 'what' }, h('strong', {}, name), h('span', { class: 'hint' }, use)),

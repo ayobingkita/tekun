@@ -7,7 +7,7 @@ import { recallFor, recordAnswer, shuffledOrder } from '../quiz.js';
 import { assign } from '../homework.js';
 import { kubi, react } from '../kubi.js';
 import { hueOf } from '../tiles.js';
-import { diagram, field } from './parts.js';
+import { diagram, field, track } from './parts.js';
 import { homeworkEditor } from './work.js';
 
 const freshDraft = (session, today) => ({
@@ -72,7 +72,8 @@ export function sessionView(ctx) {
   let step = draft.step;
   let page = 0;
 
-  const stepper = h('ol', { class: 'stepper' });
+  const stepper = track(STEPS.map((s) => STEP_NAMES[s]), 'Steps in this session',
+    (i, at) => i === at && h('span', { class: 'sr-only' }, `, about ${parts[STEPS[i]]} minutes`));
   const panel = h('div', { class: 'panel' });
   const actions = h('div', { class: 'actions' });
 
@@ -208,10 +209,8 @@ export function sessionView(ctx) {
   }
 
   function drawStepper() {
-    stepper.replaceChildren(...STEPS.map((s, i) => h('li', {
-      class: [draft.done[s] && 'done', i === step && 'now'].filter(Boolean).join(' '),
-      'aria-current': i === step ? 'step' : false,
-    }, h('span', { class: 'seg', 'aria-hidden': 'true' }, h('span')), h('span', { class: 'label' }, STEP_NAMES[s]), i === step && h('span', { class: 'sr-only' }, `, about ${parts[s]} minutes`))));
+    stepper.hidden = step >= STEPS.length; // the wrap-up has its own Kubi
+    stepper.set(step, STEPS.map((s) => draft.done[s]));
   }
 
   function wrapUp() {
@@ -287,9 +286,8 @@ export function sessionView(ctx) {
     el: h('div', { class: 'page narrow session', 'data-hue': hueOf(unit.n) },
       h('div', { class: 'session-head' },
         linkButton('Close', '#today', { variant: 'text', iconName: 'cross', before: true })),
-      h('div', { class: 'session-title' },
-        h('div', {}, h('h1', {}, session.t), h('p', { class: 'unit-line' }, `${unit.title}, session ${n}`)),
-        kubi({ cls: 'kubi-small' })),
+      h('h1', {}, session.t),
+      h('p', { class: 'unit-line' }, `${unit.title}, session ${n}`),
       stepper,
       panel,
       actions),

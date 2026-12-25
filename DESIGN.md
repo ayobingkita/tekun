@@ -2,53 +2,58 @@
 
 ## World
 
-A white guidebook that a small block character lives in. Every unit has its own colour and its own little animated story. Colour is visible from the first visit, before anything is finished.
+Tekun teaches AI by letting you operate it. A plain white frame holds working demos, one per unit, and a small yellow cube lives in them. Character: hands-on, direct, a little cheeky.
 
-The reference is [agentiquette.dev](https://www.agentiquette.dev/): a white page, centred titles, a character, bright two-tone icons and diagrams you step through. Borrow the charm, not the artwork.
+The test for any new element: if the app's name were swapped, would this still fit some other app? If yes, make it specific to what the lesson does.
+
+The first reference was [agentiquette.dev](https://www.agentiquette.dev/). Borrow its charm and its two-tone row icons, not its layout or artwork.
+
+## Demos
+
+`js/demos.js`, one per unit, in unit order. Loaded on demand. Welcome shows unit 1, Today and each unit page show their own.
+
+- A stage: one solid level colour, white paper on it, white controls.
+- It makes sense before anything is touched, and every control works by keyboard and is at least 44px.
+- Kubi does the thing (walks the plug into the socket, walks an agent's steps) and reacts to the result.
+- Invented data says it is an example. Prices come from `js/facts.js`.
 
 ## Kubi
 
-An original yellow block with big eyes, arms and feet (`js/kubi.js`). Yellow belongs to Kubi only.
+A solid yellow cube with visible sides, dot eyes and thin limbs (`js/kubi.js`). Yellow belongs to Kubi and to the thing a demo points at.
+
+Kubi is always attached to something: the demo it works, the progress track it walks, the list it stands on, the week's stack of blocks.
 
 | Moment | Reaction |
 |---|---|
 | Idle | breathes, blinks, watches the pointer |
 | Tapped | hops |
-| Right answer | jumps with raised arms and block confetti |
+| Right answer | jumps with raised arms and small cubes bursting |
 | Wrong answer | tilts its head and thinks; never sad or scolding |
-| Prompt copied, homework ticked, answer chosen in setup | nods |
-| Session finished | carries the block in, drops it, celebrates |
+| Prompt copied, homework ticked, setup answered | nods |
+| Session finished | carries its block in, drops it, celebrates |
 | Nothing to do | naps, and wakes when tapped |
 
-## Colors
+## Colour
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| page, card | #FFFFFF | #14131F, #1B1A2B | background, surfaces |
-| ink | #1B1A33 | #F0F0FA | text and the main button |
-| muted | see `css/app.css` | | secondary text |
+White page, ink text, ink main button. One colour per level, so colour says where you are: Beginner blue `#2457F5`, Intermediate green `#139A68`, Advanced coral `#EF5A3C`. Set `data-hue` and use `--hue`, `--hue-mid`, `--hue-ink` (text) and `--stage` (behind white text). Strong colour appears only in demos, icons, structures and progress. No tinted boxes for decoration.
 
-Six unit colours, repeating across the 18 units: blue #2457F5, coral #FF6B4A, green #19B37A, pink #F2609E, teal #12A5B8, orange #FF8A1F. Set `data-hue` on any element and use `--hue` (strong), `--hue-mid`, `--hue-deep`, `--hue-pale` (backgrounds) and `--hue-ink` (text). The root element carries the current unit's hue.
+## Type
 
-Unfinished pieces are pale with a dashed edge in the same hue. Never grey them out.
+Figtree only, weights 400, 500 and 600. Six sizes: 13, 15, 17, 20, 24 and 32px, plus 48px for the welcome heading on wide screens. Left-aligned. Sentence case. Tabular numerals where numbers change.
 
-## Typography
+Short captions, labels and buttons take no full stop.
 
-Gabarito for headings, large and usually centred. Figtree for reading, 17px base. Sentence case. Tabular numerals wherever numbers change.
+## Shape
 
-## Components
+4px spacing grid. Three corner sizes: 8, 12 and 16px (4px only on the tiny chart blocks). Buttons are flat. Rows are separated by thin lines, not put in cards.
 
-- Navigation: a bottom bar below 900px, a 224px rail on the left from 900px. Today uses two columns from 1100px.
-- Rows: thin dividers and open space rather than stacked cards. Course rows carry a unit tile; Toolbox groups carry one icon on the heading, not one per row.
-- Buttons and answers: a solid bottom edge, pushing down when pressed. Targets at least 44px.
-- Headings: nothing sits above them. Counts, unit names and status go underneath.
-- Icons: two-tone SVG, never emoji.
-- Scenes: two hills, the ground and the story. No sun or cloud filler.
+## Layout
+
+A bottom bar below 900px, a 240px rail on the left from 900px. Today puts the week and homework beside the lesson from 1100px.
 
 ## Motion
 
-- Unit scenes (`js/scenes.js`) tell one short story, then rest. Tapping replays it.
-- A tapped unit icon grows into its scene (view transition).
-- Spring easing for Kubi and blocks; controls take 120 to 250ms.
-- Scene and arc loops pause off screen; hidden tabs pause everything. Reduced motion shows still poses.
-- No animation library.
+- One curve for controls (`--ease`), 120 to 400ms.
+- Bounce only for Kubi and for things that fall or slide in a demo.
+- Only Kubi's breathing and blinking loop.
+- Reduced motion shows still poses. No animation library.

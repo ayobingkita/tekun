@@ -1,14 +1,13 @@
 // First run: three questions, the pre-test, then the weekly plan. Also used to retake the test.
-import { h, button, linkButton, choices, icon } from '../ui.js';
+import { h, button, choices } from '../ui.js';
 import POOL from '../data/pretest.js';
 import { LEVEL_NAMES, LEVELS, START, nextLevel, placeLevel, pickSet, skillScores } from '../placement.js';
 import { shuffledOrder } from '../quiz.js';
 import { firstGoals } from '../schedule.js';
 import { kubi, react } from '../kubi.js';
-import { arcTiles, tile } from '../tiles.js';
+import { unitIcon } from '../tiles.js';
 import { UNITS } from '../course.js';
-import { rest } from '../scenes.js';
-import { calendarButton, field, planForm, skillBars } from './parts.js';
+import { calendarButton, demoSlot, field, planForm, skillBars, track } from './parts.js';
 import { restorePicker } from './progress.js';
 
 const GOAL_OPTIONS = [['job', 'Get a job that uses AI'], ['project', 'Build my own thing'], ['work', 'Do better at work or study']];
@@ -55,21 +54,23 @@ export function welcomeView(ctx) {
   /** Every unit, so a first visit shows what the course holds. */
   const inside = () => h('section', { class: 'inside' },
     h('h2', {}, 'What is inside'),
-    LEVELS.map((l) => h('section', {},
+    h('div', { class: 'groups' }, LEVELS.map((l) => h('section', {},
       h('h3', { class: 'group-title' }, LEVEL_NAMES[l]),
       h('ul', { class: 'rows' }, UNITS.filter((u) => u.level === l).map((unit) => h('li', {},
         h('div', { class: 'row-link' },
-          tile(unit.n),
-          h('span', { class: 'what' }, h('strong', {}, unit.title), h('span', { class: 'hint' }, unit.line)))))))));
+          unitIcon(unit.n),
+          h('span', { class: 'what' }, h('strong', {}, unit.title), h('span', { class: 'hint' }, unit.line))))))))));
 
   function intro() {
-    const art = rest(h('div', { class: 'arc' }, arcTiles(1), kubi()));
-    show(h('div', { class: 'intro' }, art,
-      h('h1', {}, 'Learn AI, one block at a time'),
-      h('p', { class: 'lead' }, '72 short sessions, from your first prompt to a working project you can show. You choose the days.'),
-      h('div', { class: 'row center' }, button('Start', { iconName: 'arrow', onclick: () => ask(1) })),
-      h('p', { class: 'hint' }, 'Two minutes to set up. No account needed.'),
-      h('p', {}, restorePicker(ctx, 'text')),
+    show(h('div', { class: 'intro' },
+      h('div', { class: 'intro-head' },
+        h('div', {},
+          h('h1', {}, 'Learn AI, one block at a time'),
+          h('p', { class: 'lead' }, '72 short sessions, from your first prompt to a working project you can show. You choose the days.'),
+          h('p', {}, button('Start', { iconName: 'arrow', onclick: () => ask(1) })),
+          h('p', { class: 'hint' }, 'Two minutes to set up. No account needed.'),
+          restorePicker(ctx, 'text')),
+        demoSlot(1)),
       inside()), false);
   }
 
@@ -85,10 +86,12 @@ export function welcomeView(ctx) {
     const forward = button(n === 3 ? 'Take the pre-test' : 'Continue', { iconName: 'arrow', onclick: () => (n === 3 ? startTest() : ask(n + 1)) });
     const ready = () => { forward.disabled = !value(); };
     ready();
+    const steps = track(['', '', ''], 'Set-up questions');
+    steps.set(n - 1);
     show(h('div', {},
-      h('div', { class: 'q-kubi' },
-        h('div', {}, h('h1', {}, title), h('p', { class: 'hint num' }, `${n} of 3`)),
-        kubi({ cls: 'kubi-small' })),
+      steps,
+      h('h1', {}, title),
+      h('p', { class: 'hint num' }, `${n} of 3`),
       control,
       h('div', { class: 'actions' },
         button('Back', { variant: 'quiet', onclick: () => (n === 1 ? intro() : ask(n - 1)) }),
@@ -121,9 +124,9 @@ export function welcomeView(ctx) {
       return result();
     };
     show(h('div', {},
-      h('div', { class: 'q-kubi' },
-        h('div', {}, h('h1', { class: 'q-title' }, item.q), h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. Guessing is not needed.`)),
-        kubi({ cls: 'kubi-small' })),
+      h('h1', { class: 'q-title' }, item.q),
+      h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. Guessing is not needed.`),
+      h('div', { class: 'perch' }, kubi({ cls: 'kubi-small' })),
       h('div', { class: 'options' }, shuffledOrder(3).map((i) =>
         h('button', { type: 'button', class: 'option', onclick: () => answer(i === 0) }, h('span', {}, item.options[i])))),
       h('div', { class: 'actions' },

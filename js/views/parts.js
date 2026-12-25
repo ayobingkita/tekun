@@ -3,12 +3,37 @@ import { h, icon, choices, button, download, formatDate, toast } from '../ui.js'
 import { MINUTES } from '../store.js';
 import { makeICS, validTime } from '../calendar.js';
 import { SKILLS, SKILL_NAMES } from '../placement.js';
-import { hueOf } from '../tiles.js';
+import { kubi } from '../kubi.js';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 export const field = (label, control, hint) =>
   h('div', { class: 'field' }, h('p', { class: 'field-label' }, label), control, hint && h('p', { class: 'hint' }, hint));
+
+/** A progress track with Kubi standing on the current part. `set(at, done)` walks it along. */
+export function track(names, label, extra = () => null) {
+  const walker = h('div', { class: 'walker' }, kubi());
+  const list = h('ol', { 'aria-label': label });
+  walker.style.setProperty('--of', names.length);
+  const el = h('div', { class: 'track' }, walker, list);
+  el.set = (at, done = names.map((_, i) => i < at)) => {
+    walker.style.setProperty('--at', Math.min(at, names.length - 1));
+    list.replaceChildren(...names.map((name, i) => h('li', {
+      class: [done[i] && 'done', i === at && 'now'].filter(Boolean).join(' '),
+      'aria-current': i === at ? 'step' : false,
+    }, h('span', { class: 'seg', 'aria-hidden': 'true' }), h('span', {}, name), extra(i, at))));
+  };
+  return el;
+}
+
+/** The unit's working demo, loaded on demand into a space that is held for it. */
+export function demoSlot(unit) {
+  const slot = h('div', { class: 'demo-slot' });
+  import('../demos.js')
+    .then((demos) => slot.replaceChildren(demos.demo(unit)))
+    .catch(() => slot.replaceChildren(h('p', { class: 'hint' }, 'The demo could not load. Check your connection, then reload.')));
+  return slot;
+}
 
 /** Days, minutes and reminder time. `plan` is edited in place; `onchange` runs after each edit. */
 export function planForm(plan, onchange) {
@@ -55,12 +80,12 @@ export const calendarButton = (getPlan, today, variant = 'quiet') =>
   });
 
 export function skillBars(skills) {
-  return h('ul', { class: 'skills' }, SKILLS.map((skill, i) => {
+  return h('ul', { class: 'skills' }, SKILLS.map((skill) => {
     const [right, total] = skills[skill];
     const share = total ? right / total : 0;
     const fill = h('span', { class: 'bar-fill' });
     fill.style.setProperty('--v', share);
-    return h('li', { 'data-hue': hueOf(i + 1) },
+    return h('li', {},
       h('span', {}, SKILL_NAMES[skill]),
       h('span', { class: 'bar' }, fill),
       h('span', { class: 'num' }, total ? `${right}/${total}` : 'not asked'));

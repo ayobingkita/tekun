@@ -2,7 +2,7 @@
 import { h, icon, button, extLink, confirmButton, newId, toast } from '../ui.js';
 import { getSession, unitOf } from '../course.js';
 import { kubi } from '../kubi.js';
-import { hueOf, tile } from '../tiles.js';
+import { hueOf, unitIcon } from '../tiles.js';
 import { openItems, hwKey } from '../homework.js';
 import { safeUrl } from '../store.js';
 import { dueLabel } from './parts.js';
@@ -20,7 +20,7 @@ function entry(ctx, n, item) {
     },
   },
   h('summary', {},
-    tile(unitOf(n).n, 'tile-small'),
+    unitIcon(unitOf(n).n),
     h('span', { class: 'what' }, h('strong', {}, session.t), h('span', { class: !item.done && item.due && item.due <= ctx.today ? 'hint alert' : 'hint' }, dueLabel(item, ctx.today))),
     h('span', { class: 'chevron', 'aria-hidden': 'true' }, icon('arrow'))),
   body);
@@ -86,10 +86,10 @@ export function homeworkView(ctx) {
     title: 'Homework',
     el: h('div', { class: 'page narrow' },
       h('header', { class: 'page-head' },
-        kubi({ mood: open.length ? 'idle' : 'nap', cls: open.length ? 'kubi-small' : undefined, prop: 'pencil' }),
         h('h1', {}, 'Homework'),
         !open.length && h('p', { class: 'muted' }, 'Nothing open. Homework appears here when you finish a session.')),
-      open.length > 0 && h('section', {}, open.map((item) => entry(ctx, item.session, item))),
+      !open.length && h('div', { class: 'nap' }, kubi({ mood: 'nap' })),
+      open.length > 0 && h('section', {}, h('div', { class: 'perch' }, kubi({ cls: 'kubi-small' })), open.map((item) => entry(ctx, item.session, item))),
       done.length > 0 && h('details', { class: 'finished', open: done.some((d) => d.session === ctx.route.n) },
         h('summary', {}, `Finished (${done.length})`),
         done.map((item) => entry(ctx, item.session, item))),

@@ -1,33 +1,31 @@
-// Draws the app icon (Kubi on a blue tile) as PNGs, with no dependencies. Run: node tools/make-icons.mjs
+// Draws the app icon (Kubi, a yellow cube, on a blue tile) as PNGs, with no dependencies. Run: node tools/make-icons.mjs
 import { writeFileSync } from 'node:fs';
 import { crc32, deflateSync } from 'node:zlib';
 
 const BLUE = [36, 87, 245];
-const YELLOW = [255, 197, 46];
-const AMBER = [226, 163, 10];
-const WHITE = [255, 255, 255];
-const INK = [27, 26, 46];
+const YELLOW = [255, 196, 46];
+const TOP = [255, 224, 138];
+const SIDE = [217, 154, 6];
+const INK = [27, 26, 51];
 
-// Shapes in the same 64-unit square as favicon.svg, drawn in order. The square itself is filled
+// The same shapes as favicon.svg, in its 64-unit square, drawn in order. The square itself is filled
 // edge to edge so launchers can crop it (maskable).
-const round = (x, y, w, h, r, color) => ({
+const polygon = (points, color) => ({
   color,
-  hit: (px, py) => Math.hypot(Math.max(x + r - px, 0, px - (x + w - r)), Math.max(y + r - py, 0, py - (y + h - r))) <= r
-    && px >= x && px <= x + w && py >= y && py <= y + h,
+  hit: (px, py) => points.reduce((inside, [x, y], i) => {
+    const [x2, y2] = points[(i + 1) % points.length];
+    return (y > py) !== (y2 > py) && px < x + ((py - y) / (y2 - y)) * (x2 - x) ? !inside : inside;
+  }, false),
 });
-const dot = (cx, cy, r, color) => ({ color, hit: (px, py) => Math.hypot(px - cx, py - cy) < r });
-// The smile: the same curve as the SVG, drawn as a run of dots.
-const smile = Array.from({ length: 13 }, (_, i) => dot(26 + i, 39 + 10 * (i / 12) * (1 - i / 12), 1.5, INK));
+const oval = (cx, cy, rx, ry, color) => ({ color, hit: (px, py) => ((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2 < 1 });
+const line = (x1, x2, y, r, color) => ({ color, hit: (px, py) => Math.hypot(px - Math.max(x1, Math.min(x2, px)), py - y) < r });
 const SHAPES = [
-  round(14, 14, 36, 36, 11, AMBER),
-  round(14, 14, 36, 31, 11, YELLOW),
-  round(20, 49, 9, 7, 3, AMBER),
-  round(35, 49, 9, 7, 3, AMBER),
-  dot(25, 28, 6, WHITE),
-  dot(39, 28, 6, WHITE),
-  dot(26, 29, 3, INK),
-  dot(40, 29, 3, INK),
-  ...smile,
+  polygon([[14, 21.5], [22, 13.5], [50, 13.5], [42, 21.5]], TOP),
+  polygon([[42, 21.5], [50, 13.5], [50, 42.5], [42, 50.5]], SIDE),
+  polygon([[14, 21.5], [42, 21.5], [42, 50.5], [14, 50.5]], YELLOW),
+  oval(24, 32.5, 2.5, 3.4, INK),
+  oval(32, 32.5, 2.5, 3.4, INK),
+  line(26, 31, 40.5, 1.2, INK),
 ];
 
 const chunk = (type, data) => {

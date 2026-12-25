@@ -20,7 +20,8 @@ function chart(ctx) {
     const total = planned ? Math.max(w.goal, w.practiced) : w.practiced;
     return h('li', { class: [w.met && 'met', !total && 'blank'].filter(Boolean).join(' '), title: label },
       Array.from({ length: total }, (_, day) => h('span', { class: day < w.practiced ? 'slot on' : 'slot', 'aria-hidden': 'true' })),
-      h('span', { class: 'sr-only' }, label));
+      h('span', { class: 'sr-only' }, label),
+      w === weeks.at(-1) && kubi({ cls: 'kubi-small' }));
   }));
   return h('div', {}, bars,
     h('p', { class: 'chart-axis', 'aria-hidden': 'true' }, h('span', {}, formatDate(weeks[0].weekStart, 'date')), h('span', {}, 'This week')));
@@ -76,7 +77,6 @@ export function progressView(ctx) {
     title: 'Progress',
     el: h('div', { class: 'page narrow' },
       h('header', { class: 'page-head' },
-        kubi({ cls: 'kubi-small', prop: 'flag' }),
         h('h1', {}, 'Progress'),
         h('p', { class: 'muted num' }, `${done.size} of ${TOTAL_SESSIONS} sessions, ${minutes < 60 ? plural(minutes, 'minute') : plural(Math.round(minutes / 60), 'hour')} of practice`)),
       structures(done),

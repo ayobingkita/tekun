@@ -90,7 +90,7 @@ export function build(unit, built, { dropLast = false, delay = 250, from } = {})
 /** The piece Kubi carries: the same shapes as the one about to drop, fitted above its head. */
 export function held(unit, index) {
   const shapes = piece(SHAPES[unit - 1][index + 1], 'piece');
-  const art = svg('svg', { x: 20, y: -10, width: 80, height: 40, viewBox: '0 0 200 150', class: 'k-held blocks' }, shapes);
+  const art = svg('svg', { x: 24, y: -14, width: 76, height: 40, viewBox: '0 0 200 150', class: 'k-held blocks' }, shapes);
   // The shapes can only be measured once they are on the page.
   requestAnimationFrame(() => {
     if (!art.isConnected) return;

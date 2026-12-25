@@ -26,11 +26,6 @@ export function svg(tag, props = {}, ...children) {
 }
 
 const PATHS = {
-  today: 'M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z',
-  course: 'M3 14h8v6H3zM13 14h8v6h-8zM8 5h8v6H8z',
-  homework: 'M6 3h9l4 4v14H6zM14 3v5h5M9 14l2 2 4-4',
-  toolbox: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16M11 12v3h2v-3',
-  progress: 'M5 20v-6M12 20V9M19 20V4',
   check: 'M5 12.5l4.5 4.5L19 7',
   cross: 'M7 7l10 10M17 7L7 17',
   arrow: 'M4 12h15M13 6l6 6-6 6',
@@ -40,19 +35,6 @@ const PATHS = {
   calendar: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4',
   again: 'M19 12a7 7 0 1 1-2.2-5.1M19 3v4h-4',
   plus: 'M12 6v12M6 12h12',
-  // The five steps of a session.
-  'step-recall': 'M19 12a7 7 0 1 1-2.2-5.1M19 3v4h-4',
-  'step-learn': 'M12 7c-2-1.6-5-2-8-1v12c3-1 6-.6 8 1 2-1.6 5-2 8-1V6c-3-1-6-.6-8 1zM12 7v12',
-  'step-check': 'M4 7l2 2 3-4M4 16l2 2 3-4M13 8h7M13 17h7',
-  'step-practise': 'M5 19l1-4L16 5l3 3L9 18zM14 7l3 3',
-  'step-homework': 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5',
-  // Toolbox groups.
-  'tool-0': 'M4 5h16v11H10l-5 4v-4H4z',
-  'tool-1': 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
-  'tool-2': 'M9 8l-5 4 5 4M15 8l5 4-5 4',
-  'tool-3': 'M13 3L5 14h6l-1 7 8-11h-6z',
-  'tool-4': 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9',
-  'tool-5': 'M2 9l10-4 10 4-10 4zM6 11v5c4 3 8 3 12 0v-5',
 };
 
 export const icon = (name) =>
