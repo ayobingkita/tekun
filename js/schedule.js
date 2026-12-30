@@ -1,8 +1,10 @@
 // Pure date, week, streak and course-position logic. No DOM, no storage.
 // Dates are 'YYYY-MM-DD' strings in the user's local calendar; arithmetic is done in UTC so DST cannot drift.
+import { t } from './i18n.js';
+
 export const TOTAL_SESSIONS = 72;
 export const STEPS = ['recall', 'learn', 'check', 'practise', 'homework'];
-export const STEP_NAMES = { recall: 'Recall', learn: 'Learn', check: 'Check', practise: 'Practise', homework: 'Homework' };
+export const STEP_NAMES = { recall: t('Recall', 'Ingat'), learn: t('Learn', 'Pelajari'), check: t('Check', 'Cek'), practise: t('Practise', 'Praktik'), homework: t('Homework', 'PR') };
 
 const pad = (n) => String(n).padStart(2, '0');
 

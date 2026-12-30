@@ -1,42 +1,69 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import level1 from '../js/data/level1.js';
-import level2 from '../js/data/level2.js';
-import level3 from '../js/data/level3.js';
-import pretest from '../js/data/pretest.js';
+import pretest, { pretest as pretestIn } from '../js/data/pretest.js';
 import toolbox from '../js/data/toolbox.js';
 import { UNITS } from '../js/course.js';
 import { LEVELS, SKILLS } from '../js/placement.js';
 
-const sessions = [...level1, ...level2, ...level3];
+const load = async (lang) => (await Promise.all(Array.from({ length: 18 }, (_, i) => import(`../js/data/${lang}/unit${String(i + 1).padStart(2, '0')}.js`))))
+  .flatMap((m) => m.default);
+const sessions = await load('en');
+const indonesian = await load('id');
+const BOTH = [['en', sessions], ['id', indonesian]];
+// Every session is told as a story and ends with a recap and a worked example.
+const words = (card) => [...card.p, card.next ?? ''].join(' ').split(/\s+/).filter(Boolean).length;
 const PICS = ['flow', 'stack', 'cycle', 'vs'];
 const LABS = ['predict', 'context', 'prompt', 'model', 'agent', 'team', 'meaning', 'grader', 'inject'];
 const filled = (s) => typeof s === 'string' && s.trim().length > 0;
 const unique = (items) => new Set(items.map((s) => s.trim().toLowerCase())).size === items.length;
 
-test('18 units of 4 sessions cover 72 sessions, 24 a level', () => {
+test('18 units of 4 sessions cover 72 sessions in both languages', () => {
   assert.equal(UNITS.length, 18);
   assert.deepEqual(UNITS.flatMap((u) => u.sessions), Array.from({ length: 72 }, (_, i) => i + 1));
-  for (const level of [level1, level2, level3]) assert.equal(level.length, 24);
+  for (const [, list] of BOTH) assert.equal(list.length, 72);
 });
 
 test('every session is complete', () => {
-  sessions.forEach((s, i) => {
-    const at = `session ${i + 1}`;
-    for (const key of ['t', 'goal', 'slip', 'id']) assert.ok(filled(s[key]), `${at}: ${key}`);
+  for (const [lang, list] of BOTH) list.forEach((s, i) => {
+    const at = `${lang} session ${i + 1}`;
+    for (const key of ['t', 'goal']) assert.ok(filled(s[key]), `${at}: ${key}`);
     assert.ok(SKILLS.includes(s.f), `${at}: skill`);
-    assert.ok(s.cards.length >= 3 && s.cards.length <= 4 && s.cards.every((c) => c.every(filled)), `${at}: cards`);
+    assert.ok(s.cards.length >= 3 && s.cards.length <= 6 && s.cards.every((c) => filled(c.h) && c.p.length && c.p.every(filled)), `${at}: cards`);
+    assert.ok(s.slip.p.length && s.slip.p.every(filled), `${at}: slip`);
     assert.ok(PICS.includes(s.pic[0]) && s.pic.length >= 4, `${at}: diagram`);
     assert.equal(s.q.length, 3, at);
-    for (const q of s.q) assert.ok(q.length === 5 && q.every(filled) && unique(q.slice(1, 4)), `${at}: question`);
+    for (const q of s.q) assert.ok(q.length === 6 && q.slice(0, 5).every(filled) && unique(q.slice(1, 4)) && s.cards[q[5]], `${at}: question`);
     assert.ok(filled(s.real.s) && s.real.steps.length >= 3 && filled(s.real.prompt) && filled(s.real.free), `${at}: practise`);
     assert.ok(filled(s.hw.task) && s.hw.check.length === 3 && filled(s.hw.model), `${at}: homework`);
     if (s.lab) assert.ok(LABS.includes(s.lab), `${at}: lab`);
   });
 });
 
-test('each lab appears once, and every fourth session is a project', () => {
+test('a story session has screens of a readable length that lead into each other', () => {
+  for (const [lang, list] of BOTH) list.forEach((s, i) => {
+    const at = `${lang} session ${i + 1}`;
+    assert.ok(s.recap, `${at}: not rewritten as a story`);
+    assert.equal(s.recap.length, 3, at);
+    assert.ok(filled(s.example.q) && filled(s.example.a), `${at}: example`);
+    for (const card of s.cards) {
+      assert.ok(words(card) >= 40 && words(card) <= 110, `${at}, ${card.h}: ${words(card)} words`);
+      assert.ok(filled(card.next), `${at}, ${card.h}: no bridge`);
+    }
+    assert.ok(s.cards.some((c) => c.pic), `${at}: the diagram is on no card`);
+  });
+});
+
+test('both languages match card for card', () => {
+  sessions.forEach((en, i) => {
+    const id = indonesian[i];
+    const shape = (s) => [s.f, s.lab ?? '', s.cards.map((c) => [Boolean(c.pic), Boolean(c.lab), Boolean(c.next)]), s.pic.length, s.q.map((q) => q[5]), Boolean(s.recap), Boolean(s.real.code)];
+    assert.deepEqual(shape(id), shape(en), `session ${i + 1}`);
+  });
+});
+
+test('each lab appears once on one card, and every fourth session is a project', () => {
   assert.deepEqual(sessions.filter((s) => s.lab).map((s) => s.lab).sort(), [...LABS].sort());
+  for (const s of sessions) assert.equal(s.cards.filter((c) => c.lab).length, s.lab ? 1 : 0, s.t);
   sessions.forEach((s, i) => {
     if (i % 4 === 3) assert.match(s.t, /^(Project|Capstone)/, `session ${i + 1}`);
   });
@@ -58,9 +85,11 @@ test('the pre-test has two sets of six per level covering every skill', () => {
 });
 
 test('the right answer cannot be spotted by its length', () => {
-  const rows = [...sessions.flatMap((s) => s.q.map((q) => q.slice(1, 4))), ...pretest.map((q) => q.options)];
-  const longest = rows.filter(([right, ...wrong]) => wrong.every((w) => right.length > w.length)).length;
-  assert.ok(longest / rows.length < 0.5, `right answer is longest in ${longest} of ${rows.length}`);
+  for (const [lang, list] of BOTH) {
+    const rows = [...list.flatMap((s) => s.q.map((q) => q.slice(1, 4))), ...pretestIn(lang).map((q) => q.options)];
+    const longest = rows.filter(([right, ...wrong]) => wrong.every((w) => right.length > w.length)).length;
+    assert.ok(longest / rows.length < 0.5, `${lang}: right answer is longest in ${longest} of ${rows.length}`);
+  }
 });
 
 test('toolbox links are https and unique', () => {

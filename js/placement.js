@@ -1,13 +1,15 @@
 // Placement rules: sets of six, 5 of 6 passes a level (guessing rarely gets that far).
+import { t } from './i18n.js';
+
 export const LEVELS = ['beginner', 'intermediate', 'advanced'];
-export const LEVEL_NAMES = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+export const LEVEL_NAMES = { beginner: t('Beginner', 'Pemula'), intermediate: t('Intermediate', 'Menengah'), advanced: t('Advanced', 'Lanjutan') };
 export const SKILLS = ['concepts', 'prompting', 'agents', 'building', 'judgement'];
 export const SKILL_NAMES = {
-  concepts: 'How AI works',
-  prompting: 'Prompting',
-  agents: 'Agents and tools',
-  building: 'Building',
-  judgement: 'Judgement and safety',
+  concepts: t('How AI works', 'Cara kerja AI'),
+  prompting: t('Prompting', 'Menulis prompt'),
+  agents: t('Agents and tools', 'Agent dan alat'),
+  building: t('Building', 'Membangun'),
+  judgement: t('Judgement and safety', 'Penilaian dan keamanan'),
 };
 export const PASS = 5;
 export const START = { beginner: 1, intermediate: 25, advanced: 49 };

@@ -4,6 +4,7 @@ import { getSession, unitOf } from '../course.js';
 import { kubi } from '../kubi.js';
 import { hueOf, unitIcon } from '../tiles.js';
 import { openItems, hwKey } from '../homework.js';
+import { t } from '../i18n.js';
 import { safeUrl } from '../store.js';
 import { dueLabel } from './parts.js';
 import { homeworkEditor } from './work.js';
@@ -28,7 +29,7 @@ function entry(ctx, n, item) {
   function fill() {
     body.append(
       homeworkEditor(ctx, n, session),
-      button(item.done ? 'Reopen' : 'Mark as done', {
+      button(item.done ? t('Reopen', 'Buka lagi') : t('Mark as done', 'Tandai selesai'), {
         variant: item.done ? 'quiet' : 'primary',
         iconName: item.done ? 'again' : 'check',
         onclick: () => {
@@ -45,14 +46,14 @@ function entry(ctx, n, item) {
 
 function projects(ctx) {
   const { state } = ctx;
-  const title = h('input', { class: 'input', maxlength: 120, placeholder: 'Name, for example Prompt kit', 'aria-label': 'Project name' });
-  const url = h('input', { class: 'input', type: 'url', inputmode: 'url', placeholder: 'Link', 'aria-label': 'Project link', required: true });
+  const title = h('input', { class: 'input', maxlength: 120, placeholder: t('Name, for example Prompt kit', 'Nama, misalnya Kit prompt'), 'aria-label': t('Project name', 'Nama proyek') });
+  const url = h('input', { class: 'input', type: 'url', inputmode: 'url', placeholder: 'Link', 'aria-label': t('Project link', 'Link proyek'), required: true });
   return h('section', {},
-    h('h2', {}, 'Projects'),
-    h('p', { class: 'muted' }, 'Every fourth session is a project. Save its link here for your CV.'),
+    h('h2', {}, t('Projects', 'Proyek')),
+    h('p', { class: 'muted' }, t('Every fourth session is a project. Save its link here for your CV.', 'Setiap sesi keempat adalah proyek. Simpan link-nya di sini untuk CV-mu.')),
     state.projects.length > 0 && h('ul', { class: 'projects' }, state.projects.map((p) => h('li', {},
       extLink(p.url, {}, h('span', {}, p.title), icon('external')),
-      confirmButton('Remove', 'Tap again to remove', () => {
+      confirmButton(t('Remove', 'Hapus'), t('Tap again to remove', 'Ketuk lagi untuk menghapus'), () => {
         state.projects = state.projects.filter((x) => x.id !== p.id);
         ctx.commit();
         ctx.render();
@@ -65,14 +66,14 @@ function projects(ctx) {
         const safe = safeUrl(url.value);
         if (!safe) {
           url.setAttribute('aria-invalid', 'true');
-          toast('That does not look like a web link.');
+          toast(t('That does not look like a web link.', 'Itu tidak terlihat seperti link web.'));
           return;
         }
         state.projects = [...state.projects, { id: newId(), title: title.value.trim() || new URL(safe).hostname, url: safe }];
         ctx.commit();
         ctx.render();
       },
-    }, title, url, h('button', { type: 'submit', class: 'btn btn-quiet' }, icon('plus'), h('span', {}, 'Add link'))));
+    }, title, url, h('button', { type: 'submit', class: 'btn btn-quiet' }, icon('plus'), h('span', {}, t('Add link', 'Tambah link')))));
 }
 
 export function homeworkView(ctx) {
@@ -83,15 +84,15 @@ export function homeworkView(ctx) {
     .map(([key, item]) => ({ session: Number(key), ...item }))
     .sort((a, b) => b.done.localeCompare(a.done));
   return {
-    title: 'Homework',
+    title: t('Homework', 'PR'),
     el: h('div', { class: 'page narrow' },
       h('header', { class: 'page-head' },
-        h('h1', {}, 'Homework'),
-        !open.length && h('p', { class: 'muted' }, 'Nothing open. Homework appears here when you finish a session.')),
+        h('h1', {}, t('Homework', 'PR')),
+        !open.length && h('p', { class: 'muted' }, t('Nothing open. Homework appears here when you finish a session.', 'Tidak ada yang tertunda. PR muncul di sini setelah kamu menyelesaikan sesi.'))),
       !open.length && h('div', { class: 'nap' }, kubi({ mood: 'nap' })),
       open.length > 0 && h('section', {}, h('div', { class: 'perch' }, kubi({ cls: 'kubi-small' })), open.map((item) => entry(ctx, item.session, item))),
       done.length > 0 && h('details', { class: 'finished', open: done.some((d) => d.session === ctx.route.n) },
-        h('summary', {}, `Finished (${done.length})`),
+        h('summary', {}, `${t('Finished', 'Selesai')} (${done.length})`),
         done.map((item) => entry(ctx, item.session, item))),
       projects(ctx)),
   };

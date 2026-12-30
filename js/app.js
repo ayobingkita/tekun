@@ -1,7 +1,8 @@
 // Holds the state, routes on the URL hash, and draws one view at a time.
 import { dateKey, completed, nextSession, planWeek, TOTAL_SESSIONS } from './schedule.js';
 import { load, save, KEY } from './store.js';
-import { levelOf, loadLevel, unitOf, UNITS } from './course.js';
+import { loadUnit, unitOf, UNITS } from './course.js';
+import { LANG, LANGS, t } from './i18n.js';
 import { recallFor } from './quiz.js';
 import { h, toast, reducedMotion } from './ui.js';
 import { hueOf, navIcon } from './tiles.js';
@@ -27,10 +28,20 @@ let state = boot.state;
 let warnedAboutStorage = false;
 let flash = null;
 
+// A link such as ?lang=id chooses the language; keep the choice and tidy the address.
+if (LANGS.includes(new URLSearchParams(location.search).get('lang'))) {
+  state.lang = LANG;
+  save(storage, state);
+  history.replaceState(null, '', location.pathname + location.hash);
+}
+document.documentElement.lang = LANG;
+document.querySelector('.skip').textContent = t('Skip to content', 'Langsung ke isi');
+document.getElementById('nav').setAttribute('aria-label', t('Main', 'Utama'));
+
 function commit() {
   if (!save(storage, state) && !warnedAboutStorage) {
     warnedAboutStorage = true;
-    toast('This browser is blocking storage, so progress will be lost when you close it.');
+    toast(t('This browser is blocking storage, so progress will be lost when you close it.', 'Browser ini memblokir penyimpanan, jadi progres hilang saat ditutup.'));
   }
   applyTheme();
 }
@@ -43,7 +54,7 @@ function applyTheme() {
   if (page) document.querySelector('meta[name="theme-color"]').content = page;
 }
 
-const NAV = [['today', 'Today'], ['course', 'Course'], ['homework', 'Homework'], ['toolbox', 'Toolbox'], ['progress', 'Progress']];
+const NAV = [['today', t('Today', 'Hari ini')], ['course', t('Course', 'Kursus')], ['homework', t('Homework', 'PR')], ['toolbox', t('Toolbox', 'Alat')], ['progress', t('Progress', 'Progres')]];
 const VIEWS = { welcome: welcomeView, test: welcomeView, today: todayView, course: courseView, session: sessionView, homework: homeworkView, toolbox: toolboxView, progress: progressView };
 const view = document.getElementById('view');
 const nav = document.getElementById('nav');
@@ -68,8 +79,8 @@ function parseRoute() {
   return { name: name !== 'welcome' && name in VIEWS ? name : 'today', n };
 }
 
-/** The levels whose lesson text the screen needs. */
-function levelsFor({ name, n }) {
+/** The units whose lesson text the screen needs. */
+function unitsFor({ name, n }) {
   const sessions = [];
   if (name === 'session') {
     sessions.push(n, ...recallFor(state.review, completed(state.log), n).map((r) => r.session));
@@ -84,7 +95,7 @@ function levelsFor({ name, n }) {
   } else if (name === 'progress') {
     sessions.push(...state.log.slice(-8).map((e) => e.session));
   }
-  return [...new Set(sessions.map(levelOf))];
+  return [...new Set(sessions.map((n) => unitOf(n).n))];
 }
 
 function paint(route, isNewPage) {
@@ -98,6 +109,8 @@ function paint(route, isNewPage) {
     route,
     commit,
     go,
+    // A new address with ?lang= reloads the app in that language, even if storage is blocked.
+    setLang: (lang) => location.replace(`?lang=${lang}${location.hash}`),
     render: () => draw(false),
     flash: (value) => { flash = value; },
     takeFlash() {
@@ -140,9 +153,9 @@ async function draw(forceNew) {
   const id = `${route.name}/${route.n ?? ''}`;
   const isNewPage = forceNew || id !== shownRoute;
   try {
-    await Promise.all(levelsFor(route).map(loadLevel));
+    await Promise.all(unitsFor(route).map(loadUnit));
   } catch {
-    view.replaceChildren(h('div', { class: 'page' }, h('p', {}, 'The lessons could not load. Check your connection, then reload.')));
+    view.replaceChildren(h('div', { class: 'page' }, h('p', {}, t('The lessons could not load. Check your connection, then reload.', 'Pelajaran gagal dimuat. Cek koneksimu, lalu muat ulang.'))));
     return;
   }
   if (ticket !== drawCount) return; // a newer navigation won
@@ -167,6 +180,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('storage', (event) => {
   if (event.key !== KEY) return;
   state = load(storage).state; // another tab saved
+  if (state.lang && state.lang !== LANG) return location.reload();
   applyTheme();
   draw(false);
 });
@@ -175,7 +189,7 @@ window.addEventListener('storage', (event) => {
 document.documentElement.classList.toggle('no-vt', !document.startViewTransition);
 applyTheme();
 draw(false);
-if (boot.recovered) toast('Saved data could not be read, so SENP.AI started fresh. A copy was kept on this device.');
+if (boot.recovered) toast(t('Saved data could not be read, so SENP.AI started fresh. A copy was kept on this device.', 'Data tersimpan tidak bisa dibaca, jadi SENP.AI mulai dari awal. Salinannya tetap disimpan di perangkat ini.'));
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

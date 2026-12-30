@@ -4,6 +4,7 @@
 import { dateKey, weekStart, STEPS, TOTAL_SESSIONS } from './schedule.js';
 import { LEVELS, SKILLS, START } from './placement.js';
 import { validTime } from './calendar.js';
+import { t, LANGS } from './i18n.js';
 
 export const VERSION = 1;
 export const KEY = 'tekun:v1';
@@ -24,7 +25,7 @@ export function defaultState(today = dateKey()) {
     used: null,
     self: 'beginner',
     start: 1,
-    help: true,
+    lang: null,
     theme: 'light',
     weekdays: [0, 2, 4],
     minutes: 30,
@@ -130,6 +131,7 @@ function draftRow(d) {
     session: d.session,
     date: d.date,
     step: Number.isInteger(d.step) && d.step >= 0 && d.step <= STEPS.length ? d.step : 0,
+    page: Number.isInteger(d.page) && d.page >= 0 && d.page < 20 ? d.page : 0,
     done: Object.fromEntries(STEPS.map((k) => [k, d.done?.[k] === true])),
     answers: answerMap(d.answers),
   };
@@ -153,7 +155,7 @@ export function sanitize(raw, today = dateKey()) {
     used: oneOf(raw.used, USED, null),
     self: oneOf(raw.self, LEVELS, base.self),
     start: oneOf(raw.start, Object.values(START), 1),
-    help: raw.help !== false,
+    lang: oneOf(raw.lang, LANGS, null),
     theme: oneOf(raw.theme, THEMES, base.theme),
     weekdays: weekdays.length ? weekdays : base.weekdays,
     minutes: oneOf(raw.minutes, MINUTES, base.minutes),
@@ -200,9 +202,9 @@ export function importJSON(json, today = dateKey()) {
   try {
     file = JSON.parse(json);
   } catch {
-    throw new Error('That file is not a SENP.AI backup.');
+    throw new Error(t('That file is not a SENP.AI backup.', 'Berkas itu bukan backup SENP.AI.'));
   }
-  if (file?.app !== 'tekun' || !isObj(file.data)) throw new Error('That file is not a SENP.AI backup.');
-  if (file.data.v > VERSION) throw new Error('That backup was made by a newer version of SENP.AI. Reload the app, then import again.');
+  if (file?.app !== 'tekun' || !isObj(file.data)) throw new Error(t('That file is not a SENP.AI backup.', 'Berkas itu bukan backup SENP.AI.'));
+  if (file.data.v > VERSION) throw new Error(t('That backup was made by a newer version of SENP.AI. Reload the app, then import again.', 'Backup itu dibuat oleh SENP.AI versi lebih baru. Muat ulang aplikasi, lalu impor lagi.'));
   return sanitize(file.data, today);
 }

@@ -1,6 +1,7 @@
 // The homework editor, used inside a session and on the Homework screen.
 import { h, copyButton } from '../ui.js';
 import { blankItem, feedbackPrompt, hwKey } from '../homework.js';
+import { t } from '../i18n.js';
 
 export function homeworkEditor(ctx, n, session) {
   const { state } = ctx;
@@ -14,8 +15,8 @@ export function homeworkEditor(ctx, n, session) {
     class: 'input',
     rows: 5,
     maxlength: 6000,
-    'aria-label': 'Your answer',
-    placeholder: 'Write your answer or paste a link to it',
+    'aria-label': t('Your answer', 'Jawabanmu'),
+    placeholder: t('Write your answer or paste a link to it', 'Tulis jawabanmu atau tempel tautannya'),
     'data-key': `answer-${n}`,
     oninput: (e) => update({ answer: e.target.value }),
   });
@@ -34,8 +35,8 @@ export function homeworkEditor(ctx, n, session) {
         },
       }),
       h('span', {}, text))))),
-    h('details', { class: 'model' }, h('summary', {}, 'Show a model answer'), h('p', { class: 'pre' }, session.hw.model)),
+    h('details', { class: 'model' }, h('summary', {}, t('Show a model answer', 'Lihat contoh jawaban')), h('p', { class: 'pre' }, session.hw.model)),
     h('div', { class: 'row' },
-      copyButton('Copy for feedback', () => feedbackPrompt(session, item().answer)),
-      h('p', { class: 'hint' }, 'Paste it into Claude to get your work reviewed.')));
+      copyButton(t('Copy for feedback', 'Salin untuk minta masukan'), () => feedbackPrompt(session, item().answer)),
+      h('p', { class: 'hint' }, t('Paste it into Claude to get your work reviewed.', 'Tempel ke Claude supaya hasil kerjamu direview.'))));
 }

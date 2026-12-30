@@ -1,6 +1,7 @@
 // Homework rules. An item exists once a learner writes in it or finishes the session;
 // it only counts as set once it has an assigned date.
 import { nextPlannedDay } from './schedule.js';
+import { t } from './i18n.js';
 
 export const hwKey = (n) => String(n);
 export const blankItem = () => ({ assigned: null, due: null, done: null, answer: '', checks: [false, false, false] });
@@ -27,14 +28,15 @@ export const openItems = (all) =>
 
 /** A prompt the learner can paste into their own AI to get the homework reviewed. */
 export const feedbackPrompt = (session, answer) => [
-  'You are a fair, direct reviewer of my AI course homework.',
-  `Lesson: ${session.t}`,
-  `Task: ${session.hw.task}`,
-  'Checklist:',
+  t('You are a fair, direct reviewer of my AI course homework.', 'Kamu penilai PR kursus AI saya: adil dan terus terang. Saya pemula, pakai bahasa sehari-hari.'),
+  `${t('Lesson', 'Pelajaran')}: ${session.t}`,
+  `${t('Task', 'Tugas')}: ${session.hw.task}`,
+  t('Checklist:', 'Daftar periksa:'),
   ...session.hw.check.map((c, i) => `${i + 1}. ${c}`),
   '',
-  'My answer:',
-  answer.trim() || '(paste your answer here)',
+  t('My answer:', 'Jawaban saya:'),
+  answer.trim() || t('(paste your answer here)', '(tempel jawabanmu di sini)'),
   '',
-  'For each checklist item say met or not met, with one sentence of evidence from my answer. Then give the single change that would improve it most. Do not rewrite it for me.',
+  t('For each checklist item say met or not met, with one sentence of evidence from my answer. Then give the single change that would improve it most. Do not rewrite it for me.',
+    'Untuk setiap butir, bilang terpenuhi atau belum, dengan satu kalimat bukti dari jawaban saya. Lalu sebutkan satu perubahan yang paling berpengaruh. Jangan tulis ulang jawaban saya.'),
 ].join('\n');

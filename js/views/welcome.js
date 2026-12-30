@@ -7,27 +7,28 @@ import { firstGoals } from '../schedule.js';
 import { kubi, react } from '../kubi.js';
 import { unitIcon } from '../tiles.js';
 import { UNITS } from '../course.js';
-import { calendarButton, demoSlot, field, planForm, skillBars, track } from './parts.js';
+import { calendarButton, demoSlot, field, langSwitch, planForm, skillBars, track } from './parts.js';
+import { LANG, t } from '../i18n.js';
 import { restorePicker } from './progress.js';
 
-const GOAL_OPTIONS = [['job', 'Get a job that uses AI'], ['project', 'Build my own thing'], ['work', 'Do better at work or study']];
+const GOAL_OPTIONS = [['job', t('Get a job that uses AI', 'Dapat kerja yang memakai AI')], ['project', t('Build my own thing', 'Membuat karyaku sendiri')], ['work', t('Do better at work or study', 'Lebih baik di kerja atau kuliah')]];
 const USED_OPTIONS = [
-  ['none', 'Almost nothing yet'],
-  ['chat', 'I chat with AI sometimes'],
-  ['files', 'I use files, Projects or AI in daily work'],
-  ['code', 'I write code or have used an AI API'],
+  ['none', t('Almost nothing yet', 'Hampir belum pernah')],
+  ['chat', t('I chat with AI sometimes', 'Kadang-kadang ngobrol dengan AI')],
+  ['files', t('I use files, Projects or AI in daily work', 'Sudah pakai berkas, Projects, atau AI sehari-hari')],
+  ['code', t('I write code or have used an AI API', 'Aku menulis kode atau pernah pakai API AI')],
 ];
 const SELF_OPTIONS = [
-  ['beginner', 'Beginner', 'New to using AI well'],
-  ['intermediate', 'Intermediate', 'Comfortable, ready to build'],
-  ['advanced', 'Advanced', 'I have built with AI and want to engineer it'],
+  ['beginner', t('Beginner', 'Pemula'), t('New to using AI well', 'Baru belajar memakai AI dengan benar')],
+  ['intermediate', t('Intermediate', 'Menengah'), t('Comfortable, ready to build', 'Sudah nyaman, siap membuat sesuatu')],
+  ['advanced', t('Advanced', 'Lanjutan'), t('I have built with AI and want to engineer it', 'Sudah pernah membuat dengan AI dan ingin mendalami')],
 ];
 const SELF_FROM_USED = { none: 'beginner', chat: 'beginner', files: 'intermediate', code: 'advanced' };
 
 export function welcomeView(ctx) {
   const { state, today } = ctx;
   const retake = ctx.route.name === 'test';
-  const answers = { goal: state.goal, used: state.used, self: state.self, help: state.help };
+  const answers = { goal: state.goal, used: state.used, self: state.self };
   const root = h('div', { class: 'page welcome' });
   const set = retake && state.placement ? 1 - state.placement.set : 0;
   let test = null;
@@ -53,7 +54,7 @@ export function welcomeView(ctx) {
 
   /** Every unit, so a first visit shows what the course holds. */
   const inside = () => h('section', { class: 'inside' },
-    h('h2', {}, 'What is inside'),
+    h('h2', {}, t('What is inside', 'Isi kursusnya')),
     h('div', { class: 'groups' }, LEVELS.map((l) => h('section', {},
       h('h3', { class: 'group-title' }, LEVEL_NAMES[l]),
       h('ul', { class: 'rows' }, UNITS.filter((u) => u.level === l).map((unit) => h('li', {},
@@ -63,12 +64,13 @@ export function welcomeView(ctx) {
 
   function intro() {
     show(h('div', { class: 'intro' },
+      langSwitch(ctx),
       h('div', { class: 'intro-head' },
         h('div', {},
-          h('h1', {}, 'Learn AI by trying it'),
-          h('p', { class: 'lead' }, '72 short sessions. You start with your first prompt and finish with a project you can show. You pick the days.'),
-          h('p', {}, button('Start', { iconName: 'arrow', onclick: () => ask(1) })),
-          h('p', { class: 'hint' }, 'Two minutes to set up. No account needed.'),
+          h('h1', {}, t('Learn AI by trying it', 'Belajar AI sambil mencoba')),
+          h('p', { class: 'lead' }, t('72 short sessions. You start with your first prompt and finish with a project you can show. You pick the days.', '72 sesi pendek. Mulai dari prompt pertamamu, selesai dengan proyek yang bisa dipamerkan. Harinya kamu yang pilih.')),
+          h('p', {}, button(t('Start', 'Mulai'), { iconName: 'arrow', onclick: () => ask(1) })),
+          h('p', { class: 'hint' }, t('Two minutes to set up. No account needed.', 'Persiapan dua menit. Tidak perlu akun.')),
           restorePicker(ctx, 'text')),
         demoSlot(1)),
       inside()), false);
@@ -76,27 +78,26 @@ export function welcomeView(ctx) {
 
   function ask(n) {
     const screens = {
-      1: () => ['What do you want AI to do for you?', listChoice('goal', GOAL_OPTIONS, answers.goal, (v) => { answers.goal = v; ready(); }), () => answers.goal],
-      2: () => ['What have you done with AI so far?', listChoice('used', USED_OPTIONS, answers.used, (v) => { answers.used = v; answers.self = SELF_FROM_USED[v]; ready(); }), () => answers.used],
-      3: () => ['Where would you put yourself?', h('div', {},
-        listChoice('self', SELF_OPTIONS, answers.self, (v) => { answers.self = v; ready(); }),
-        field('Add a short Indonesian note to each lesson', choices('Indonesian notes', [[true, 'Yes'], [false, 'No']], answers.help, (v) => { answers.help = v; }, { keyPrefix: 'help' }))), () => answers.self],
+      1: () => [t('What do you want AI to do for you?', 'Kamu ingin AI membantu apa?'), listChoice('goal', GOAL_OPTIONS, answers.goal, (v) => { answers.goal = v; ready(); }), () => answers.goal],
+      2: () => [t('What have you done with AI so far?', 'Sejauh ini sudah pakai AI untuk apa?'), listChoice('used', USED_OPTIONS, answers.used, (v) => { answers.used = v; answers.self = SELF_FROM_USED[v]; ready(); }), () => answers.used],
+      3: () => [t('Where would you put yourself?', 'Menurutmu, kamu di tingkat mana?'), h('div', {},
+        listChoice('self', SELF_OPTIONS, answers.self, (v) => { answers.self = v; ready(); })), () => answers.self],
     };
     const [title, control, value] = screens[n]();
-    const forward = button(n === 3 ? 'Take the pre-test' : 'Continue', { iconName: 'arrow', onclick: () => (n === 3 ? startTest() : ask(n + 1)) });
+    const forward = button(n === 3 ? t('Take the pre-test', 'Ikut pre-test') : t('Continue', 'Lanjut'), { iconName: 'arrow', onclick: () => (n === 3 ? startTest() : ask(n + 1)) });
     const ready = () => { forward.disabled = !value(); };
     ready();
-    const steps = track(['', '', ''], 'Set-up questions');
+    const steps = track(['', '', ''], t('Set-up questions', 'Pertanyaan persiapan'));
     steps.set(n - 1);
     show(h('div', {},
       steps,
       h('h1', {}, title),
-      h('p', { class: 'hint num' }, `${n} of 3`),
+      h('p', { class: 'hint num' }, t(`${n} of 3`, `${n} dari 3`)),
       control,
       h('div', { class: 'actions' },
-        button('Back', { variant: 'quiet', onclick: () => (n === 1 ? intro() : ask(n - 1)) }),
+        button(t('Back', 'Kembali'), { variant: 'quiet', onclick: () => (n === 1 ? intro() : ask(n - 1)) }),
         h('div', { class: 'row' },
-          n === 3 && button('Skip the test', { variant: 'text', onclick: () => { level = answers.self; placement = null; planStep(); } }),
+          n === 3 && button(t('Skip the test', 'Lewati tes'), { variant: 'text', onclick: () => { level = answers.self; placement = null; planStep(); } }),
           forward))));
   }
 
@@ -125,31 +126,31 @@ export function welcomeView(ctx) {
     };
     show(h('div', {},
       h('h1', { class: 'q-title' }, item.q),
-      h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. No need to guess.`),
+      h('p', { class: 'hint num' }, t(`Pre-test, question ${total * 6 + test.index + 1}. No need to guess.`, `Pre-test, soal ${total * 6 + test.index + 1}. Tidak perlu menebak.`)),
       h('div', { class: 'perch' }, kubi({ cls: 'kubi-small' })),
       h('div', { class: 'options' }, shuffledOrder(3).map((i) =>
         h('button', { type: 'button', class: 'option', onclick: () => answer(i === 0) }, h('span', {}, item.options[i])))),
       h('div', { class: 'actions' },
-        button('Stop the test', { variant: 'quiet', onclick: () => (retake ? ctx.go('#progress') : ask(3)) }),
-        button('I don’t know', { variant: 'text', onclick: () => answer(false) }))));
+        button(t('Stop the test', 'Hentikan tes'), { variant: 'quiet', onclick: () => (retake ? ctx.go('#progress') : ask(3)) }),
+        button(t('I don’t know', 'Aku belum tahu'), { variant: 'text', onclick: () => answer(false) }))));
   }
 
   function result() {
     level = placeLevel(test.results);
     placement = { date: today, level, set, skills: skillScores(test.answered) };
     const note = h('p', { class: 'lead' });
-    const describe = (l) => { note.textContent = `You start at session ${START[l]}, ${LEVEL_NAMES[l]}.`; };
+    const describe = (l) => { note.textContent = t(`You start at session ${START[l]}, ${LEVEL_NAMES[l]}.`, `Kamu mulai di sesi ${START[l]}, ${LEVEL_NAMES[l]}.`); };
     describe(level);
     setTimeout(() => react('cheer'), 300);
     show(h('div', { class: 'result' },
       kubi(),
-      h('h1', {}, `Your level: ${LEVEL_NAMES[level]}`),
+      h('h1', {}, t(`Your level: ${LEVEL_NAMES[level]}`, `Levelmu: ${LEVEL_NAMES[level]}`)),
       note,
       skillBars(placement.skills),
-      field('Start somewhere else', choices('Starting level', LEVELS.map((l) => [l, LEVEL_NAMES[l]]), level, (v) => { level = v; describe(v); }, { keyPrefix: 'start' })),
+      field(t('Start somewhere else', 'Mulai dari tempat lain'), choices(t('Starting level', 'Level awal'), LEVELS.map((l) => [l, LEVEL_NAMES[l]]), level, (v) => { level = v; describe(v); }, { keyPrefix: 'start' })),
       h('div', { class: 'actions' },
-        button('Test again', { variant: 'quiet', onclick: startTest }),
-        button(retake ? 'Use this result' : 'Plan my week', { iconName: 'arrow', onclick: () => (retake ? finishRetake() : planStep()) }))));
+        button(t('Test again', 'Tes lagi'), { variant: 'quiet', onclick: startTest }),
+        button(retake ? t('Use this result', 'Pakai hasil ini') : t('Plan my week', 'Atur mingguku'), { iconName: 'arrow', onclick: () => (retake ? finishRetake() : planStep()) }))));
   }
 
   function finishRetake() {
@@ -161,11 +162,12 @@ export function welcomeView(ctx) {
 
   function planStep() {
     const plan = { weekdays: [...state.weekdays], minutes: state.minutes, time: state.time };
-    const start = button('Start learning', {
+    const start = button(t('Start learning', 'Mulai belajar'), {
       iconName: 'arrow',
       onclick: () => {
         Object.assign(state, plan, answers, {
           setup: true,
+          lang: LANG,
           since: today,
           start: START[level],
           placement,
@@ -176,15 +178,15 @@ export function welcomeView(ctx) {
       },
     });
     show(h('div', {},
-      h('h1', {}, 'Plan your week'),
-      h('p', { class: 'muted' }, 'Pick the days you can keep. Three is a good start. A missed day never skips a lesson.'),
+      h('h1', {}, t('Plan your week', 'Atur minggumu')),
+      h('p', { class: 'muted' }, t('Pick the days you can keep. Three is a good start. A missed day never skips a lesson.', 'Pilih hari yang sanggup kamu jalani. Tiga hari sudah bagus. Hari yang terlewat tidak akan membuat pelajaran terlompati.')),
       planForm(plan, () => { start.disabled = !plan.weekdays.length; }),
       h('p', {}, calendarButton(() => plan, today)),
-      h('div', { class: 'actions' }, button('Back', { variant: 'quiet', onclick: () => (placement ? result() : ask(3)) }), start)));
+      h('div', { class: 'actions' }, button(t('Back', 'Kembali'), { variant: 'quiet', onclick: () => (placement ? result() : ask(3)) }), start)));
   }
 
   if (retake) startTest();
   else intro();
 
-  return { title: retake ? 'Pre-test' : 'Start', el: root };
+  return { title: retake ? 'Pre-test' : t('Start', 'Mulai'), el: root };
 }

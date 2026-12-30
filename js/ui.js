@@ -1,5 +1,6 @@
 // Tiny DOM helpers. User text only ever goes in as text nodes, never as HTML.
 import { toUTC } from './schedule.js';
+import { t, LOCALE } from './i18n.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -108,9 +109,7 @@ const DATE_FORMATS = {
   long: { weekday: 'long', day: 'numeric', month: 'long' },
 };
 
-export const formatDate = (key, style = 'full') => new Intl.DateTimeFormat('en-GB', { ...DATE_FORMATS[style], timeZone: 'UTC' }).format(toUTC(key));
-
-export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+export const formatDate = (key, style = 'full') => new Intl.DateTimeFormat(LOCALE, { ...DATE_FORMATS[style], timeZone: 'UTC' }).format(toUTC(key));
 
 export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -146,7 +145,7 @@ export function copyButton(label, getText, { variant = 'quiet' } = {}) {
     class: `btn btn-${variant}`,
     onclick: async () => {
       const ok = await copyText(typeof getText === 'function' ? getText() : getText);
-      text.textContent = ok ? 'Copied' : 'Select the text and copy it';
+      text.textContent = ok ? t('Copied', 'Tersalin') : t('Select the text and copy it', 'Pilih teksnya lalu salin');
       if (ok) document.dispatchEvent(new CustomEvent('kubi', { detail: 'nod' }));
       btn.classList.toggle('copied', ok);
       setTimeout(() => {

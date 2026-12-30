@@ -443,8 +443,21 @@ mark { background: var(--kubi); color: #1b1a33; border-radius: var(--r1); paddin
 .prompt { background: var(--sunk); border-radius: var(--r2); padding: 16px; margin-bottom: 20px; }
 .prompt pre, .lab pre { margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.9375rem/1.6 ui-monospace, 'Cascadia Code', Menlo, monospace; max-height: 320px; overflow: auto; }
 
-.indo { border-radius: var(--r2); background: var(--sunk); padding: 16px; margin-top: 20px; }
-.indo p { margin: 0; }
+.lesson p { line-height: 1.65; }
+.lesson h3, .reread h3 { font-size: 1.0625rem; margin: 24px 0 8px; }
+.look { font-weight: 600; margin-top: 24px; }
+.bridge { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--hue-ink); font-weight: 500; }
+.reread { background: var(--sunk); border-radius: var(--r2); padding: 16px; margin-top: 12px; }
+.reread h3 { margin-top: 0; }
+.reread > :last-child { margin-bottom: 0; }
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 4px 0; margin: -4px 0; text-decoration: underline dotted var(--hue-ink) 2px; text-underline-offset: 4px; cursor: pointer; }
+.term-note { display: block; background: var(--sunk); border-radius: var(--r2); padding: 8px 12px; margin: 8px 0; font-size: 0.9375rem; line-height: 1.5; font-weight: 400; color: var(--ink); }
+.term-note[hidden] { display: none; }
+.prompt-label { font-size: 0.9375rem; font-weight: 600; margin-bottom: 8px; }
+.code-peek { margin-top: 16px; }
+.code-peek summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 500; }
+.lang-switch { flex: none; margin-left: auto; }
+.lang-switch button { min-width: 0; padding-inline: 12px; font-size: 0.9375rem; }
 
 /* Step-by-step diagrams */
 .pic { margin: 24px 0 0; border: 1.5px solid var(--line); border-radius: var(--r3); overflow: hidden; }

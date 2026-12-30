@@ -11,7 +11,8 @@ const walk = (dir) => readdirSync(new URL(dir, root), { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
 const scripts = walk('js');
 const assets = assetList().filter((p) => p !== './').map((p) => p.slice(2));
-const LAZY = ['js/demos.js', 'js/labs.js', 'js/data/level1.js', 'js/data/level2.js', 'js/data/level3.js'];
+// Lessons and glossaries are fetched for the unit on screen.
+const LAZY = ['js/demos.js', 'js/labs.js', ...scripts.filter((p) => /^js\/data\/(en|id)\//.test(p))];
 
 test('every script parses', () => {
   for (const path of [...scripts, 'sw.js']) execFileSync(process.execPath, ['--check', fileURLToPath(new URL(path, root))]);

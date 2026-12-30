@@ -2,11 +2,15 @@
 
 A free AI course and progress tracker that runs in the browser. 72 short sessions across three levels, from a first prompt to a capstone project. You choose your learning days.
 
+It is written for people who do not code, in English and Indonesian. Add `?lang=id` to the address to open it in Indonesian.
+
 ## What is inside
 
 - Pre-test that suggests where to start
 - Weekly plan, streak and calendar reminders
 - Five steps per session: recall, learn, check, practise, homework
+- Lessons told as a story, ending with a recap and a worked example
+- Terms you can tap to see what they mean
 - A working demo for each of the 18 units, and nine exercises inside lessons
 - A project every fourth session
 - Toolbox of checked tools and free courses
@@ -25,10 +29,14 @@ Then open http://localhost:4175. There is no build step and nothing to install.
 
 | To change | Edit |
 |---|---|
-| Lessons | `js/data/level1.js`, `level2.js`, `level3.js` |
+| Lessons | `js/data/en/unit01.js` to `unit18.js`, and the same files in `js/data/id/` |
+| Word meanings | `js/data/en/glossary.js`, `js/data/id/glossary.js` |
+| Screen text | `t('English', 'Indonesia')` next to where it shows |
 | Model names, prices, the "checked on" date | `js/facts.js` |
 | Pre-test questions | `js/data/pretest.js` |
 | Toolbox links | `js/data/toolbox.js` |
+
+Change both languages together. A test fails if a lesson differs in shape between them.
 
 After editing any file the site serves:
 

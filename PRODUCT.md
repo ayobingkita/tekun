@@ -4,7 +4,7 @@ register: product
 
 ## Who it is for
 
-One adult learning AI from the start, mostly on a phone, in short sittings, who wants to reach a job or ship something useful. They read English and like an Indonesian note to check they understood.
+One adult learning AI from the start, mostly on a phone, in short sittings, who wants to reach a job or ship something useful. They are a designer, not a programmer, and want plain words and a story before any term. AI writes the code; they ask for it and check it. The course is in English and in Indonesian, so a friend can learn too.
 
 ## Job to be done
 
