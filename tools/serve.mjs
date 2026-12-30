@@ -30,4 +30,4 @@ createServer(async (req, res) => {
     res.writeHead(404, { 'content-type': 'text/plain' });
     res.end('Not found');
   }
-}).listen(port, '127.0.0.1', () => console.log(`Tekun on http://127.0.0.1:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`SENP.AI on http://127.0.0.1:${port}`));

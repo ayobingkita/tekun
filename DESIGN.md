@@ -2,7 +2,7 @@
 
 ## World
 
-Tekun teaches AI by letting you operate it. A plain white frame holds working demos, one per unit, and a small yellow cube lives in them. Character: hands-on, direct, a little cheeky.
+SENP.AI teaches AI by letting you operate it. A plain white frame holds working demos, one per unit, and a small yellow cube lives in them. Character: hands-on, direct, a little cheeky.
 
 The test for any new element: if the app's name were swapped, would this still fit some other app? If yes, make it specific to what the lesson does.
 

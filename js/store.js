@@ -1,5 +1,6 @@
 // Versioned localStorage with strict sanitising: whatever comes back out is safe to render.
 // Other sites are served from the same web address, so every key here starts with "tekun:".
+// "tekun" was the app's first name. Keys, cache names and the backup tag keep it so saved progress carries over.
 import { dateKey, weekStart, STEPS, TOTAL_SESSIONS } from './schedule.js';
 import { LEVELS, SKILLS, START } from './placement.js';
 import { validTime } from './calendar.js';
@@ -199,9 +200,9 @@ export function importJSON(json, today = dateKey()) {
   try {
     file = JSON.parse(json);
   } catch {
-    throw new Error('That file is not a Tekun backup.');
+    throw new Error('That file is not a SENP.AI backup.');
   }
-  if (file?.app !== 'tekun' || !isObj(file.data)) throw new Error('That file is not a Tekun backup.');
-  if (file.data.v > VERSION) throw new Error('That backup was made by a newer version of Tekun. Reload the app, then import again.');
+  if (file?.app !== 'tekun' || !isObj(file.data)) throw new Error('That file is not a SENP.AI backup.');
+  if (file.data.v > VERSION) throw new Error('That backup was made by a newer version of SENP.AI. Reload the app, then import again.');
   return sanitize(file.data, today);
 }

@@ -74,7 +74,7 @@ export const calendarButton = (getPlan, today, variant = 'quiet') =>
     onclick: () => {
       const plan = getPlan();
       if (!plan.weekdays.length) return toast('Pick at least one day first.');
-      download('tekun-learning-days.ics', 'text/calendar', makeICS({ ...plan, today }));
+      download('senpai-learning-days.ics', 'text/calendar', makeICS({ ...plan, today }));
       toast('Open the downloaded file to add the weekly reminder.');
     },
   });

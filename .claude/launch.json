@@ -1,1 +1,1 @@
-{"version":"0.0.1","configurations":[{"name":"tekun","runtimeExecutable":"node","runtimeArgs":["tools/serve.mjs"],"port":4175}]}
+{"version":"0.0.1","configurations":[{"name":"senpai","runtimeExecutable":"node","runtimeArgs":["tools/serve.mjs"],"port":4175}]}

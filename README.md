@@ -1,8 +1,6 @@
-# Tekun
+# SENP.AI
 
 A free AI course and progress tracker that runs in the browser. 72 short sessions across three levels, from a first prompt to a capstone project. You choose your learning days.
-
-*Tekun* is Indonesian for diligent.
 
 ## What is inside
 

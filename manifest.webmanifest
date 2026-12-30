@@ -1,6 +1,6 @@
 {
-  "name": "Tekun: AI course and tracker",
-  "short_name": "Tekun",
+  "name": "SENP.AI: AI course and tracker",
+  "short_name": "SENP.AI",
   "description": "Follow the AI course on the days you choose.",
   "start_url": "./",
   "scope": "./",

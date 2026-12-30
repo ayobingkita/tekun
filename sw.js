@@ -1,5 +1,5 @@
 // Offline support: cache the whole app once, serve it from cache, swap caches when VERSION changes.
-const VERSION = 'tekun-df0bcc0651';
+const VERSION = 'tekun-bbee6bb8d4';
 const ASSETS = [
   './',
   './index.html',
@@ -54,7 +54,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      // Other apps live on this web address too, so only Tekun's own old caches are deleted.
+      // Other apps live on this web address too, so only SENP.AI's own old caches are deleted.
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('tekun-') && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );

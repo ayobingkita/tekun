@@ -117,7 +117,7 @@ function paint(route, isNewPage) {
   document.documentElement.dataset.route = route.name;
   // The whole screen takes the colour of the unit it is about, or of the unit you are on.
   document.documentElement.dataset.hue = page.hue ?? hueOf(unitOf(nextSession(state.log, state.start) ?? TOTAL_SESSIONS).n);
-  document.title = `${page.title} · Tekun`;
+  document.title = `${page.title} · SENP.AI`;
   for (const tab of nav.querySelectorAll('.tab')) {
     if (tab.dataset.route === route.name) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -175,7 +175,7 @@ window.addEventListener('storage', (event) => {
 document.documentElement.classList.toggle('no-vt', !document.startViewTransition);
 applyTheme();
 draw(false);
-if (boot.recovered) toast('Saved data could not be read, so Tekun started fresh. A copy was kept on this device.');
+if (boot.recovered) toast('Saved data could not be read, so SENP.AI started fresh. A copy was kept on this device.');
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

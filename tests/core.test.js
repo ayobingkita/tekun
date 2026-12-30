@@ -115,8 +115,8 @@ test('state survives save, load, export and import', () => {
   assert.equal(save(storage, state), true);
   assert.deepEqual(load(storage, MON).state.log, state.log);
   assert.deepEqual(importJSON(exportJSON(state), MON).log, state.log);
-  assert.throws(() => importJSON('{"app":"lancar","data":{}}'), /not a Tekun backup/);
-  assert.throws(() => importJSON('nope'), /not a Tekun backup/);
+  assert.throws(() => importJSON('{"app":"lancar","data":{}}'), /not a SENP\.AI backup/);
+  assert.throws(() => importJSON('nope'), /not a SENP\.AI backup/);
 });
 
 test('damaged or hostile data is cleaned, and a corrupt save is kept aside', () => {

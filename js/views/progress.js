@@ -108,7 +108,7 @@ export function progressView(ctx) {
         h('h2', {}, 'Backup'),
         h('p', { class: 'muted' }, 'Progress is saved on this device only. Save a file to keep it safe or move it to another phone.'),
         h('div', { class: 'row' },
-          button('Save backup', { variant: 'quiet', onclick: () => download(`tekun-backup-${today}.json`, 'application/json', exportJSON(state)) }),
+          button('Save backup', { variant: 'quiet', onclick: () => download(`senpai-backup-${today}.json`, 'application/json', exportJSON(state)) }),
           restorePicker(ctx)),
         h('p', {}, confirmButton('Erase all progress', 'Tap again to erase everything', () => {
           ctx.replaceState(defaultState(today));
