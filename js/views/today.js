@@ -20,7 +20,7 @@ function hero(ctx, flash) {
   if (!next) {
     return h('section', { class: 'today-main' }, moment,
       h('h1', {}, 'You built the whole course'),
-      h('p', {}, 'Every block is in place. Keep your eval, your projects and your next user.'),
+      h('p', {}, 'All 72 sessions are done. Your project links are under Homework.'),
       linkButton('See your projects', '#homework'),
       demoSlot(18));
   }
@@ -63,7 +63,7 @@ function week(ctx) {
     h('ul', { class: 'days-list' }, rows.map((day) => {
       const n = day.done ? day.sessions.at(-1) : day.next;
       const title = n ? getSession(n)?.t ?? `Session ${n}` : null;
-      const note = title ?? (day.today ? 'Rest day' : day.past ? 'Missed, the session waits for you' : '');
+      const note = title ?? (day.today ? 'Rest day' : day.past ? 'Missed. It is still waiting for you' : '');
       return h('li', { class: [day.done && 'done', day.today && 'today', !day.done && day.past && 'past'].filter(Boolean).join(' ') },
         h('span', { class: 'mark', 'aria-hidden': 'true' }, day.done && icon('check')),
         h('span', { class: 'day' }, formatDate(day.key, 'weekday'), h('span', { class: 'sr-only' }, day.done ? ' done' : '')),

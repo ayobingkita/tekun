@@ -1,7 +1,7 @@
 {
   "name": "Tekun: AI course and tracker",
   "short_name": "Tekun",
-  "description": "Pick your learning days, follow the course, keep your week.",
+  "description": "Follow the AI course on the days you choose.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

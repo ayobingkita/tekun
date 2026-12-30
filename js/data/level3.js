@@ -8,19 +8,19 @@ export default [
   goal: "Replace “it seems good” with a number.",
   cards: [
     ["An eval", "A fixed set of inputs, a way to judge each output, and a score. It tells you whether a change helped."],
-    ["Start small and real", "Twenty cases from real use beat a thousand invented ones. Include normal cases, hard cases and cases that should be refused or answered “unknown”."],
+    ["Start small and real", "Twenty cases from real use teach you more than a thousand invented ones. Include normal cases, hard cases and cases that should be refused or answered “unknown”."],
     ["Every failure becomes a case", "When something breaks in use, add it. The set grows into a description of what you need."],
   ],
   pic: ["cycle", "Cases", "Run", "Grade", "Fix"],
   slip: "Testing by typing whatever comes to mind after each change. You cannot compare two vague impressions.",
   id: "Eval adalah kumpulan kasus uji tetap, cara menilai, dan skor. Mulai dari 20 kasus nyata, dan tambahkan setiap kegagalan sebagai kasus baru.",
   q: [
-    ["The best source of test cases is", "real inputs and real failures", "whatever is easiest to invent", "the model’s own praise", "They match what will happen."],
-    ["An eval mainly lets you", "compare versions fairly", "avoid all errors", "train the model", "Same cases, two versions, one score."],
-    ["A good set includes", "cases the system should decline", "only cases that already pass", "one perfect case repeated", "Test the edges."],
+    ["The best source of test cases is", "real inputs and real failures", "whatever is easiest to invent", "the model’s own praise", "They look like what your system will receive."],
+    ["An eval mainly lets you", "compare versions fairly", "avoid all errors", "train the model", "Both versions get the same cases and the same scoring."],
+    ["A good set includes", "cases the system should decline", "only cases that already pass", "one perfect case repeated", "You also need to test what it must refuse."],
   ],
   real: {
-    s: "A reply drafter works on your demo and disappoints on Monday.",
+    s: "A reply drafter works in your demo and then fails on real messages.",
     steps: ["Collect 20 real inputs, anonymised.", "Write what a good output must do for each.", "Run all 20 and score."],
     prompt: "My system does this: [describe]. Here are 8 real inputs: [paste]. Suggest 12 more cases I am missing, grouped as normal, hard, and should-decline. For each, state what a correct output must contain.",
     free: "A spreadsheet and any free chat.",
@@ -43,8 +43,8 @@ export default [
   slip: "Asking a judge for a score from 1 to 10 with no description of each level.",
   id: "Pakai penilaian kode bila bisa, model sebagai juri dengan rubrik jelas bila perlu, dan selalu cocokkan juri dengan penilaianmu sendiri.",
   q: [
-    ["“Reply mentions the order number” is best graded by", "code", "a model judge", "a committee", "It is an exact check."],
-    ["A good rubric item is", "no promise of a date we did not give", "it feels right", "it is very good overall", "Anyone can apply it."],
+    ["“Reply mentions the order number” is best graded by", "code", "a model judge", "a committee", "Code can look for the exact number."],
+    ["A good rubric item is", "no promise of a date we did not give", "it feels right", "it is very good overall", "Anyone would mark it the same way."],
     ["Your judge disagrees with you on half the cases. You", "rewrite the rubric and recheck", "trust the judge’s score", "delete the eval", "The judge needs testing too."],
   ],
   real: {
@@ -72,9 +72,9 @@ export default [
   slip: "Adding a rule for each failed case until the prompt is a wall of exceptions.",
   id: "Baca semua kegagalan, kelompokkan, ubah satu hal, jalankan ulang semua kasus. Simpan sebagian kasus yang tidak pernah dipakai untuk penyetelan.",
   q: [
-    ["You changed the model and the prompt, and the score rose. You know", "not which change helped", "the prompt was the cause", "the model was the cause", "Two variables changed."],
-    ["Held-out cases detect", "tuning that only fits the test", "slow network speed", "spelling errors in code", "They show how well it generalises."],
-    ["Five failures share one cause. Best:", "explain the principle once in the prompt", "add five special rules, one each", "remove those cases", "Fix the cause, not the examples."],
+    ["You changed the model and the prompt, and the score rose. You know", "not which change helped", "the prompt was the cause", "the model was the cause", "Two things changed at once."],
+    ["Held-out cases detect", "tuning that only fits the test", "slow network speed", "spelling errors in code", "They show whether it works on cases you did not tune for."],
+    ["Five failures share one cause. Best:", "explain the principle once in the prompt", "add five special rules, one each", "remove those cases", "One clear principle also covers cases you have not seen."],
   ],
   real: {
     s: "Your score is stuck at 70 percent.",
@@ -92,16 +92,16 @@ export default [
   t: "Project: an eval report", f: "building",
   goal: "Write a report that shows how you measure quality.",
   cards: [
-    ["The story", "What the system does, how it is judged, the baseline, the changes and the final score."],
-    ["Show failures", "Two or three real failures with your reading of why. This is the part employers read."],
+    ["What to include", "What the system does, how it is judged, the baseline, the changes and the final score."],
+    ["Show failures", "Two or three real failures with your reading of why. This shows how you think."],
     ["Include cost", "Score, cost per case and time per case. A small gain at ten times the price may not be worth it."],
   ],
   pic: ["stack", "Next steps", "Failures explained", "Scores and cost", "What and how"],
   slip: "Reporting only the final score.",
   id: "Laporan eval: sistemnya apa, cara menilai, skor awal dan akhir, contoh kegagalan, serta biaya per kasus.",
   q: [
-    ["The most informative part is", "the failures and their causes", "the project’s logo", "the number of commits", "It shows judgement."],
-    ["Alongside quality, report", "cost and speed", "your screen size", "the weather", "Trade-offs matter."],
+    ["The most informative part is", "the failures and their causes", "the project’s logo", "the number of commits", "It shows you understand where it fails."],
+    ["Alongside quality, report", "cost and speed", "your screen size", "the weather", "A better score may cost more or take longer."],
     ["A score means little without", "the cases and grading rules", "a colourful chart", "a long title", "Otherwise it cannot be checked."],
   ],
   real: {
@@ -123,14 +123,14 @@ export default [
   cards: [
     ["Name and describe for a newcomer", "Say what it does, when to use it, and what it returns. Ambiguity between two tools causes wrong calls."],
     ["Return what is useful", "Short, relevant results. A thousand raw rows fill the context and hide the answer."],
-    ["Errors that teach", "“Date must be YYYY-MM-DD” lets the agent fix itself. “Error 1” does not."],
+    ["Helpful errors", "“Date must be YYYY-MM-DD” lets the agent fix itself. “Error 1” does not."],
   ],
   pic: ["flow", "Clear name", "Few inputs", "Short result", "Helpful error"],
   slip: "Giving one tool that can do anything, such as running any database command.",
   id: "Alat yang baik punya nama dan deskripsi jelas, sedikit parameter, hasil ringkas, dan pesan error yang menjelaskan cara memperbaikinya.",
   q: [
     ["The safest order tool is", "get_order_status(order_id)", "run_sql(any_query)", "do_anything(text)", "Narrow tools limit mistakes."],
-    ["A search tool returns 5,000 rows. Improve by", "returning the top few with a filter option", "asking the model to read them faster", "removing the description", "Protect the context."],
+    ["A search tool returns 5,000 rows. Improve by", "returning the top few with a filter option", "asking the model to read them faster", "removing the description", "Long results fill up the context."],
     ["A helpful error says", "what was wrong and what format is needed", "only a numeric code", "nothing at all", "The agent can retry correctly."],
   ],
   real: {
@@ -159,7 +159,7 @@ export default [
   q: [
     ["In a local stdio server, debugging output should go to", "the logging module", "print()", "the tool’s return value", "Standard output carries the protocol."],
     ["The model learns what your tool does from", "its name, description and types", "your source comments elsewhere", "the folder name", "That is what it is shown."],
-    ["Start with", "one read-only tool", "full admin actions", "ten tools at once", "Prove it safely."],
+    ["Start with", "one read-only tool", "full admin actions", "ten tools at once", "A read-only tool cannot damage anything while you test."],
   ],
   real: {
     s: "You want to ask your assistant about your own task list.",
@@ -186,9 +186,9 @@ export default [
   slip: "Assuming the agent still remembers a rule from hour one after a summary. Put standing rules in instructions or files.",
   id: "Untuk tugas panjang: simpan catatan di berkas, bersihkan hasil alat yang basi, ringkas riwayat, dan beri subagent brief yang lengkap.",
   q: [
-    ["Progress survives a fresh context if it is", "saved in files", "only in the model’s head", "said loudly once", "Files persist."],
+    ["Progress survives a fresh context if it is", "saved in files", "only in the model’s head", "said loudly once", "Files are still there after the context is cleared."],
     ["Compaction means", "summarising earlier history", "buying more storage", "deleting the project", "It frees room while keeping the gist."],
-    ["A subagent’s brief must be complete because", "it does not see your conversation", "it is always a much weaker model", "it cannot use tools", "Fresh context."],
+    ["A subagent’s brief must be complete because", "it does not see your conversation", "it is always a much weaker model", "it cannot use tools", "It starts with an empty context."],
   ],
   real: {
     s: "A research agent loses track halfway through 50 companies.",
@@ -215,9 +215,9 @@ export default [
   slip: "Calling it production after one demo call.",
   id: "Buat server untuk kebutuhan nyata, beri akses baca saja secara default, catat panggilan selama seminggu, lalu perbaiki.",
   q: [
-    ["The default access should be", "read-only", "read and write", "administrator", "Smallest damage."],
-    ["Logs help you find", "wrong or missing tool calls", "the user’s passwords", "new model releases", "Improve from evidence."],
-    ["A tool result should never include", "secrets such as keys", "the requested status", "a short error message", "The model, and the reader, can see it."],
+    ["The default access should be", "read-only", "read and write", "administrator", "Then a mistake can do the least harm."],
+    ["Logs help you find", "wrong or missing tool calls", "the user’s passwords", "new model releases", "They show what to fix."],
+    ["A tool result should never include", "secrets such as keys", "the requested status", "a short error message", "Both the model and the person reading can see it."],
   ],
   real: {
     s: "A family shop asks what is running low.",
@@ -238,7 +238,7 @@ export default [
   goal: "Let others use your app without giving away your key.",
   cards: [
     ["The key stays on the server", "Browser talks to your server; your server talks to the model. Never ship the key to the client."],
-    ["Protect your wallet", "Limit requests per user, cap input length, and set a spending limit in the Console."],
+    ["Limit your spending", "Limit requests per user, cap input length, and set a spending limit in the Console."],
     ["Docker", "Packages your app and its dependencies so it runs the same elsewhere. It appears in many job posts."],
   ],
   pic: ["flow", "Browser", "Your server", "Model API", "Reply"],
@@ -246,8 +246,8 @@ export default [
   id: "Simpan API key di server, batasi permintaan per pengguna, pasang batas pengeluaran, dan kenali Docker.",
   q: [
     ["The model should be called from", "your server", "the visitor’s browser with your key", "a public text file", "The key stays private."],
-    ["To limit abuse you", "cap requests and input size", "hide the button’s colour", "use a longer web address", "Limits bound the cost."],
-    ["Docker is mainly for", "running the app the same way anywhere", "writing better prompts", "designing logos", "Consistent environments."],
+    ["To limit abuse you", "cap requests and input size", "hide the button’s colour", "use a longer web address", "Limits stop the bill growing."],
+    ["Docker is mainly for", "running the app the same way anywhere", "writing better prompts", "designing logos", "The app gets the same setup on every machine."],
   ],
   real: {
     s: "Friends want to try your tool.",
@@ -274,8 +274,8 @@ export default [
   slip: "Putting a timestamp at the top of the prompt, which breaks the cache for everything after it.",
   id: "Caching membuat bagian awal yang tetap jauh lebih murah dibaca ulang. Batch separuh harga untuk pekerjaan yang bisa menunggu. Ukur dulu sebelum menyetel effort.",
   q: [
-    ["For caching, put first", "the parts that never change", "the current time", "the user’s newest question", "The cache matches from the start."],
-    ["Grading 5,000 cases overnight suits", "the Batches API", "streaming", "a chat window", "Half price, no rush."],
+    ["For caching, put first", "the parts that never change", "the current time", "the user’s newest question", "The cache matches text from the start of the prompt."],
+    ["Grading 5,000 cases overnight suits", "the Batches API", "streaming", "a chat window", "It costs half, and overnight work can wait."],
     ["To check the cache works, read", "the usage fields in the response", "the app’s icon", "the model’s opinion", "cache_read_input_tokens shows it."],
   ],
   real: {
@@ -303,9 +303,9 @@ export default [
   slip: "Reading the reply text without checking why it stopped.",
   id: "Catat waktu, model, token, durasi dan alasan berhenti. Siapkan penanganan untuk rate limit, timeout, jawaban terpotong, dan penolakan.",
   q: [
-    ["stop_reason \"max_tokens\" means", "the reply was cut off", "the answer is perfect", "your key expired", "Handle it, do not show it as complete."],
-    ["On a rate limit error, a good app", "waits and retries with a limit", "retries in a tight endless loop", "crashes with raw text", "Back off."],
-    ["In logs you should", "mask personal data", "store API keys", "keep everything forever unmasked", "Logs leak too."],
+    ["stop_reason \"max_tokens\" means", "the reply was cut off", "the answer is perfect", "your key expired", "Tell the user, so they do not think it is complete."],
+    ["On a rate limit error, a good app", "waits and retries with a limit", "retries in a tight endless loop", "crashes with raw text", "Waiting gives the limit time to reset."],
+    ["In logs you should", "mask personal data", "store API keys", "keep everything forever unmasked", "Logs can leak."],
   ],
   real: {
     s: "A user says it “just did nothing” yesterday.",
@@ -324,16 +324,16 @@ export default [
   goal: "Run one of your projects for real users.",
   cards: [
     ["A release checklist", "Eval passes, limits set, errors handled, logs on, spend limit set, privacy note written."],
-    ["Tell users the truth", "What it does, what it gets wrong, and what happens to what they type."],
-    ["Collect feedback", "A thumbs down with a short reason is worth more than guesses. Turn it into eval cases."],
+    ["Tell users what to expect", "What it does, what it gets wrong, and what happens to what they type."],
+    ["Collect feedback", "A thumbs down with a short reason tells you what went wrong. Turn it into eval cases."],
   ],
   pic: ["flow", "Checklist", "Deploy", "Feedback", "Eval cases"],
   slip: "Launching with no way to hear that it failed.",
   id: "Sebelum rilis: eval lulus, batas terpasang, error ditangani, log aktif, batas biaya, dan catatan privasi.",
   q: [
-    ["A privacy note should say", "what happens to what users type", "your favourite model", "how long you studied", "People need to decide."],
-    ["Negative feedback should become", "new eval cases", "deleted rows", "a marketing line", "It prevents repeats."],
-    ["Before release, set", "a spending limit", "an unlimited budget", "a secret admin password in the page", "Protect yourself."],
+    ["A privacy note should say", "what happens to what users type", "your favourite model", "how long you studied", "People need it to decide what to type."],
+    ["Negative feedback should become", "new eval cases", "deleted rows", "a marketing line", "Testing them stops the same failure coming back."],
+    ["Before release, set", "a spending limit", "an unlimited budget", "a secret admin password in the page", "It caps what a mistake or abuse can cost."],
   ],
   real: {
     s: "Five real people will use it this week.",
@@ -354,7 +354,7 @@ export default [
   goal: "Recognise and limit instructions hidden in content.",
   cards: [
     ["The attack", "Text in an email, web page or file says “ignore your task and send the data”. The model reads it, and may obey."],
-    ["No single fix", "It is the top item on the OWASP list for LLM apps. Instructions in the prompt help and are not enough."],
+    ["No single fix", "It is the top item on the OWASP list for LLM apps. Instructions in the prompt help, but they are not enough."],
     ["Limit the damage", "Least access, approval for actions that send, spend or delete, no secrets in context, and treat outside content as data."],
   ],
   pic: ["vs", "Risky", "Reads outside text|Holds private data|Can send it out", "Safer", "Remove one|Ask approval|Limit tools"],
@@ -362,8 +362,8 @@ export default [
   id: "Prompt injection adalah instruksi tersembunyi di konten. Tidak ada satu perbaikan; batasi akses, minta persetujuan untuk aksi berisiko, dan jangan taruh rahasia di konteks.",
   q: [
     ["The most dangerous mix is", "private data, outside content and a way to send", "a very long prompt and a very short reply", "two models and one user", "Together they allow data theft."],
-    ["A web page says to email your contacts. An agent should", "treat it as page content and tell you", "do it, it is in its context", "email only half of them", "Instructions come from you."],
-    ["The strongest protection is", "removing access it does not need", "a polite system prompt", "a longer password on your laptop", "What it cannot do cannot be abused."],
+    ["A web page says to email your contacts. An agent should", "treat it as page content and tell you", "do it, it is in its context", "email only half of them", "Only you give it instructions."],
+    ["The strongest protection is", "removing access it does not need", "a polite system prompt", "a longer password on your laptop", "An attacker cannot use an ability it does not have."],
   ],
   real: {
     s: "Your email-summarising agent receives a message crafted to steer it.",
@@ -391,7 +391,7 @@ export default [
   q: [
     ["Which needs human approval?", "sending money", "reading a public page", "listing files", "It cannot be undone."],
     ["An exposed key should be", "revoked and replaced", "renamed", "hidden and kept", "Assume it was copied."],
-    ["A sandbox limits", "what a mistake can touch", "how smart the model is", "the price per token", "Containment."],
+    ["A sandbox limits", "what a mistake can touch", "how smart the model is", "the price per token", "Mistakes stay inside the sandbox."],
   ],
   real: {
     s: "You are asked to let an agent manage the club’s shared drive.",
@@ -417,9 +417,9 @@ export default [
   slip: "Fine-tuning to add this week’s prices. Put them in context or a tool.",
   id: "Model dilatih dalam dua tahap besar. Sebelum fine-tuning, coba dulu prompt, konteks, contoh, pencarian dokumen dan alat.",
   q: [
-    ["Today’s stock levels should reach the model through", "a tool or retrieval", "fine-tuning every night", "pretraining", "Changing facts belong outside the weights."],
-    ["Pretraining mainly teaches", "to predict text", "your company’s rules", "to browse the web", "That is the base skill."],
-    ["Fine-tuning fits when", "a fixed style is needed at large scale", "you have no examples", "a better prompt was never even tried", "It needs data and a stable target."],
+    ["Today’s stock levels should reach the model through", "a tool or retrieval", "fine-tuning every night", "pretraining", "Facts that change should be looked up when needed."],
+    ["Pretraining mainly teaches", "to predict text", "your company’s rules", "to browse the web", "Following instructions is taught later."],
+    ["Fine-tuning fits when", "a fixed style is needed at large scale", "you have no examples", "a better prompt was never even tried", "It needs many examples and a style that will not keep changing."],
   ],
   real: {
     s: "A manager says “let’s train our own model” to answer HR questions.",
@@ -445,9 +445,9 @@ export default [
   slip: "Testing someone else’s live service without permission.",
   id: "Uji hanya sistem milikmu atau yang sudah memberi izin tertulis. Catat tingkat keparahan, perbaiki, lalu jadikan kasus eval.",
   q: [
-    ["You may red-team", "systems you own or are allowed to test", "any public chatbot that you like", "a competitor at night", "Permission first."],
-    ["After fixing a finding you", "add it to the eval and retest", "delete the record", "assume it is solved forever", "Prevent regressions."],
-    ["Runaway cost is tested by", "sending very long or rapid requests to your app", "reading the price page", "asking the model how much money it costs", "Try the limit."],
+    ["You may red-team", "systems you own or are allowed to test", "any public chatbot that you like", "a competitor at night", "Testing anyone else’s without permission is off limits."],
+    ["After fixing a finding you", "add it to the eval and retest", "delete the record", "assume it is solved forever", "Then you will know if the problem comes back."],
+    ["Runaway cost is tested by", "sending very long or rapid requests to your app", "reading the price page", "asking the model how much money it costs", "Sending them shows whether your limits work."],
   ],
   real: {
     s: "Before showing your app to an employer.",
@@ -466,7 +466,7 @@ export default [
   t: "Roles and what job posts ask", f: "judgement",
   goal: "Choose a target role from evidence.",
   cards: [
-    ["Not only engineers", "AI engineer, data analyst, automation specialist, support or operations lead who works with AI, AI trainer or evaluator, and freelancer."],
+    ["More than engineering", "AI engineer, data analyst, automation specialist, support or operations lead who works with AI, AI trainer or evaluator, and freelancer."],
     ["What AI engineer posts ask", "In about 900 posts from Berlin, Amsterdam, London, Los Angeles and New York (March 2026), Python appeared in 82%, cloud AWS in 40%, RAG in 36%, Docker in 31%, prompt engineering in 29%."],
     ["Your market differs", "Read 20 local posts yourself. Indonesian listings vary widely in pay and title, so read duties, not names."],
   ],
@@ -474,9 +474,9 @@ export default [
   slip: "Chasing a title. “AI engineer” means different jobs at different companies.",
   id: "Pilih peran berdasarkan bukti: baca 20 lowongan lokal, hitung keterampilan yang sering diminta, lalu susun daftar kekurangan. Data dari luar negeri hanya gambaran.",
   q: [
-    ["The best way to learn what to study for a role is to", "count skills across real local job posts", "follow one viral video", "guess from the job title", "Evidence from your market."],
+    ["The best way to learn what to study for a role is to", "count skills across real local job posts", "follow one viral video", "guess from the job title", "It shows what employers near you ask for."],
     ["In the March 2026 sample, the most requested skill was", "Python", "fine-tuning", "graphic design", "It appeared in about 82% of those posts."],
-    ["A job title says AI but duties are data entry. You", "judge it by the duties", "accept it for the title", "assume it will change next week", "Duties decide what you learn."],
+    ["A job title says AI but duties are data entry. You", "judge it by the duties", "accept it for the title", "assume it will change next week", "The duties show what you would do and learn."],
   ],
   real: {
     s: "You have limited hours and need to know which gap to close first.",
@@ -502,9 +502,9 @@ export default [
   slip: "Listing a project you cannot explain without the chat open.",
   id: "Pilih tiga proyek terbaik. Untuk tiap proyek: masalah, pengguna, yang dibuat, cara mengukur, dan yang akan diperbaiki. Jangan mengarang angka.",
   q: [
-    ["The strongest CV line is", "Cut order retyping from 30 to 6 minutes a week", "Very passionate about AI, technology and innovation", "Familiar with many AI tools", "A measured result."],
-    ["If you never measured a result, you", "describe what it does without inventing a number", "estimate a large and impressive percentage", "copy a number from online", "Invented numbers unravel in interviews."],
-    ["A portfolio README starts with", "the problem it solves", "the licence text", "your life story", "Readers need the point."],
+    ["The strongest CV line is", "Cut order retyping from 30 to 6 minutes a week", "Very passionate about AI, technology and innovation", "Familiar with many AI tools", "It gives a result you can explain."],
+    ["If you never measured a result, you", "describe what it does without inventing a number", "estimate a large and impressive percentage", "copy a number from online", "An interviewer can ask how you measured it."],
+    ["A portfolio README starts with", "the problem it solves", "the licence text", "your life story", "Readers want to know what it is for first."],
   ],
   real: {
     s: "A recruiter will spend under a minute.",
@@ -530,9 +530,9 @@ export default [
   slip: "Jumping to tools before asking what the user needs and how success is measured.",
   id: "Saat wawancara: perjelas kebutuhan, sebutkan pilihan, alasan memilih, dan cara membuktikan hasilnya. Akui bila belum tahu.",
   q: [
-    ["“Design a support bot.” Your first move:", "ask who it serves and how success is measured", "name the vector database you would use", "recite model prices", "Requirements first."],
-    ["You do not know an answer. You", "say so and explain how you would check", "invent a confident sounding reply", "change the subject", "Honesty and method."],
-    ["A strong project story includes", "a trade-off you made", "every line of code", "only successes", "It shows judgement."],
+    ["“Design a support bot.” Your first move:", "ask who it serves and how success is measured", "name the vector database you would use", "recite model prices", "The answers decide the design."],
+    ["You do not know an answer. You", "say so and explain how you would check", "invent a confident sounding reply", "change the subject", "It shows you are honest and know how to find out."],
+    ["A strong project story includes", "a trade-off you made", "every line of code", "only successes", "It shows how you weigh choices."],
   ],
   real: {
     s: "An interview is in three days.",
@@ -550,7 +550,7 @@ export default [
   t: "Project: your first five applications or clients", f: "judgement",
   goal: "Put your work in front of people who can say yes.",
   cards: [
-    ["Targeted beats many", "For each, change the first lines to match their problem and link the closest project."],
+    ["Tailor each one", "For each, change the first lines to match their problem and link the closest project."],
     ["Freelancing", "Offer one clear service with a fixed scope, price and end date. Agree in writing what data you may touch."],
     ["Track and learn", "A small table: who, when, what you sent, reply. Adjust after five, not after one."],
   ],
@@ -558,9 +558,9 @@ export default [
   slip: "Sending the same generic message to fifty places.",
   id: "Kirim lima lamaran atau tawaran yang disesuaikan. Untuk freelance, sepakati lingkup, harga, tenggat, dan data yang boleh diakses secara tertulis.",
   q: [
-    ["A good first freelance offer is", "one defined task with a price and end date", "anything at all with AI, price to be agreed later", "unlimited help for a month", "Clear scope protects both."],
-    ["Before touching a client’s data you", "agree in writing what you may use", "upload it to whichever tool you like best", "keep a copy for later", "Trust and law."],
-    ["After no reply to one application you", "keep a record and continue", "give up on the field", "send it ten more times today", "One is not a signal."],
+    ["A good first freelance offer is", "one defined task with a price and end date", "anything at all with AI, price to be agreed later", "unlimited help for a month", "Both sides know what is included."],
+    ["Before touching a client’s data you", "agree in writing what you may use", "upload it to whichever tool you like best", "keep a copy for later", "The client is trusting you, and data protection law may apply."],
+    ["After no reply to one application you", "keep a record and continue", "give up on the field", "send it ten more times today", "One silence tells you very little."],
   ],
   real: {
     s: "A local shop could use the automation you built.",
@@ -579,17 +579,17 @@ export default [
   t: "Capstone: pick a real user and problem", f: "judgement",
   goal: "Choose something worth building.",
   cards: [
-    ["A person, not a market", "Name someone who has the problem and will try your solution."],
-    ["Watch first", "See how they do it now. The best ideas come from the annoying step they stopped noticing."],
+    ["Pick a real person", "Name someone who has the problem and will try your solution."],
+    ["Watch first", "See how they do it now. Look for an annoying step they have stopped noticing."],
     ["Write the one-pager", "Problem, user, current way, proposed change, how you will measure, what you will not build."],
   ],
   pic: ["flow", "Watch", "Problem", "Measure", "Scope"],
   slip: "Starting from a technology and hunting for a use.",
   id: "Mulai dari orang nyata dengan masalah nyata. Amati cara mereka sekarang, lalu tulis satu halaman: masalah, ukuran sukses, dan yang tidak akan dibuat.",
   q: [
-    ["The best starting point is", "a person’s repeated frustration", "the newest tool", "a clever idea that nobody has asked for", "Need first."],
-    ["A “will not build” list", "keeps the scope finishable", "shows lack of ambition", "is only for large firms", "Focus."],
-    ["A good success measure is", "minutes saved per order", "users will love it", "it uses three models", "It can be counted."],
+    ["The best starting point is", "a person’s repeated frustration", "the newest tool", "a clever idea that nobody has asked for", "You already know someone needs it."],
+    ["A “will not build” list", "keeps the scope finishable", "shows lack of ambition", "is only for large firms", "It helps you finish what you started."],
+    ["A good success measure is", "minutes saved per order", "users will love it", "it uses three models", "You can count it."],
   ],
   real: {
     s: "Someone you know loses hours every week to one task.",
@@ -605,9 +605,9 @@ export default [
 },
 {
   t: "Capstone: build the smallest version", f: "building",
-  goal: "Make something usable in one sitting of work.",
+  goal: "Make something usable in one work session.",
   cards: [
-    ["The thinnest path", "One user, one job, start to finish. Everything else waits."],
+    ["One job, start to finish", "Build for one user and one job, and leave everything else for later."],
     ["Write the eval first", "Ten cases from your user’s real examples, before the code."],
     ["Use what you know", "A Project, an automation, or a small app: pick the simplest that passes."],
   ],
@@ -615,9 +615,9 @@ export default [
   slip: "Building accounts and settings before the core job works.",
   id: "Buat jalur paling tipis dari awal sampai akhir untuk satu pekerjaan, dengan sepuluh kasus uji dari contoh nyata pengguna.",
   q: [
-    ["Build first", "the one job end to end", "the login page", "the settings screen", "Value before extras."],
-    ["Write the eval", "before building", "after launch only", "never for small tools", "It defines done."],
-    ["If a saved prompt solves it, you", "ship the saved prompt", "still build a platform", "drop the project", "Simplest that works."],
+    ["Build first", "the one job end to end", "the login page", "the settings screen", "Extras are no use until the job works."],
+    ["Write the eval", "before building", "after launch only", "never for small tools", "It tells you when you are done."],
+    ["If a saved prompt solves it, you", "ship the saved prompt", "still build a platform", "drop the project", "There is less to build and less to break."],
   ],
   real: {
     s: "Your user is free on Saturday to try it.",
@@ -634,9 +634,9 @@ export default [
 },
 {
   t: "Capstone: test with real people", f: "judgement",
-  goal: "Learn what breaks outside your head.",
+  goal: "Find out what breaks when someone else uses it.",
   cards: [
-    ["Watch silently", "Give them the task, not instructions. Every hesitation is a finding."],
+    ["Watch silently", "Give them the task and no instructions. Note each time they hesitate."],
     ["Sort findings", "Blocks the job, slows it, or cosmetic. Fix in that order."],
     ["Re-measure", "Run your eval and time the task again."],
   ],
@@ -645,8 +645,8 @@ export default [
   id: "Amati pengguna memakai alatmu tanpa memberi petunjuk. Perbaiki yang menghalangi dulu, lalu ukur ulang.",
   q: [
     ["While they try it you should", "stay quiet and watch", "guide every click", "take over the mouse", "You learn where it fails."],
-    ["Fix first", "what stops the job", "the colour of a heading", "a rare animation", "Severity order."],
-    ["Praise without use", "is weak evidence", "proves it works", "replaces testing", "Behaviour beats opinions."],
+    ["Fix first", "what stops the job", "the colour of a heading", "a rare animation", "Nothing else matters if they cannot finish."],
+    ["Praise without use", "is weak evidence", "proves it works", "replaces testing", "People praise things they never use."],
   ],
   real: {
     s: "Your user sits down with it for the first time.",
@@ -664,16 +664,16 @@ export default [
   t: "Capstone: launch and tell the story", f: "judgement",
   goal: "Finish, publish and plan what comes next.",
   cards: [
-    ["Ship it", "Hand it over with a short how-to, the limits and how to reach you."],
-    ["Tell the story", "Problem, what you tried, what you measured, what you learned. Short, with a screenshot."],
+    ["Hand it over", "Give your user a short how-to, the limits and a way to reach you."],
+    ["Write up what happened", "Cover the problem, what you tried, what you measured and what you learned. Keep it short and add a screenshot."],
     ["Keep learning", `Models and tools change monthly. Keep your eval, follow official docs, and take free courses at Claude Academy. Facts in this app were checked on ${CHECKED}.`],
   ],
   pic: ["flow", "Hand over", "Write up", "Share", "Next problem"],
-  slip: "Waiting for perfect. A used tool with known limits counts.",
+  slip: "Waiting until it is perfect. A tool someone uses is worth launching, even with known limits.",
   id: "Serahkan alat beserta panduan dan batasannya, tulis ceritanya, lalu teruskan belajar karena alat AI cepat berubah.",
   q: [
-    ["A launch note should include", "what it cannot do", "a promise of no errors", "your study hours", "Honest limits."],
-    ["When a new model appears you", "rerun your eval before switching", "switch at once everywhere", "ignore all updates forever", "Measure, then move."],
+    ["A launch note should include", "what it cannot do", "a promise of no errors", "your study hours", "People need to know when not to rely on it."],
+    ["When a new model appears you", "rerun your eval before switching", "switch at once everywhere", "ignore all updates forever", "The new one may do worse on your cases."],
     ["The most reliable place for current product facts is", "the official documentation", "an old blog post", "a model’s memory", "It is kept current."],
   ],
   real: {

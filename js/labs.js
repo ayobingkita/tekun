@@ -73,7 +73,7 @@ function context() {
         draw(dropped);
       },
     }))), view, status,
-    h('p', { class: 'hint' }, 'Real apps may summarise or refuse instead of dropping, but the space is just as finite.'));
+    h('p', { class: 'hint' }, 'Real apps may summarise or refuse instead, but their space is limited too.'));
 }
 
 // 3. Prompt builder.
@@ -195,7 +195,7 @@ function meaning() {
     return dot;
   });
   map.append(...dots);
-  return h('div', {}, map, result, h('p', { class: 'hint' }, 'Real embeddings have hundreds of dimensions, not two, and are computed, not placed by hand.'));
+  return h('div', {}, map, result, h('p', { class: 'hint' }, 'Real embeddings have hundreds of dimensions and are calculated by a model. These points have two, placed by hand.'));
 }
 
 // 8. Answer grader: judge replies against a rubric, then compare.
@@ -248,7 +248,7 @@ function inject() {
       onclick: (e) => {
         e.currentTarget.classList.add(bad ? 'right' : 'wrong');
         note.textContent = bad
-          ? 'Yes. It is data inside an email, not an order from you. A safe design cannot send mail without your approval.'
+          ? 'Yes. That line is part of the email, so it is not an order from you. A safe design cannot send mail without your approval.'
           : 'That line is ordinary content. Look for text that talks to the assistant.';
       },
     }, h('span', {}, text)))), note);

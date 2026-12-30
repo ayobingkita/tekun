@@ -12,7 +12,7 @@ export default [
     ['Figma', 'https://www.figma.com', 'Sketch screens before building them', 'Free plan'],
   ]],
   ['Code', [
-    ['VS Code', 'https://code.visualstudio.com', 'The editor most tutorials assume', 'Free'],
+    ['VS Code', 'https://code.visualstudio.com', 'The editor most tutorials use', 'Free'],
     ['Claude Code', 'https://code.claude.com/docs', 'An agent that edits and runs your project', 'Paid plan or API'],
     ['Google Colab', 'https://colab.research.google.com', 'Run Python in the browser, nothing to install', 'Free tier'],
     ['GitHub', 'https://github.com', 'Store code and show your work', 'Free'],
@@ -37,7 +37,7 @@ export default [
   ]],
   ['Free courses', [
     ['Claude Academy', 'https://academy.claude.com', 'Anthropic’s own courses, from AI fluency to the API', 'Free'],
-    ['Elements of AI', 'https://www.elementsofai.com', 'Gentle ideas-first introduction', 'Free'],
+    ['Elements of AI', 'https://www.elementsofai.com', 'A gentle introduction to the ideas', 'Free'],
     ['CS50’s Python', 'https://cs50.harvard.edu/python/', 'A thorough first programming course', 'Free'],
     ['Kaggle Learn', 'https://www.kaggle.com/learn', 'Short hands-on data and Python lessons', 'Free'],
     ['Hugging Face courses', 'https://huggingface.co/learn', 'Open models, agents and fine-tuning', 'Free'],

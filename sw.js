@@ -1,5 +1,5 @@
 // Offline support: cache the whole app once, serve it from cache, swap caches when VERSION changes.
-const VERSION = 'tekun-72427b2905';
+const VERSION = 'tekun-df0bcc0651';
 const ASSETS = [
   './',
   './index.html',

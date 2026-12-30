@@ -65,8 +65,8 @@ export function welcomeView(ctx) {
     show(h('div', { class: 'intro' },
       h('div', { class: 'intro-head' },
         h('div', {},
-          h('h1', {}, 'Learn AI, one block at a time'),
-          h('p', { class: 'lead' }, '72 short sessions, from your first prompt to a working project you can show. You choose the days.'),
+          h('h1', {}, 'Learn AI by trying it'),
+          h('p', { class: 'lead' }, '72 short sessions. You start with your first prompt and finish with a project you can show. You pick the days.'),
           h('p', {}, button('Start', { iconName: 'arrow', onclick: () => ask(1) })),
           h('p', { class: 'hint' }, 'Two minutes to set up. No account needed.'),
           restorePicker(ctx, 'text')),
@@ -125,7 +125,7 @@ export function welcomeView(ctx) {
     };
     show(h('div', {},
       h('h1', { class: 'q-title' }, item.q),
-      h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. Guessing is not needed.`),
+      h('p', { class: 'hint num' }, `Pre-test, question ${total * 6 + test.index + 1}. No need to guess.`),
       h('div', { class: 'perch' }, kubi({ cls: 'kubi-small' })),
       h('div', { class: 'options' }, shuffledOrder(3).map((i) =>
         h('button', { type: 'button', class: 'option', onclick: () => answer(i === 0) }, h('span', {}, item.options[i])))),

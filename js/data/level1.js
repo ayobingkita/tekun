@@ -6,7 +6,7 @@ export default [
   goal: "Say in your own words what Claude is and is not.",
   cards: [
     ["Three nested ideas", "AI is any software that does tasks we link with thinking. Machine learning is AI that learns patterns from examples instead of following hand-written rules. A large language model (LLM) is machine learning trained on a huge amount of text."],
-    ["The model and the app", "Claude is a family of models. The Claude app is the product around them: chat, files, search and tools. Same idea for ChatGPT, which wraps OpenAI’s models, and Gemini, which wraps Google’s."],
+    ["The model and the app", "Claude is a family of models. The Claude app is the product around them: chat, files, search and tools. ChatGPT works the same way with OpenAI’s models, and Gemini with Google’s."],
     ["Trained, then used", "Training happens before you arrive: the model adjusts billions of numbers until it predicts text well. When you chat, it uses those numbers. It does not learn from your sentence in that moment."],
   ],
   pic: ["stack", "Large language models", "Machine learning", "Artificial intelligence"],
@@ -18,7 +18,7 @@ export default [
     ["Which one is the product and not the model?", "the Claude app", "Claude Opus", "Claude Haiku", "Opus and Haiku are models. The app is what you open, with chat, files and tools around a model."],
   ],
   real: {
-    s: "A friend asks what this AI thing actually is. You want an answer that is correct and short.",
+    s: "A friend asks what AI is. You want an answer that is correct and short.",
     steps: ["Open any free AI chat, for example claude.ai.", "Paste the prompt and add your own explanation.", "Fix your explanation using the feedback, then say it out loud once."],
     prompt: "I am learning how AI works. Here is my explanation of what a large language model is, in my own words:\n\n[write 2 or 3 sentences]\n\nTell me what is wrong or missing, in plain words. Do not rewrite it for me. Then ask me one question that tests whether I understand it.",
     free: "Any free AI chat works.",
@@ -47,7 +47,7 @@ export default [
     ["The same question gave two different wordings. Why?", "picking each token involves some chance", "the model retrained between the two", "one of the two replies must come from a software bug", "Variation is normal. State the format you need if it matters."],
   ],
   real: {
-    s: "You want to feel how prediction works before you trust or distrust it.",
+    s: "See how prediction works before you decide how far to trust it.",
     steps: ["Play with the next-word guesser in this lesson.", "Paste the prompt into a chat.", "Compare the three endings and note which one surprised you."],
     prompt: "Finish this sentence three different ways, from most likely to most surprising. After each one, say in a few words why it is likely or surprising.\n\n\"Every morning before work, my neighbour\"",
     free: "Any free AI chat works.",
@@ -62,7 +62,7 @@ export default [
   t: "Why it sounds sure and is sometimes wrong", f: "judgement",
   goal: "Know when to check an answer, and how.",
   cards: [
-    ["Fluent is not the same as true", "A model is built to write plausible text. Usually plausible and true overlap. When they do not, the answer still reads smoothly. This is called a hallucination."],
+    ["Smooth writing can be wrong", "A model is built to write text that sounds plausible. Most of the time that text is also true. When it is not, it reads just as smoothly. This is called a hallucination."],
     ["Where the risk is high", "Exact numbers, quotes, citations, links, niche people or places, and anything that happened recently. Treat these as claims to check."],
     ["What lowers the risk", "Give the source text. Turn on web search and open the links. Say that “I don’t know” is an acceptable answer. Ask it to separate what the source says from what it is guessing."],
   ],
@@ -71,7 +71,7 @@ export default [
   id: "Halusinasi adalah jawaban yang terdengar meyakinkan tetapi salah. Untuk angka, kutipan, tautan dan berita terbaru, selalu cek sumber aslinya.",
   q: [
     ["Which answer needs checking most?", "the page number of a quote from a book", "a simpler rewording of your own long paragraph", "five name ideas for a coffee stall", "Exact references are where invented details are common. The other two have no single true answer."],
-    ["The best way to confirm a claim is", "open a reliable source yourself", "ask the model if it is certain", "ask the same model to repeat it", "The model is not an independent witness for its own claim."],
+    ["The best way to confirm a claim is", "open a reliable source yourself", "ask the model if it is certain", "ask the same model to repeat it", "A model cannot vouch for its own claim."],
     ["Which instruction reduces made-up answers?", "If the text does not say, tell me so", "Always give me one confident, complete answer", "Never mention any uncertainty", "Permission to say “not found” removes pressure to fill the gap."],
   ],
   real: {
@@ -91,15 +91,15 @@ export default [
   goal: "Produce a short fact-check you could show to someone.",
   cards: [
     ["What you are making", "A one-page check of an AI answer on a topic you care about: the claims, the source for each, and your verdict."],
-    ["The method", "Split the answer into single claims. Find one reliable source per claim. Official sites, original studies and reputable news beat reposts."],
-    ["Verdicts", "Use three only: supported, wrong, or not confirmed. “Not confirmed” is an honest result, not a failure."],
+    ["The method", "Split the answer into single claims. Find one reliable source per claim. Official sites, original studies and reputable news are better than reposts."],
+    ["Verdicts", "Use only three: supported, wrong or not confirmed. If you cannot find out, write “not confirmed”. That is a fair result."],
   ],
   pic: ["flow", "AI answer", "Single claims", "Source for each", "Verdict"],
-  slip: "Using a second AI answer as the source. That is two guesses, not one check.",
+  slip: "Using a second AI answer as the source. You still have not checked anything.",
   id: "Proyek pertama: pecah jawaban AI menjadi klaim-klaim kecil, cari sumber untuk tiap klaim, lalu beri vonis: didukung, salah, atau belum terbukti.",
   q: [
-    ["The best source for a school’s entry rules is", "the school’s own official page", "a forum post quoting the rules", "a second chatbot’s summary", "Go to whoever owns the fact."],
-    ["You cannot find any source for a claim. You should label it", "not confirmed", "supported", "wrong", "No evidence is not proof either way."],
+    ["The best source for a school’s entry rules is", "the school’s own official page", "a forum post quoting the rules", "a second chatbot’s summary", "The school sets the rules, so check its page."],
+    ["You cannot find any source for a claim. You should label it", "not confirmed", "supported", "wrong", "Finding no source does not show the claim is true or false."],
     ["Why split an answer into single claims?", "each one can be true or false on its own", "it makes the answer look much longer", "models are only able to read one claim at a time", "One wrong detail can hide inside a mostly correct paragraph."],
   ],
   real: {
@@ -119,17 +119,17 @@ export default [
   t: "Say what you want: task, context, format", f: "prompting", lab: "prompt",
   goal: "Write a prompt that gets a usable answer on the first try.",
   cards: [
-    ["Write for a smart new colleague", "Claude knows a lot and nothing about your situation. Say what you want, why, who it is for, and what done looks like."],
+    ["Write for a smart new colleague", "Claude knows a lot, but nothing about your situation. Say what you want, why, who it is for, and what done looks like."],
     ["Three parts to start with", "Task: what to do. Context: the facts it cannot guess. Format: length, language, shape. Most weak prompts are missing context."],
     ["Give the reason", "“Keep it short because she reads it on her phone” works better than “keep it short”. The reason lets the model make good choices you did not list."],
   ],
   pic: ["flow", "Task", "Context", "Format", "Useful answer"],
-  slip: "Writing a longer prompt full of generic praise or rules. Add facts about your case, not adjectives.",
+  slip: "Writing a longer prompt full of generic praise or rules. Add facts about your case. More adjectives will not help.",
   id: "Prompt yang baik berisi tugas, konteks, dan format. Beri alasan di balik permintaanmu supaya model bisa memilih dengan tepat.",
   q: [
     ["“Write an email” most urgently needs", "who it is for and what it should achieve", "the words please and thank you", "a strong claim that you are in a great hurry", "Without reader and goal the model has to guess both."],
     ["Which line is context?", "My landlord has not replied for two weeks", "Write it as three short, clear paragraphs", "Draft a message", "It is a fact about your situation. The others are format and task."],
-    ["Why add the reason behind a rule?", "it helps the model handle cases you did not list", "it makes the model work more slowly and carefully", "the model will reject any rule without one", "Reasons generalise. Bare rules only cover what they say."],
+    ["Why add the reason behind a rule?", "it helps the model handle cases you did not list", "it makes the model work more slowly and carefully", "the model will reject any rule without one", "With a reason, it can apply the rule to cases you did not mention."],
   ],
   real: {
     s: "You need to ask a lecturer, manager or client for a deadline extension.",
@@ -147,7 +147,7 @@ export default [
   t: "Show examples and set the bar", f: "prompting",
   goal: "Use examples and success criteria to get your style.",
   cards: [
-    ["One example beats five adjectives", "“Friendly but professional” means different things to different people. Paste one message you liked and say what you liked about it."],
+    ["Show an example", "“Friendly but professional” means different things to different people. Paste one message you liked and say what you liked about it."],
     ["Say it is an example", "Models copy examples closely, sometimes too closely. Say what to keep (tone, length, structure) and what must change (the content). Two varied examples are safer than one."],
     ["Define done", "Give a test the answer must pass: under 80 words, mentions the price, ends with one question. Then you can check it in seconds."],
   ],
@@ -177,10 +177,10 @@ export default [
   cards: [
     ["The first answer is a draft", "Expect to steer. Say what is good, what is wrong, and why. “The second paragraph sounds like a sales ad” is better than “try again”."],
     ["Ask for critique first", "Before a rewrite, ask it to list the weaknesses against your criteria. You choose which to fix, so good parts survive."],
-    ["Change your prompt, not just the reply", "If you keep correcting the same thing, put it in the first message next time. That is how a prompt becomes reusable."],
+    ["Put the fix in your prompt", "If you keep correcting the same thing, put it in the first message next time. That is how a prompt becomes reusable."],
   ],
   pic: ["cycle", "Draft", "Critique", "Choose fixes", "Revise"],
-  slip: "Saying “make it better”. Better at what? Name one quality at a time.",
+  slip: "Saying “make it better”. The model cannot tell what to change. Name one quality at a time.",
   id: "Jangan cuma bilang “bikin lebih bagus”. Sebutkan bagian yang kurang dan alasannya, atau minta model mengkritik dulu sebelum menulis ulang.",
   q: [
     ["The most useful feedback is", "The opening is slow; start with the decision", "This is not quite what I had in mind, please try again", "Make the whole thing a lot better", "It names the place, the problem and the fix."],
@@ -205,15 +205,15 @@ export default [
   cards: [
     ["Pick weekly tasks", "Choose three things you do again and again: a type of message, a study task, a planning task."],
     ["Template with blanks", "Keep the fixed parts and mark the changing parts in [brackets]. Include context that rarely changes, such as who you are and your tone."],
-    ["Test before you keep", "Run each on two different cases. A prompt that only works once is a lucky answer, not a tool."],
+    ["Test before you keep", "Run each on two different cases. If it worked only once, that may have been luck."],
   ],
   pic: ["flow", "Task you repeat", "Template", "Test on two cases", "Keep or fix"],
   slip: "Saving prompts you found online and never tested on your own work.",
   id: "Buat tiga template prompt untuk tugas yang sering kamu lakukan. Uji tiap template di dua kasus berbeda sebelum disimpan.",
   q: [
-    ["A prompt is worth keeping when it", "works on more than one real case", "was copied from a popular post", "is longer than your other prompts", "Reuse is the point, so test reuse."],
+    ["A prompt is worth keeping when it", "works on more than one real case", "was copied from a popular post", "is longer than your other prompts", "You save it to use again, so check that it works again."],
     ["In a template, [brackets] mark", "what you change each time", "what the model may ignore", "secret instructions", "Blanks make the template quick to fill."],
-    ["Fixed context worth including:", "your role and usual reader", "today’s weather", "your passwords", "Stable facts save typing. Secrets never go in prompts."],
+    ["Fixed context worth including:", "your role and usual reader", "today’s weather", "your passwords", "These rarely change. Passwords never belong in a prompt."],
   ],
   real: {
     s: "On a busy day you want to open a note, paste, fill two blanks and be done.",
@@ -232,16 +232,16 @@ export default [
   t: "The context window", f: "concepts", lab: "context",
   goal: "Know what the model can and cannot see.",
   cards: [
-    ["Its whole view", "The context window is everything the model can read while answering: instructions, your messages, its replies, files and tool results. Outside it, it knows only what it learned in training."],
+    ["What it can read", "The context window is everything the model can read while answering: instructions, your messages, its replies, files and tool results. Outside it, it knows only what it learned in training."],
     ["It has a size", "Large, but not endless. Current top models can take hundreds of thousands of tokens or more, and apps set their own limits. Big files fill it fast."],
-    ["Bigger is not automatically better", "Piles of unrelated material make the important part easier to miss. Give what the task needs, and say which part matters."],
+    ["More is not always better", "Piles of unrelated material make the important part easier to miss. Give what the task needs, and say which part matters."],
   ],
   pic: ["stack", "Your new message", "Earlier chat and files", "Instructions and Project notes"],
   slip: "Assuming the model remembers last week’s chat. A new chat starts empty unless a feature such as Projects or memory adds something.",
   id: "Context window adalah semua yang bisa dibaca model saat menjawab. Di luar itu ia tidak tahu apa yang terjadi di chat lamamu, kecuali ada fitur memori atau Project.",
   q: [
-    ["Which is inside the context window?", "a file you attached to this chat", "every chat you have ever had with it", "your whole laptop", "It sees what is put in front of it."],
-    ["You attach 200 pages to ask one question about page 3. Better:", "attach the relevant pages and say what you need", "attach even more files to give it extra background", "repeat the question ten times", "Focus beats volume."],
+    ["Which is inside the context window?", "a file you attached to this chat", "every chat you have ever had with it", "your whole laptop", "It only reads what the chat contains."],
+    ["You attach 200 pages to ask one question about page 3. Better:", "attach the relevant pages and say what you need", "attach even more files to give it extra background", "repeat the question ten times", "The answer is easier to find with less around it."],
     ["A fresh chat does not know your name because", "nothing has put it into the context", "the model is being polite about privacy", "names are too many tokens to store", "Unless a memory or Project feature adds it."],
   ],
   real: {
@@ -262,14 +262,14 @@ export default [
   cards: [
     ["Signs of a tired chat", "It repeats itself, forgets a rule you set, or mixes old drafts with new ones. Old attempts in the context keep pulling the answer back."],
     ["Hand over, then restart", "Ask for a short handover note: goal, decisions, what is done, what is next. Start a new chat and paste it."],
-    ["Edit instead of pile on", "If one message sent things the wrong way, edit that message and resend, where your app allows it. The bad branch leaves the context."],
+    ["Edit the message that went wrong", "If one message sent things the wrong way, edit that message and resend, where your app allows it. The bad branch leaves the context."],
   ],
   pic: ["flow", "Long chat", "Handover note", "New chat", "Clear answers"],
   slip: "Keeping one giant chat for every topic. Start a new chat for a new task.",
   id: "Kalau chat sudah panjang dan jawabannya mulai kacau, minta ringkasan (tujuan, keputusan, langkah berikutnya), lalu mulai chat baru dengan ringkasan itu.",
   q: [
     ["A good handover note contains", "goal, decisions made and next step", "the full chat copied again", "only the last reply that you liked best", "It keeps what matters and drops the dead ends."],
-    ["When should you start a new chat?", "when you switch to a different task", "after every single message you send", "only when the app crashes", "Unrelated history is noise."],
+    ["When should you start a new chat?", "when you switch to a different task", "after every single message you send", "only when the app crashes", "Old messages about other things only get in the way."],
     ["Editing an earlier message is useful because", "the wrong turn no longer shapes replies", "it makes the model retrain itself on your style", "it doubles your usage limit", "You remove the bad branch from context."],
   ],
   real: {
@@ -296,8 +296,8 @@ export default [
   slip: "Uploading old and new versions of the same file. The model cannot know which one is current.",
   id: "Project menyimpan instruksi dan berkas untuk semua chat di dalamnya. Akun gratis Claude bisa membuat sampai lima. Hapus berkas versi lama supaya tidak membingungkan.",
   q: [
-    ["Where should “answer in Indonesian, keep it brief” go?", "Project instructions", "a new file each day", "the name of the Project", "It is a standing behaviour."],
-    ["Your price list changed. In the Project you should", "replace the old file with the new one", "add the new one right next to the old one", "tell each chat to guess the newest", "Two versions invite mixed answers."],
+    ["Where should “answer in Indonesian, keep it brief” go?", "Project instructions", "a new file each day", "the name of the Project", "It should apply to every chat."],
+    ["Your price list changed. In the Project you should", "replace the old file with the new one", "add the new one right next to the old one", "tell each chat to guess the newest", "With two versions, it may answer from the old one."],
     ["Memory features are best treated as", "something you review and can edit", "a private diary nobody can change", "a guarantee the model never forgets", "Check what is stored from time to time."],
   ],
   real: {
@@ -319,15 +319,15 @@ export default [
   cards: [
     ["Choose a real area", "Study, work, a side business or family admin. It must be something you touch weekly."],
     ["Build it in layers", "Short instructions, then the few files that matter, then three test questions."],
-    ["Test like a sceptic", "Ask one question the files answer, one they do not, and one that is ambiguous. See what it does with each."],
+    ["Try to catch it out", "Ask one question the files answer, one they do not, and one that is ambiguous. See what it does with each."],
   ],
   pic: ["flow", "Instructions", "Files", "Three tests", "Weekly use"],
   slip: "Adding every file you own. More files mean more chances to use the wrong one.",
   id: "Buat satu Project nyata, lalu uji dengan tiga pertanyaan: yang ada jawabannya di berkas, yang tidak ada, dan yang ambigu.",
   q: [
-    ["The “not in the files” test checks whether it", "admits the gap instead of inventing", "can write longer answers", "remembers your birthday", "This is the failure that hurts most."],
-    ["A good ambiguous question should lead to", "a clarifying question", "a confident guess", "a refusal to help", "Asking is the right move when two readings exist."],
-    ["Project files should be", "few, current and clearly named", "as many as the limit allows", "screenshots of old chats", "Quality of context beats quantity."],
+    ["The “not in the files” test checks whether it", "admits the gap instead of inventing", "can write longer answers", "remembers your birthday", "An invented answer does the most harm."],
+    ["A good ambiguous question should lead to", "a clarifying question", "a confident guess", "a refusal to help", "If a question can mean two things, it should ask which."],
+    ["Project files should be", "few, current and clearly named", "as many as the limit allows", "screenshots of old chats", "A few good files give better answers than many old ones."],
   ],
   real: {
     s: "Next week you want to ask your workspace a question instead of hunting through folders.",
@@ -347,11 +347,11 @@ export default [
   goal: "Get help with writing and keep your own voice.",
   cards: [
     ["Think first, then ask", "Write your points in rough words before asking for help. If the model supplies the ideas, the result sounds like everyone."],
-    ["Name what to avoid by describing what you want", "“Plain words, short sentences, say the thing once, one concrete example” works better than a long ban list."],
+    ["Say what you want", "“Plain words, short sentences, say the thing once, one concrete example” works better than a list of banned words."],
     ["You are the editor", "Cut praise, filler and summaries that repeat the text. Check every name and number. Send nothing you would not say yourself."],
   ],
   pic: ["flow", "Your rough points", "AI draft", "Your edit", "Send"],
-  slip: "Sending a polished message that says more than you know or mean. You own every line.",
+  slip: "Sending a polished message that says more than you know or mean. Your name is on every line.",
   id: "Tulis dulu poin kasarmu sendiri, baru minta bantuan. Setelah itu edit: buang basa-basi, cek nama dan angka, dan pastikan terdengar seperti kamu.",
   q: [
     ["To keep your voice, give the model", "your rough points and a sample of your writing", "only the topic, a deadline and the word count", "a request to sound impressive", "It needs your content and your style."],
@@ -375,15 +375,15 @@ export default [
   goal: "Get an answer you can trace back to real pages.",
   cards: [
     ["Three tools", "Web search adds current pages to a chat. Research mode, on paid Claude plans, runs many searches and writes a cited report. NotebookLM answers only from sources you add."],
-    ["A citation is a lead", "Open it. Check that the page exists, is recent enough, and really says that. Summaries often lose the condition or the exception."],
+    ["Open every citation", "Check that the page exists, is recent enough and really says that. Summaries often drop a condition or an exception."],
     ["Ask a narrow question", "Say the place, the date range and what you will decide. “Best laptop” is a shopping chat; “laptops under Rp 10 million in Indonesia for video editing” is research."],
   ],
   pic: ["flow", "Narrow question", "Search", "Open sources", "Your conclusion"],
   slip: "Counting sources instead of reading them. Five pages copying one press release are one source.",
   id: "Sitasi hanya petunjuk. Buka halamannya dan pastikan benar-benar mengatakan hal itu, terutama syarat dan pengecualiannya.",
   q: [
-    ["Which tool answers only from documents you chose?", "NotebookLM", "plain web search", "a chat with no files", "It is grounded in your sources."],
-    ["A cited page does not mention the claim. The claim is", "unsupported until you find another source", "true, because it arrived with a citation", "false in every case", "The citation failed; the fact is still open."],
+    ["Which tool answers only from documents you chose?", "NotebookLM", "plain web search", "a chat with no files", "It only uses what you add."],
+    ["A cited page does not mention the claim. The claim is", "unsupported until you find another source", "true, because it arrived with a citation", "false in every case", "That citation does not support it. The claim could still be true."],
     ["The strongest research question is", "one with a place, a time and a purpose", "as broad as you can make it", "one that asks for a yes only", "Narrow questions give checkable answers."],
   ],
   real: {
@@ -404,16 +404,16 @@ export default [
   goal: "Ask questions of a table and check the answers.",
   cards: [
     ["Upload, then describe", "Say what each column means and what one row is. A model that guesses that “amount” is rupiah when it is dollars will be confidently wrong."],
-    ["Ask it to calculate with code", "When the app can run code, numbers come from real calculation rather than from predicting text. Turn on file creation or analysis in settings if needed."],
+    ["Ask it to calculate with code", "When the app can run code, the numbers are calculated, so the model does not have to predict them. Turn on file creation or analysis in settings if needed."],
     ["Check with a small sum", "Verify one total by hand or with a spreadsheet formula. Ask what rows were skipped or treated as blank."],
   ],
   pic: ["flow", "Table", "Column meanings", "Calculation", "Spot check"],
   slip: "Pasting customer names and phone numbers when you only need the sales figures. Delete those columns first.",
   id: "Jelaskan arti tiap kolom, minta perhitungan dilakukan dengan kode, lalu cek satu total secara manual. Hapus data pribadi sebelum mengunggah.",
   q: [
-    ["The first thing to tell the model about a table is", "what a row and each column mean", "which colours you like", "that you dislike maths", "Meaning prevents wrong assumptions."],
+    ["The first thing to tell the model about a table is", "what a row and each column mean", "which colours you like", "that you dislike maths", "Without it, the model guesses what the numbers mean."],
     ["Why prefer that it runs code for totals?", "the sum is computed rather than predicted", "code makes the answer sound nicer", "it removes any need for you to check the totals", "Still spot check, since the logic can be wrong."],
-    ["Before uploading a customer sheet you should", "remove columns you do not need", "add more personal details", "rename the file to secret", "Share the minimum."],
+    ["Before uploading a customer sheet you should", "remove columns you do not need", "add more personal details", "rename the file to secret", "Upload only what the task needs."],
   ],
   real: {
     s: "A month of sales, expenses or study hours and you want to know what changed.",
@@ -436,12 +436,12 @@ export default [
     ["One page", "If it does not fit, you have not decided what matters yet. Let the model cut, then check nothing important was lost."],
   ],
   pic: ["stack", "Open questions", "Evidence", "Recommendation"],
-  slip: "Listing everything you found. Selection is your job.",
+  slip: "Listing everything you found. Choosing what to include is your job.",
   id: "Buat ringkasan satu halaman: rekomendasi di atas, tiga bukti dengan sumber, lalu hal yang masih belum pasti.",
   q: [
     ["The top of a brief should hold", "your recommendation", "your search history", "a definition of research", "Busy readers may stop there."],
-    ["Including what you are unsure about", "helps the reader judge the risk", "makes the work look unfinished", "should be hidden in a footnote", "Honest limits build trust."],
-    ["If it runs to three pages, first", "decide which findings change the decision", "shrink the font until it all fits on one page", "remove all the source links", "Cut by relevance."],
+    ["Including what you are unsure about", "helps the reader judge the risk", "makes the work look unfinished", "should be hidden in a footnote", "The reader knows how far to rely on it."],
+    ["If it runs to three pages, first", "decide which findings change the decision", "shrink the font until it all fits on one page", "remove all the source links", "Keep the findings that could change the decision."],
   ],
   real: {
     s: "A manager, parent or teammate asks: what should we do, and why?",
@@ -461,7 +461,7 @@ export default [
   goal: "Make a working page by describing it.",
   cards: [
     ["Artifacts", "In Claude, an Artifact is a piece of work shown beside the chat: a document, design or small interactive tool. It is available on every plan."],
-    ["Describe the use, not the code", "Who opens it, on what device, what they do first, and what they see after. Ask for one screen before asking for five."],
+    ["Describe how it will be used", "Who opens it, on what device, what they do first, and what they see after. Ask for one screen before asking for five."],
     ["Test on your phone", "Press every button. Type something silly. Turn the phone sideways. Report what broke in plain words."],
   ],
   pic: ["cycle", "Describe", "Try it", "Report what broke", "Fix"],
@@ -496,8 +496,8 @@ export default [
   slip: "Changing five things at once between tries. Change one, so you learn what it does.",
   id: "Claude membuat diagram dan grafik vektor, bukan foto. Untuk gambar pakai ChatGPT, Gemini atau Canva. Jangan membuat gambar orang asli melakukan hal yang tidak ia lakukan.",
   q: [
-    ["Which detail controls the mood most directly?", "the direction and warmth of light", "the file name", "the word amazing", "Light is a concrete, visible choice."],
-    ["To learn what a change does, you should", "alter one detail per try", "rewrite the whole prompt each time", "ask for it to be better", "One variable at a time."],
+    ["Which detail controls the mood most directly?", "the direction and warmth of light", "the file name", "the word amazing", "You can see what changing the light does."],
+    ["To learn what a change does, you should", "alter one detail per try", "rewrite the whole prompt each time", "ask for it to be better", "Then you know what caused the difference."],
     ["Not acceptable:", "a fake photo of a real official at an event", "an invented cartoon mascot for your food stall", "a diagram of the water cycle", "It could mislead people about a real person."],
   ],
   real: {
@@ -545,15 +545,15 @@ export default [
   goal: "Make a page that shows who you are and what you have made.",
   cards: [
     ["Four blocks", "Who you are in one line, two or three things you made, what you want next, and how to reach you."],
-    ["Public means public", "Use an email or profile you are happy for strangers to see. No home address, ID numbers or birth date."],
-    ["Good enough, then improve", "A plain page that is online beats a perfect one that is not. You will return to it in the Career unit."],
+    ["Anyone can see it", "Use an email or profile you are happy for strangers to see. No home address, ID numbers or birth date."],
+    ["Publish a plain version first", "A plain page online is more use than a perfect one on your laptop. You will return to it in the Career unit."],
   ],
   pic: ["stack", "Contact", "What you made", "Who you are"],
   slip: "Filling the page with skill bars and buzzwords instead of things you did.",
   id: "Buat halaman satu lembar tentang dirimu: siapa kamu, karya, tujuan, dan kontak. Jangan cantumkan alamat rumah, NIK, atau tanggal lahir.",
   q: [
-    ["The most convincing item on the page is", "a link to something you made", "a self-rating of 90% in AI", "a long list of buzzwords", "Work shows what claims cannot."],
-    ["Which should stay off a public page?", "your home address", "your city", "a project screenshot", "Protect yourself first."],
+    ["The most convincing item on the page is", "a link to something you made", "a self-rating of 90% in AI", "a long list of buzzwords", "People can open it and judge for themselves."],
+    ["Which should stay off a public page?", "your home address", "your city", "a project screenshot", "Strangers do not need to know where you live."],
     ["Online but plain is", "better than perfect but unpublished", "not worth sharing yet", "a sign of weak skill", "You can improve a live page."],
   ],
   real: {
@@ -581,9 +581,9 @@ export default [
   slip: "Uploading a whole spreadsheet or screenshot when one anonymised row would answer the question.",
   id: "Jangan pernah memasukkan kata sandi, API key, NIK, data bank atau pesan pribadi orang lain. Samarkan nama dan kirim seperlunya. UU PDP berlaku untuk data pribadi orang lain.",
   q: [
-    ["You need help wording a reply to a customer complaint. Send", "the complaint with names and numbers removed", "a screenshot that shows their phone number", "your whole customer database", "The task needs the content, not the identity."],
+    ["You need help wording a reply to a customer complaint. Send", "the complaint with names and numbers removed", "a screenshot that shows their phone number", "your whole customer database", "The reply does not depend on who the customer is."],
     ["Which must never be pasted?", "an API key", "a public press release", "a recipe", "A leaked key can be used by others."],
-    ["Your employer has not approved any AI tool. You should", "ask before putting work data in one", "use your personal account and keep quiet", "assume small files do not count", "It is their data and their rules."],
+    ["Your employer has not approved any AI tool. You should", "ask before putting work data in one", "use your personal account and keep quiet", "assume small files do not count", "The data is theirs, so they decide where it goes."],
   ],
   real: {
     s: "A colleague asks you to paste a payslip into a chatbot to check the tax.",
@@ -601,17 +601,17 @@ export default [
   t: "Bias, copyright and honesty", f: "judgement",
   goal: "Use AI work in a way you can defend.",
   cards: [
-    ["Bias is inherited", "Models learn from human text, including its unfair patterns. Watch for it in hiring, grading, lending and anything that ranks people."],
+    ["Models pick up bias", "Models learn from human text, including its unfair patterns. Watch for it in hiring, grading, lending and anything that ranks people."],
     ["Test by swapping", "Change only the name, gender or region in a request and compare. A different verdict is a warning."],
-    ["Ownership and disclosure", "Do not ask for copies of others’ books, songs or art. Follow your school’s or employer’s rules on saying you used AI, and never present generated evidence as real."],
+    ["Credit and honesty", "Do not ask for copies of others’ books, songs or art. Follow your school’s or employer’s rules on saying you used AI, and never present generated evidence as real."],
   ],
   pic: ["vs", "Version A", "Same CV|Name from one region", "Version B", "Same CV|Name from another"],
   slip: "Letting a model make a decision about a person and calling it objective.",
   id: "Model bisa meniru bias dari data manusia. Uji dengan mengganti hanya nama atau daerah, dan ikuti aturan sekolah atau kantor soal pengakuan penggunaan AI.",
   q: [
-    ["The swap test checks whether", "the answer changes when only identity changes", "the model is able to write in two different styles", "the second answer is longer", "Identity should not move the verdict."],
-    ["A class bans AI for a graded essay. You", "write it yourself", "use AI and reword it a little", "use AI and not mention it", "The rule is the rule, and the skill is yours to build."],
-    ["For ranking job applicants, AI output should be", "one input a person checks and owns", "the final decision, to remove emotion", "kept secret from the hiring team", "People remain responsible."],
+    ["The swap test checks whether", "the answer changes when only identity changes", "the model is able to write in two different styles", "the second answer is longer", "A name or region should not change the result."],
+    ["A class bans AI for a graded essay. You", "write it yourself", "use AI and reword it a little", "use AI and not mention it", "The class bans it, and writing it yourself is how you learn."],
+    ["For ranking job applicants, AI output should be", "one input a person checks and owns", "the final decision, to remove emotion", "kept secret from the hiring team", "A person is still responsible for the decision."],
   ],
   real: {
     s: "You are asked to use AI to shortlist volunteers or applicants.",
@@ -626,20 +626,20 @@ export default [
   },
 },
 {
-  t: "Claude, ChatGPT, Gemini and others: test, do not guess", f: "judgement",
+  t: "Claude, ChatGPT, Gemini and others: test them yourself", f: "judgement",
   goal: "Choose a tool using your own tasks.",
   cards: [
-    ["Strengths move", "Every few months the leader changes for some task. A ranking you read last year is history."],
+    ["The best tool changes", "Every few months the leader changes for some task. A ranking from last year is probably out of date."],
     ["Your tasks, your test", "Take three real tasks, run the same prompt in each tool, and judge against criteria you wrote first. Hide which answer is which if you can."],
-    ["Count the whole cost", "Price, free limits, file and app connections, language quality, privacy terms, and what your team already uses."],
+    ["Compare more than price", "Price, free limits, file and app connections, language quality, privacy terms, and what your team already uses."],
   ],
   pic: ["flow", "3 real tasks", "Same prompt", "Blind score", "Pick"],
   slip: "Judging by which answer is longest or most polite.",
   id: "Jangan percaya peringkat lama. Uji tiga tugas nyatamu di beberapa alat dengan prompt yang sama dan kriteria yang sudah ditulis sebelumnya.",
   q: [
-    ["The fairest comparison uses", "the same prompt and criteria for each", "your most careful prompt for your favourite", "a different task per tool", "Change only the tool."],
-    ["Why score without seeing the tool name?", "your expectations cannot tilt the score", "it makes all the tools answer much faster", "tool names are confidential", "Brand loyalty is a bias too."],
-    ["A tool is slightly better but your team’s files live elsewhere. You", "weigh the connection as part of quality", "ignore that, since only the text quality matters", "choose by logo", "Fit affects daily usefulness."],
+    ["The fairest comparison uses", "the same prompt and criteria for each", "your most careful prompt for your favourite", "a different task per tool", "Then any difference comes from the tool."],
+    ["Why score without seeing the tool name?", "your expectations cannot tilt the score", "it makes all the tools answer much faster", "tool names are confidential", "You may favour the name you already like."],
+    ["A tool is slightly better but your team’s files live elsewhere. You", "weigh the connection as part of quality", "ignore that, since only the text quality matters", "choose by logo", "A tool that reaches your files saves work every day."],
   ],
   real: {
     s: "Someone asks which subscription is worth paying for.",
@@ -666,7 +666,7 @@ export default [
   id: "Tulis maksimal sepuluh aturan pribadi: apa yang tidak dibagikan, apa yang dicek, apa yang diakui, dan apa yang tetap kamu kerjakan sendiri.",
   q: [
     ["Which is a usable rule?", "Open every link before I cite it", "Be careful with AI", "Use technology wisely", "You can tell whether you did it."],
-    ["Why keep doing some work yourself?", "so you can still judge the output", "because models often refuse the easy tasks", "to use up your free time", "Checking needs skill."],
+    ["Why keep doing some work yourself?", "so you can still judge the output", "because models often refuse the easy tasks", "to use up your free time", "You can only check work you know how to do."],
     ["Rules should be reviewed", "when your tools or work change", "never, once written", "only if someone complains", "Tools change quickly."],
   ],
   real: {

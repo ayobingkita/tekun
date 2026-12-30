@@ -49,7 +49,7 @@ function projects(ctx) {
   const url = h('input', { class: 'input', type: 'url', inputmode: 'url', placeholder: 'Link', 'aria-label': 'Project link', required: true });
   return h('section', {},
     h('h2', {}, 'Projects'),
-    h('p', { class: 'muted' }, 'Every fourth session makes something. Keep the links here for your CV.'),
+    h('p', { class: 'muted' }, 'Every fourth session is a project. Save its link here for your CV.'),
     state.projects.length > 0 && h('ul', { class: 'projects' }, state.projects.map((p) => h('li', {},
       extLink(p.url, {}, h('span', {}, p.title), icon('external')),
       confirmButton('Remove', 'Tap again to remove', () => {

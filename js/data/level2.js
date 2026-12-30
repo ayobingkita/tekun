@@ -12,11 +12,11 @@ export default [
     ["Least access", "Connect only what the task needs. Prefer read access. Review what it wants to send or change before you approve, and disconnect what you stop using."],
   ],
   pic: ["flow", "You ask", "Assistant", "Connector", "Your calendar"],
-  slip: "Connecting everything on day one. Each connection widens what a mistake or a hidden instruction can reach.",
+  slip: "Connecting everything on day one. Each one gives a mistake or a hidden instruction more to reach.",
   id: "Connector memberi asisten akses ke layanan seperti email atau kalender. Sambungkan hanya yang perlu, utamakan akses baca, dan putuskan yang tidak dipakai.",
   q: [
-    ["MCP is", "an open standard for connecting AI apps to tools", "a paid Claude model sold only to businesses", "a type of spreadsheet file", "It standardises how apps and tools talk."],
-    ["For a weekly summary of your calendar, the right access is", "read the calendar only", "read and delete everything", "full control of your accounts", "Least access that does the job."],
+    ["MCP is", "an open standard for connecting AI apps to tools", "a paid Claude model sold only to businesses", "a type of spreadsheet file", "It gives apps and tools one common way to talk."],
+    ["For a weekly summary of your calendar, the right access is", "read the calendar only", "read and delete everything", "full control of your accounts", "A summary only needs to read."],
     ["Before it sends an email for you, you should", "read the draft and recipient", "approve all future sends at once", "close the app and hope", "Sending cannot be undone."],
   ],
   real: {
@@ -45,7 +45,7 @@ export default [
   q: [
     ["What decides whether a skill is loaded on its own?", "its description", "the folder size", "the date it was made", "The description says when it applies."],
     ["The best candidate for a skill is", "how you format every weekly report", "today’s lunch order", "one question you asked once", "Skills are for repeated procedures."],
-    ["Before using a downloaded skill you should", "read its files", "trust it if it has many stars", "run it on your most private data", "You are giving it instructions rights."],
+    ["Before using a downloaded skill you should", "read its files", "trust it if it has many stars", "run it on your most private data", "Your assistant will do what the files say."],
   ],
   real: {
     s: "You keep pasting the same long instructions for reports, minutes or replies.",
@@ -72,8 +72,8 @@ export default [
   id: "Otomasi terdiri dari pemicu, langkah, dan pengecekan. Pakai aturan biasa selama bisa, AI hanya untuk bagian yang berantakan, dan tinjau draf sebelum terkirim.",
   q: [
     ["Which part should use AI?", "sorting free-text complaints by topic", "adding a date to a row", "copying each attachment into a folder", "Fuzzy input suits a model; the rest suits rules."],
-    ["The trigger is", "the event that starts the workflow", "the last message the workflow sends", "the price of the tool", "New email, new form row, a time of day."],
-    ["A safe first version sends AI replies", "to you as drafts", "straight to customers", "to every contact at once", "Review before automation earns trust."],
+    ["The trigger is", "the event that starts the workflow", "the last message the workflow sends", "the price of the tool", "For example a new email, a form reply or a time of day."],
+    ["A safe first version sends AI replies", "to you as drafts", "straight to customers", "to every contact at once", "Read what it writes until you trust it."],
   ],
   real: {
     s: "Orders or sign-ups arrive as messy messages and someone retypes them.",
@@ -90,9 +90,9 @@ export default [
 },
 {
   t: "Project: automate one weekly chore", f: "agents",
-  goal: "Ship a workflow that saves you real minutes.",
+  goal: "Build a workflow that saves you time.",
   cards: [
-    ["Measure first", "Note how long the chore takes and how often. That is your before."],
+    ["Measure first", "Write down how long the chore takes and how often you do it. You will compare against this."],
     ["Test with ugly input", "Empty fields, two requests in one message, another language. Workflows break on these."],
     ["Keep an off switch", "Know how to pause it and where to see what it did."],
   ],
@@ -100,12 +100,12 @@ export default [
   slip: "Calling it done after one successful run.",
   id: "Catat lama tugas sebelum otomasi, uji dengan input yang aneh, dan pastikan kamu tahu cara menghentikannya.",
   q: [
-    ["The best proof it helped is", "minutes saved compared with before", "the number of steps it has", "how modern the tool is", "Value is measured."],
-    ["A good test input is", "a message with a missing field", "only one perfect, typical example", "a blank screen recording", "Edge cases show the weak points."],
-    ["You need a log so you can", "see what ran and what failed", "make it run faster", "avoid ever checking it", "Silent failures are the dangerous kind."],
+    ["The best proof it helped is", "minutes saved compared with before", "the number of steps it has", "how modern the tool is", "Minutes saved can be measured."],
+    ["A good test input is", "a message with a missing field", "only one perfect, typical example", "a blank screen recording", "Unusual inputs show where it breaks."],
+    ["You need a log so you can", "see what ran and what failed", "make it run faster", "avoid ever checking it", "Without a log, a failure can go unnoticed."],
   ],
   real: {
-    s: "The chore you would happily never do again.",
+    s: "Pick the chore you most want to stop doing.",
     steps: ["Time it once.", "Build the smallest automation.", "Run five test inputs, including two bad ones."],
     prompt: "Here is my workflow: [steps]. Give me 8 test inputs that are likely to break it, and what the correct behaviour is for each.",
     free: "A free automation tier, or a saved prompt plus a spreadsheet if no tool fits.",
@@ -121,7 +121,7 @@ export default [
   t: "What makes an agent: the loop", f: "agents", lab: "agent",
   goal: "Explain how an agent differs from a chat.",
   cards: [
-    ["Model plus tools plus loop", "An agent chooses an action, a tool carries it out, the result goes back into context, and the model decides the next step."],
+    ["A model that uses tools", "An agent chooses an action, a tool carries it out, the result goes back into context, and the model decides the next step."],
     ["The harness", "The software around the model that runs tools, asks permission and manages context is called a harness. Claude Code is one."],
     ["When it stops", "A good task has a finish line the agent can test, and limits on time, cost or actions. Without them it may wander or stop early."],
   ],
@@ -129,9 +129,9 @@ export default [
   slip: "Using an agent for a one-step question. A normal chat is faster and cheaper.",
   id: "Agen adalah model yang memakai alat secara berulang sampai tujuan tercapai. Beri garis akhir yang bisa diuji dan batasan waktu atau biaya.",
   q: [
-    ["The key difference from a plain chat is that an agent", "takes actions and reacts to results", "always runs on a larger, newer model", "never makes mistakes", "The loop with tools is what defines it."],
+    ["The key difference from a plain chat is that an agent", "takes actions and reacts to results", "always runs on a larger, newer model", "never makes mistakes", "An agent acts, reads the result and decides again."],
     ["A harness is", "the software that runs the model’s tools", "the price list of the models it uses", "a kind of training data", "It executes, asks permission and manages context."],
-    ["A testable finish line is", "all tests pass and the page loads", "make it good", "keep working until it feels finished", "It can be checked."],
+    ["A testable finish line is", "all tests pass and the page loads", "make it good", "keep working until it feels finished", "You can check it."],
   ],
   real: {
     s: "You want your messy download folder sorted and need to decide how much to hand over.",
@@ -147,19 +147,19 @@ export default [
 },
 {
   t: "Brief an agent like a teammate", f: "agents",
-  goal: "Write a brief that survives without you in the room.",
+  goal: "Write a brief that works when you are not there to explain it.",
   cards: [
     ["Five lines", "Goal and why. What done looks like. What it may touch. What it must not do. What to report back."],
     ["Give the material", "Point to the files, links and examples. An agent that has to guess where things are wastes its budget."],
-    ["Ask for evidence", "A report should show proof: test output, links, a screenshot, a count. “Done” is a claim."],
+    ["Ask for evidence", "A report should show proof: test output, links, a screenshot, a count. “Done” on its own proves nothing."],
   ],
   pic: ["stack", "Report back with proof", "Limits", "Definition of done", "Goal and why"],
   slip: "Saying only what to do and never what not to touch.",
   id: "Brief yang baik: tujuan dan alasan, definisi selesai, apa yang boleh dan tidak boleh disentuh, dan bukti yang harus dilaporkan.",
   q: [
-    ["The strongest report is", "12 of 12 links opened, list attached", "Everything has been completed successfully", "I believe it should work", "Evidence you can check."],
+    ["The strongest report is", "12 of 12 links opened, list attached", "Everything has been completed successfully", "I believe it should work", "It gives you something to check."],
     ["“Do not delete or send anything” belongs under", "limits", "the goal", "the report", "It bounds what the agent may do."],
-    ["Explaining why the task matters helps the agent", "make sensible choices you did not list", "skip the checks", "use fewer words", "Purpose guides judgement."],
+    ["Explaining why the task matters helps the agent", "make sensible choices you did not list", "skip the checks", "use fewer words", "Knowing why, it can choose sensibly."],
   ],
   real: {
     s: "You hand research for a purchase to an agent or research mode while you do something else.",
@@ -208,15 +208,15 @@ export default [
   cards: [
     ["Pick the right task", "Useful, bounded, reversible. Research, sorting copies, or drafting. Not payments or deletions."],
     ["Plan, then act", "Ask for the plan first. Correct it. Only then let it run."],
-    ["Review like an owner", "Sample the result, check the riskiest part fully, and write what you would change."],
+    ["Check the result", "Sample the result, check the riskiest part fully, and write what you would change."],
   ],
   pic: ["flow", "Brief", "Plan", "Run", "Review"],
   slip: "Trusting the whole output because the first item was right.",
   id: "Pilih tugas yang berguna, terbatas, dan bisa dibatalkan. Minta rencana dulu, lalu periksa hasilnya, terutama bagian yang paling berisiko.",
   q: [
-    ["A good first delegated task is", "sorting copies of files into folders", "paying all of this month’s bills", "deleting old emails", "It is reversible."],
+    ["A good first delegated task is", "sorting copies of files into folders", "paying all of this month’s bills", "deleting old emails", "Copies can be thrown away if it goes wrong."],
     ["When is the cheapest time to correct a mistake?", "at the plan stage", "after delivery", "after sending it to others", "Nothing has been built yet."],
-    ["You cannot check every item. Do", "sample some and fully check the risky ones", "check none of them", "ask the agent whether all of them are fine", "Risk-based checking."],
+    ["You cannot check every item. Do", "sample some and fully check the risky ones", "check none of them", "ask the agent whether all of them are fine", "Spend your time where a mistake would cost most."],
   ],
   real: {
     s: "A club, class or shop task that eats an evening.",
@@ -246,7 +246,7 @@ export default [
   q: [
     ["The command that runs hello.py is", "python hello.py", "open hello", "hello.py install", "The interpreter comes first, then the file."],
     ["Before running an unfamiliar command you should", "ask what each part does", "run it twice to be safe", "run it as administrator", "Commands can delete things."],
-    ["A “tutor mode” request is", "explain, then let me write the code", "write all of the code and explain nothing", "give me only the final file", "You learn by producing."],
+    ["A “tutor mode” request is", "explain, then let me write the code", "write all of the code and explain nothing", "give me only the final file", "You learn more by writing it yourself."],
   ],
   real: {
     s: "Your first program asks your name and study days, then prints a plan.",
@@ -273,7 +273,7 @@ export default [
   id: "Variabel menyimpan nilai, list menyimpan banyak nilai, loop mengulang, fungsi mengelompokkan langkah. Tebak output dulu sebelum menjalankan.",
   q: [
     ["What does sum([2, 3, 5]) give?", "10", "235", "3", "It adds the numbers in the list."],
-    ["A function is useful when", "you need the same steps more than once", "you want the program to be longer", "the program has no inputs or outputs at all", "Reuse and clarity."],
+    ["A function is useful when", "you need the same steps more than once", "you want the program to be longer", "the program has no inputs or outputs at all", "You write the steps once and use them by name."],
     ["for price in prices: runs its block", "once for each price", "only once in total", "until the computer stops", "That is what a for loop does."],
   ],
   real: {
@@ -320,7 +320,7 @@ export default [
   t: "Project: a script that saves you time", f: "building",
   goal: "Ship a small tool to GitHub.",
   cards: [
-    ["Choose boring", "Renaming files, merging sheets, counting hours. Boring problems make clear programs."],
+    ["Pick a dull job", "Renaming files, merging sheets, counting hours. Dull, repeated jobs are easy to describe, so they make good first programs."],
     ["Specify first", "Write inputs, outputs and three examples before any code."],
     ["Safe by default", "Work on copies, print what it will change, and ask before doing it."],
   ],
@@ -330,7 +330,7 @@ export default [
   q: [
     ["A dry run", "shows what would change without doing it", "runs the script twice", "deletes the old test files first", "You review before the real action."],
     ["Writing examples first helps because", "you know what correct looks like", "it replaces testing", "it shortens the code file", "They become your tests."],
-    ["The first real run should be on", "copies of your files", "your only originals", "a shared team folder", "Mistakes stay reversible."],
+    ["The first real run should be on", "copies of your files", "your only originals", "a shared team folder", "If something goes wrong, your originals are safe."],
   ],
   real: {
     s: "Two hundred photos named IMG_1234 that should carry the date.",
@@ -357,8 +357,8 @@ export default [
   slip: "Starting it in your home folder. Give it one project folder.",
   id: "Claude Code adalah agen koding yang membaca proyek, mengubah berkas, dan menjalankan perintah. Butuh paket berbayar atau akun Console. Jalankan di folder proyek saja.",
   q: [
-    ["Where should you start it?", "inside one project folder", "in the system drive root", "in your downloads of everything", "Keeps its reach small and clear."],
-    ["A first request worth making is", "explain what this project does", "rewrite everything from scratch", "delete unused folders", "Look before changing."],
+    ["Where should you start it?", "inside one project folder", "in the system drive root", "in your downloads of everything", "It can only reach that project."],
+    ["A first request worth making is", "explain what this project does", "rewrite everything from scratch", "delete unused folders", "Understand it before you change it."],
     ["Shift+Tab changes", "the permission mode", "the model’s language", "the font size", "It sets what runs without asking."],
   ],
   real: {
@@ -379,16 +379,16 @@ export default [
   goal: "Give the agent lasting instructions and a plan before changes.",
   cards: [
     ["CLAUDE.md", "A file in your project that is read every session: how to run and test, conventions, things never to do. /init writes a first version."],
-    ["Keep it short", "Under about 200 lines. Include what it cannot work out from the code. Long rule piles get followed less well."],
+    ["Keep it short", "Under about 200 lines. Include what it cannot work out from the code. Long lists of rules are followed less well."],
     ["Plan first", "For anything larger than a small edit, use plan mode: it explores and proposes without changing files. You correct the plan, then approve."],
   ],
   pic: ["flow", "Explore", "Plan", "Approve", "Build and verify"],
   slip: "Writing “be careful and write good code”. Write facts and checks instead.",
   id: "CLAUDE.md berisi fakta proyek: cara menjalankan, menguji, dan larangan. Untuk perubahan besar pakai plan mode dulu.",
   q: [
-    ["The best CLAUDE.md line is", "Run tests with: python -m pytest", "Always be an excellent programmer", "Code should be nice", "A fact it can act on."],
-    ["Plan mode is for", "deciding before anything changes", "saving your usage limit entirely", "hiding the changes", "Cheap to correct."],
-    ["/clear is useful when", "you start an unrelated task", "you want to delete your project", "a file is too long", "Old context distracts."],
+    ["The best CLAUDE.md line is", "Run tests with: python -m pytest", "Always be an excellent programmer", "Code should be nice", "It is a command the agent can run."],
+    ["Plan mode is for", "deciding before anything changes", "saving your usage limit entirely", "hiding the changes", "A plan is easy to correct before any file changes."],
+    ["/clear is useful when", "you start an unrelated task", "you want to delete your project", "a file is too long", "Messages from the last task get in the way."],
   ],
   real: {
     s: "The agent keeps running your program the wrong way.",
@@ -409,13 +409,13 @@ export default [
   cards: [
     ["Skills and MCP", "A skill is knowledge or a procedure, loaded when needed. An MCP server gives new tools, such as a browser or database: claude mcp add --transport http <name> <url>."],
     ["Subagents", "A helper with its own context for side work such as broad searching or review."],
-    ["Hooks", "Your command that always runs on an event, such as formatting after each edit. A rule in text is a request; a hook is enforcement."],
+    ["Hooks", "Your command that always runs on an event, such as formatting after each edit. A written rule can be ignored. A hook runs every time."],
   ],
   pic: ["vs", "You need", "Know a procedure|Reach a service|Always happen", "Use", "Skill|MCP server|Hook"],
   slip: "Adding many servers you never use. Each one takes context and widens access.",
   id: "Skill untuk prosedur, MCP untuk alat baru, subagent untuk kerja sampingan, hook untuk sesuatu yang harus selalu terjadi.",
   q: [
-    ["Format code after every edit, without fail. Use", "a hook", "a polite note", "a subagent", "Hooks run every time."],
+    ["Format code after every edit, without fail. Use", "a hook", "a polite note", "a subagent", "A hook runs even if the model forgets."],
     ["Let it search your team’s issue tracker. Use", "an MCP server", "a CLAUDE.md line", "plan mode", "It needs a new tool."],
     ["Review a change with fresh eyes. Use", "a subagent", "a hook", "a longer chat", "Its context does not carry your assumptions."],
   ],
@@ -444,9 +444,9 @@ export default [
   slip: "Publishing something you cannot explain at all. Ask for a walkthrough and take notes.",
   id: "Bangun satu situs kecil, periksa sendiri di HP, lalu terbitkan lewat GitHub Pages. Pastikan tidak ada data pribadi di repositori.",
   q: [
-    ["GitHub Pages suits", "a static site of pages and scripts", "a private database server with logins", "training a large model", "It serves files."],
-    ["Before making the repository public, check", "no keys or personal data are inside", "the number of commits is even", "the name is very long", "Public means permanent."],
-    ["The agent says it works. You", "open it and try it yourself", "publish straight away", "ask it to say so again", "Your own check is the proof."],
+    ["GitHub Pages suits", "a static site of pages and scripts", "a private database server with logins", "training a large model", "It only serves files."],
+    ["Before making the repository public, check", "no keys or personal data are inside", "the number of commits is even", "the name is very long", "Once public, it can be copied before you remove it."],
+    ["The agent says it works. You", "open it and try it yourself", "publish straight away", "ask it to say so again", "Only trying it shows that it works."],
   ],
   real: {
     s: "A booking info page or study timer that people you know will use.",
@@ -497,13 +497,13 @@ export default [
   cards: [
     ["The family", `${M.fable.name} is for ${M.fable.use}. ${M.opus.name} for ${M.opus.use}. ${M.sonnet.name} is ${M.sonnet.use}. ${M.haiku.name} is for ${M.haiku.use}.`],
     ["The sum", "Cost = input tokens × input price + output tokens × output price, with prices per million. Output costs more than input."],
-    ["Choose by testing", "Try the smallest model that passes your examples. A cheaper call that fails and is retried is not cheaper."],
+    ["Choose by testing", "Try the smallest model that passes your examples. A cheap call that fails and has to be retried can cost more."],
   ],
   pic: ["flow", "Tokens in and out", "× price", "× requests", "Monthly cost"],
   slip: "Estimating from one short test when real inputs are ten times longer.",
   id: "Biaya = token masuk × harga masuk + token keluar × harga keluar. Coba model termurah yang lulus contoh ujimu.",
   q: [
-    [`At $${M.haiku.input} per million input tokens, 2 million input tokens cost`, `$${M.haiku.input * 2}`, "$2", "$10", "Price per million times millions used."],
+    [`At $${M.haiku.input} per million input tokens, 2 million input tokens cost`, `$${M.haiku.input * 2}`, "$2", "$10", "Multiply the price per million by the millions of tokens."],
     ["Which usually costs more per token?", "output", "input", "both are always equal", "Check the price list: output is higher."],
     ["Best way to pick a model:", "test your own examples on two sizes", "always take the largest", "always take the cheapest model", "Quality and cost both depend on your task."],
   ],
@@ -523,7 +523,7 @@ export default [
   t: "Structured outputs and tools", f: "building",
   goal: "Get data your program can use, and let the model call your functions.",
   cards: [
-    ["Structured output", "Give a schema and the reply must fit it, so your code can read fields instead of guessing from prose. It guarantees shape, not truth."],
+    ["Structured output", "Give a schema and the reply must fit it, so your code can read fields instead of guessing from prose. It guarantees the shape. The values can still be wrong."],
     ["Tools", "Describe a function: name, purpose, inputs. The model asks to call it, your code runs it, you return the result, and it continues."],
     ["You are in charge", "The model only requests. Your code decides whether to run it, and checks the inputs first."],
   ],
@@ -533,7 +533,7 @@ export default [
   q: [
     ["Who actually runs a tool you define?", "your program", "the model itself", "the user’s browser always", "The model returns a request."],
     ["A schema guarantees", "the shape of the output", "that the facts are right", "zero cost", "Still check the values."],
-    ["A good tool description says", "what it does and when to use it", "only the author’s name", "as little as possible", "The model chooses tools from it."],
+    ["A good tool description says", "what it does and when to use it", "only the author’s name", "as little as possible", "The model reads it to decide which tool to call."],
   ],
   real: {
     s: "Receipts typed as free text need to become rows with item and amount.",
@@ -552,7 +552,7 @@ export default [
   t: "Project: a command-line assistant", f: "building",
   goal: "Build a small program that holds a conversation and uses one tool.",
   cards: [
-    ["The history is yours", "The API does not remember. Each request sends the earlier turns again, including the reply blocks exactly as received."],
+    ["You keep the history", "The API does not remember. Each request sends the earlier turns again, including the reply blocks exactly as received."],
     ["One tool", "The SDK’s tool runner handles the loop: you write a function with a clear docstring."],
     ["Limits", "Cap the reply length, stop on an empty line, and print usage so costs stay visible."],
   ],
@@ -560,9 +560,9 @@ export default [
   slip: "Sending only the newest message and wondering why it forgot.",
   id: "API tidak mengingat percakapan, jadi kirim lagi riwayatnya setiap kali. Tool runner menjalankan loop tool untukmu.",
   q: [
-    ["The model forgot your first message. Likely cause:", "you did not send the history", "the model is too small", "your terminal is old", "Memory is your job in the API."],
+    ["The model forgot your first message. Likely cause:", "you did not send the history", "the model is too small", "your terminal is old", "The API keeps nothing between requests."],
     ["The tool runner saves you from", "writing the tool call loop by hand", "paying for tokens", "choosing a model", "It loops until there is a final answer."],
-    ["Printing usage helps you", "watch token cost as you go", "speed up the network", "hide errors", "See it, then control it."],
+    ["Printing usage helps you", "watch token cost as you go", "speed up the network", "hide errors", "You notice early if a change makes it expensive."],
   ],
   real: {
     s: "A terminal helper that answers questions about your own expense list.",
@@ -584,7 +584,7 @@ export default [
   cards: [
     ["Text to a list of numbers", "An embedding model turns text into a long list of numbers. Texts with similar meaning get nearby numbers."],
     ["Semantic search", "Embed your documents once. Embed the question. Take the passages closest to it, even if they share no words."],
-    ["Not the whole answer", "Exact codes, names and numbers are often found better by keyword search. Good systems use both."],
+    ["Keywords still matter", "Exact codes, names and numbers are often found better by keyword search. Good systems use both."],
   ],
   pic: ["flow", "Text", "Embedding", "Nearest passages", "Model answers"],
   slip: "Expecting meaning search to find a part number. Use keyword search for exact strings.",
@@ -612,7 +612,7 @@ export default [
   cards: [
     ["RAG", "Retrieval augmented generation: find the relevant passages first, then give them to the model with the question."],
     ["Chunking", "Split by meaning, such as headings and paragraphs. Too small loses context; too large buries the answer. Keep the source and title with each chunk."],
-    ["Do you need it?", "If everything fits comfortably in context, sending it all with caching is often simpler and better. Retrieval earns its place with large or changing collections."],
+    ["Do you need it?", "If everything fits comfortably in context, sending it all with caching is often simpler and better. Use retrieval when the collection is large or changes often."],
   ],
   pic: ["flow", "Documents", "Chunks", "Search", "Top passages"],
   slip: "Blaming the model when the right passage was never retrieved. Look at what was retrieved first.",
@@ -646,9 +646,9 @@ export default [
   slip: "Testing only questions that have answers.",
   id: "Minta model menjawab hanya dari potongan yang diberikan, sebutkan sumbernya, dan katakan “tidak ditemukan” bila memang tidak ada.",
   q: [
-    ["The behaviour you must test is", "what happens with no answer in the documents", "how long and friendly the greeting is", "whether it rhymes", "That is where invention appears."],
-    ["Asking for quotes first helps", "tie the answer to real text", "reduce the need for documents", "hide the source", "It can be checked."],
-    ["A source label should let a user", "open the place and verify", "see the model’s price", "skip reading forever", "Traceability."],
+    ["The behaviour you must test is", "what happens with no answer in the documents", "how long and friendly the greeting is", "whether it rhymes", "That is where a model is likely to make something up."],
+    ["Asking for quotes first helps", "tie the answer to real text", "reduce the need for documents", "hide the source", "You can check the quote against the document."],
+    ["A source label should let a user", "open the place and verify", "see the model’s price", "skip reading forever", "The user can check the answer."],
   ],
   real: {
     s: "Staff want to ask the leave policy a question and trust the answer.",
@@ -667,16 +667,16 @@ export default [
   goal: "Ship a small tool that answers from documents with sources.",
   cards: [
     ["Real user", "Choose documents someone actually needs, that you are allowed to use."],
-    ["Simplest design that passes", "A Project may be enough. Code retrieval only if size or product needs it."],
-    ["Show the evidence", "Your write-up includes the test set and the score. That is what makes it portfolio work."],
+    ["Simplest design that passes", "A Project may be enough. Write retrieval code only if the size or the product needs it."],
+    ["Show the evidence", "Your write-up includes the test set and the score. With those, you can put it in your portfolio."],
   ],
   pic: ["flow", "Documents", "Tool", "Test set", "Score"],
   slip: "Using private or copyrighted files in a public demo.",
   id: "Buat alat tanya-jawab dari dokumen yang boleh kamu pakai, pilih desain paling sederhana, dan tunjukkan hasil ujinya.",
   q: [
-    ["Portfolio reviewers trust", "a test set with scores", "a claim of high accuracy", "a long list of tools", "Evidence."],
-    ["For a public demo use documents that are", "public or written by you", "from your employer’s drive", "copied from a paid book", "Permission matters."],
-    ["Start building retrieval code when", "the simpler option no longer fits", "it sounds impressive", "before knowing the documents", "Complexity needs a reason."],
+    ["Portfolio reviewers trust", "a test set with scores", "a claim of high accuracy", "a long list of tools", "They can see what was tested and how it did."],
+    ["For a public demo use documents that are", "public or written by you", "from your employer’s drive", "copied from a paid book", "Anything else may not be yours to share."],
+    ["Start building retrieval code when", "the simpler option no longer fits", "it sounds impressive", "before knowing the documents", "The extra code is only worth it then."],
   ],
   real: {
     s: "New members of a club keep asking what is in the handbook.",

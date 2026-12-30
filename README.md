@@ -2,14 +2,14 @@
 
 A free AI course and progress tracker that runs in the browser. 72 short sessions across three levels, from a first prompt to a capstone project. You choose your learning days.
 
-*Tekun* is Indonesian for diligent: the one who keeps at it.
+*Tekun* is Indonesian for diligent.
 
 ## What is inside
 
 - Pre-test that suggests where to start
 - Weekly plan, streak and calendar reminders
 - Five steps per session: recall, learn, check, practise, homework
-- Nine small interactive exercises
+- A working demo for each of the 18 units, and nine exercises inside lessons
 - A project every fourth session
 - Toolbox of checked tools and free courses
 

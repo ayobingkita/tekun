@@ -81,7 +81,7 @@ export function progressView(ctx) {
         h('p', { class: 'muted num' }, `${done.size} of ${TOTAL_SESSIONS} sessions, ${minutes < 60 ? plural(minutes, 'minute') : plural(Math.round(minutes / 60), 'hour')} of practice`)),
       structures(done),
       h('section', {}, h('h2', {}, 'Last 12 weeks'), chart(ctx),
-        h('p', { class: 'hint' }, 'Each block is a day practised. Outlined blocks were left to reach that week’s goal, and green weeks met it.')),
+        h('p', { class: 'hint' }, 'Each block is a day you practised. Outlines are days still needed for that week’s goal. Green weeks reached it.')),
 
       state.placement && h('section', {},
         h('h2', {}, 'Pre-test'),

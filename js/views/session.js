@@ -98,7 +98,7 @@ export function sessionView(ctx) {
     if (name === 'recall') {
       if (!recall.length) {
         return h('div', {}, h('h2', {}, 'Before you start'),
-          h('p', { class: 'lead' }, 'Think for a moment: what would you like to be able to do after this session?'),
+          h('p', { class: 'lead' }, 'What would you like to be able to do after this session?'),
           h('p', {}, session.goal));
       }
       const item = recall[page];
