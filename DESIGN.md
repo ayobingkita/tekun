@@ -39,7 +39,7 @@ White page, ink text, ink main button. One colour per level, so colour says wher
 
 ## Type
 
-Figtree only, weights 400, 500 and 600. Six sizes: 13, 15, 17, 20, 24 and 32px, plus 48px for the welcome heading on wide screens. Left-aligned. Sentence case. Tabular numerals where numbers change.
+Figtree only, weights 400, 500 and 600. Six sizes: 13, 15, 17, 20, 24 and 32px, plus 48px for the welcome heading on wide screens. Text is left-aligned; on wide screens the content column sits in the middle of the space beside the rail. Sentence case. Tabular numerals where numbers change.
 
 Short captions, labels and buttons take no full stop.
 
