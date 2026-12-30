@@ -42,10 +42,10 @@ function nextWord() {
   }, {
     atas: [['tikar', 62], ['sofa', 24], ['atap', 13], ['piano', 1]],
     ...after(['tikar', 'sofa', 'atap', 'piano'], [['dan', 58], ['untuk', 27], ['sepanjang', 14], ['bak', 1]]),
-    dan: [['tertidur', 61], ['mendengkur', 30], ['menunggu', 8], ['bernyanyi', 1]],
-    untuk: [['tidur', 72], ['mandi', 19], ['berpikir', 8], ['menggonggong', 1]],
-    sepanjang: [['hari', 74], ['malam', 22], ['minggu', 3], ['sendirian', 1]],
-    bak: [['seorang', 85], ['itu', 11], ['sebuah', 3], ['bangsawan', 1]],
+    dan: [['tidur', 61], ['diam', 30], ['makan', 8], ['nyanyi', 1]],
+    untuk: [['tidur', 72], ['mandi', 19], ['makan', 8], ['lari', 1]],
+    sepanjang: [['hari', 74], ['malam', 22], ['minggu', 3], ['saja', 1]],
+    bak: [['seorang', 85], ['itu', 11], ['sebuah', 3], ['ratu', 1]],
     seorang: [['raja', 57], ['pelayan', 33], ['patung', 9], ['awan', 1]],
   });
   let words = [...START];
@@ -135,7 +135,7 @@ function promptParts() {
 // 3. The desk: what fits in the context window.
 function desk() {
   const PAPERS = [[t('Price list', 'Daftar harga'), 2], [t('Meeting notes', 'Catatan rapat'), 3], [t('A long report', 'Laporan panjang'), 4], [t('Old chat', 'Chat lama'), 3], [t('Email thread', 'Utas email'), 2]];
-  const START = [[t('Your rules', 'Aturanmu'), 2], [t('First request', 'Permintaan awal'), 2]];
+  const START = [[t('Your rules', 'Aturan'), 2], [t('First request', 'Tugas'), 2]];
   let on = [...START];
   let gone = [];
   let next = 0;
